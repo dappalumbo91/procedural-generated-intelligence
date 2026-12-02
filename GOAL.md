@@ -78,7 +78,7 @@ Learned modules, if they are added later, supply intuition and candidate links. 
 
 ## Where the work stands
 
-Rule version `pgi-0.162.0`.
+Rule version `pgi-0.163.0`.
 
 In the kernel now:
 
@@ -230,6 +230,7 @@ The records live in `pgi/corpus/records.py`. Each one has a source. Experimental
 | `nist_iso.*` | Isotopic compositions | Berglund & Wieser, Isotopic compositions of the elements 2009, via NIST SRD 144. Mole fractions for H, Li, B, C, N, O, Ne, Si, Cl, Fe, Cu, Ag isotopes as printed, e.g. ¹H `0.999 885(70)`, ²H `0.000 115(70)`, ³⁵Cl `0.7576(10)`, ⁵⁶Fe `0.917 54(36)`. NIST says the parenthesised uncertainties cover probable variations of materials as well as experimental errors; no level is stated. |
 | `kayelaby_rho.*`, `kayelaby_bp.*` | Densities and boiling points of the elements | Kaye & Laby 3.1.2 (Wayback copy). Densities in kg m⁻³ for 16 solid and liquid elements, e.g. Fe `7 873`, Pt `21 450`, Hg `13 546`; boiling points at 101.325 kPa for 22 elements, e.g. Fe `2860` °C, N `−195.80` °C †, He `4.22 K`. No uncertainty is printed. |
 | `kayelaby_exp.*` | Thermal expansivities | Kaye & Laby 2.3.5 (Wayback copy). Linear expansivity α in 10⁻⁶ K⁻¹ at 293 K for 14 elements and Invar, e.g. Al `23.1`, Cu `16.5`, Fe `11.8`, Invar `0.13`, plus Si at 100 K `−0.4`; cubical expansivity of liquids at 293 K in 10⁻⁵ K⁻¹, e.g. water `21`, mercury `18.2`. No uncertainty is printed. |
+| `kayelaby_bond.*` | Bond lengths and bond-dissociation enthalpies | Kaye & Laby 3.7.2 and 3.7.4 (Wayback copy). Diatomic r_e in pm and D in kJ mol⁻¹ for 24 bonds, e.g. H—H `74.130` pm and `432.00`, O—O `120.741` and `493.6`, C—O `113.1` and `1069`; F—F and P—H r_e are vibrational-ground-state values (marked *). Polyatomic D(X—Y) for 21 bonds, e.g. CH₃—H `435`, OH—H `492`, O₂N—NO₂ `57`. No uncertainty is printed. Kept beside the CCCBDB D₀ values already on the board. |
 | `gw150914.*` | Measured anchors | GWTC-1, Phys. Rev. X 9, 031040 (2019), Table III, via the GWOSC event API: source-frame `m_1 = 35.6 +4.7 −3.1`, `m_2 = 30.6 +3.0 −4.4`, chirp mass `28.6 +1.7 −1.5`, final mass `63.1 +3.4 −3.0` solar masses, final spin, radiated energy `3.1 ± 0.4` solar-mass c², `χ_eff`, `d_L = 440 +150 −170` Mpc, and `z`. Medians with 90% credible intervals. |
 | `bound.gw170817_speed_of_gravity` | Experimental bound | Abbott et al., ApJL 848, L13 (2017), Eq. (2): `−3 × 10^-15 ≤ (v_GW − v_EM)/v_EM ≤ +7 × 10^-16`, from the 1.74 s delay of GRB 170817A, D = 26 Mpc, and an emission lag between 0 and 10 s. |
 | `open.cosmological_constant` | Open problem | Weinberg, Rev. Mod. Phys. 61, 1 (1989), is the named statement of the mismatch between cutoff-dependent vacuum-energy estimates and the observed cosmological constant. No ratio is stored. A later number has to name its cutoff and its source. |

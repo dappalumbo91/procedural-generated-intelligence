@@ -1389,9 +1389,15 @@ exp(q) for rational q is the sequence of partial sums E_N(q) with a modulus prov
 
 For a coherent state f_z = e^{-(x-a)^2/2 + ikx}, (x + d/dx) f_z = z f_z with z = a + ik, so b_{n+1} = z b_n and |c_n|^2 = sqrt(pi) e^{-u} u^n/n! with u = |z|^2/2. With the checked exponential, ||f_z - P_N f_z||^2 <= 2 sqrt(pi) u^{N+1}/(N+1)! for every N with N + 2 >= 2u. For a = k = 1 the bound is sqrt(pi)/60 at N = 4. b_0 uses translation invariance of the Gaussian integral and the Fourier transform of the Gaussian, which the continuum kernel already has. So the closure of the Hermite span contains every polynomial times e^{-x^2/2}, every e^{-beta x^2/2} with rational beta > 0, and every coherent state with rational a, k. Density in all of L2(R), and with it the premise of essential self-adjointness, stays open: it needs the Lebesgue integral of a general measurable function.
 
+### Molecular and chemistry: bond lengths and bond-dissociation enthalpies (Kaye & Laby)
+
+Kaye & Laby 3.7.2 prints, for 24 diatomic bonds, the internuclear separation r_e in pm (from the Chemical Society Tables of Interatomic Distances) and the bond-dissociation enthalpy D in kJ mol⁻¹ (from Gaydon 1968), e.g. H—H `74.130` and `432.00`, D—D `74.143` and `439.53`, N—N `109.76` and `942`, O—O `120.741` and `493.6`, and C—O `113.1` and `1069`. Values marked * (F—F `141.8*`, P—H `143.3*`) are for the vibrational ground state, and the records say so. Section 3.7.4 adds 21 polyatomic D(X—Y) values, e.g. CH₃—H `435`, C₆H₅—H `469`, OH—H `492`, CH₃—CH₃ `368`, HO—OH `213`, and O₂N—NO₂ `57`. Multiple-bond rows whose bond symbol did not survive in the archived HTML (e.g. 'HC CH 962') are not stored. No uncertainty is printed, and the CCCBDB D₀ values already on the board stay beside these, unchanged.
+
+Two new gaps, bond lengths of diatomic molecules from a named table and bond-dissociation enthalpies, open and close with this slice. That adds 69 records.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.162.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.163.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.

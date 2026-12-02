@@ -1772,3 +1772,17 @@ exp(q) for rational q is a Cauchy real with a modulus proved for every N: |E_M(q
 Further sourced physics data is being admitted on a parallel stream.
 
 `python -m unittest discover -s tests -v` finished 506 tests, 0 failures, about 1049.05 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — Molecular and chemistry: bond lengths and bond-dissociation enthalpies pgi-0.163.0
+
+Added these records:
+
+- Kaye & Laby 3.7.2 diatomic bond lengths r_e (24);
+- Kaye & Laby 3.7.2 diatomic bond-dissociation enthalpies D (24);
+- Kaye & Laby 3.7.4 polyatomic bond-dissociation enthalpies (21).
+
+kayelaby.npl.co.uk is retired; the Internet Archive copy is the cited substitute.
+
+That is 69 records.
+
+`python -m unittest discover -s tests -v` finished 508 tests, 0 failures, about 921.94 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.

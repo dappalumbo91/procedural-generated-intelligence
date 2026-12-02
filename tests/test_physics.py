@@ -2394,6 +2394,26 @@ class KayelabyExpansionB20Tests(unittest.TestCase):
     def test_disagreements_stay_visible(self) -> None:
         self.assertNotEqual(quantity("kayelaby_exp.silicon_100k").value, quantity("kayelaby_exp.silicon_293k").value)
 
+class KayelabyBondB21Tests(unittest.TestCase):
+    def test_values_as_printed(self) -> None:
+        self.assertEqual(quantity("kayelaby_bond.h2_r_e").value_text, "74.130")
+        self.assertEqual(quantity("kayelaby_bond.h2_d").value, 432)
+        self.assertEqual(quantity("kayelaby_bond.o2_r_e").value, Fraction(120741, 1000))
+        self.assertEqual(quantity("kayelaby_bond.co_d").value_text, "1069")
+        self.assertEqual(quantity("kayelaby_bond.ch3_h_d").value_text, "435")
+        self.assertEqual(quantity("kayelaby_bond.o2n_no2_d").value_text, "57")
+        self.assertTrue(any("vibrational ground state, not r_e" in n for n in quantity("kayelaby_bond.f2_r_e").notes))
+        self.assertFalse(any("vibrational ground state, not r_e" in n for n in quantity("kayelaby_bond.cl2_r_e").notes))
+        for item in QUANTITIES:
+            if item.id.startswith("kayelaby_bond."):
+                self.assertEqual(item.uncertainty_kind, "no uncertainty printed")
+
+    def test_disagreements_stay_visible(self) -> None:
+        # Kaye & Laby D(H-H) is a separate record from the CCCBDB D0(H2) already on the board.
+        self.assertIn("cccbdb.h2.d0", {item.id for item in QUANTITIES})
+        self.assertNotEqual(quantity("kayelaby_bond.h2_d").id, "cccbdb.h2.d0")
+        self.assertNotEqual(quantity("kayelaby_bond.h2_d").value, quantity("kayelaby_bond.d2_d").value)
+
 class Gw150914Tests(unittest.TestCase):
     def test_intervals_are_ninety_percent_and_well_formed(self) -> None:
         for item in QUANTITIES:

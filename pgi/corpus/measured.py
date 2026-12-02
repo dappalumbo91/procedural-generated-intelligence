@@ -6794,7 +6794,149 @@ KAYELABY_EXPANSION_B20: tuple[Quantity, ...] = (
 )
 
 
-QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19 + CMD3_2023_B19 + AUGER2020_B20 + SEARS1992_SCATTERING_B20 + HUBBELL1995_B20 + NIST_ISO_B20 + KAYELABY_RHO_BP_B20 + KAYELABY_EXPANSION_B20
+_KL_372_SOURCE = (
+    "Kaye & Laby, Tables of Physical and Chemical Constants, Section 3.7.2 Bond lengths and dissociation enthalpies of diatomic molecules "
+    "(National Physical Laboratory, online edition)."
+)
+_KL_372_WB = "https://web.archive.org/web/20161025140811/http://www.kayelaby.npl.co.uk/chemistry/3_7/3_7_2.html"
+_KL_374_SOURCE = (
+    "Kaye & Laby, Tables of Physical and Chemical Constants, Section 3.7.4 Bond-dissociation enthalpies in polyatomic molecules "
+    "(National Physical Laboratory, online edition)."
+)
+_KL_374_WB = "https://web.archive.org/web/20170724013507/http://www.kayelaby.npl.co.uk/chemistry/3_7/3_7_4.html"
+_KL_372_HEAD = (
+    "The page says: 'The tabulated values are for the internuclear separation r_e in the absence of vibration; those marked * are for the vibrational ground state.' "
+    "Distances are from the Chemical Society Tables of Interatomic Distances (Special Publications 11 and 18, 1958, 1965); bond-dissociation enthalpies D are from "
+    "A. G. Gaydon, Dissociation Energies and Spectra of Diatomic Molecules, 3rd edn (1968)."
+)
+_KL_374_HEAD = (
+    "The page says the values 'have been selected from those listed by' Cottrell (1958), Vedeneyev et al. (1966), and the references in Kerr and Trotman-Dickenson, "
+    "Handbook of Chemistry and Physics, 50th edn (1969/70). The column is D(X-Y) in kJ mol^-1."
+)
+
+
+def _re(key: str, bond: str, value: str, star: bool, row: str) -> Quantity:
+    return _q(
+        f"kayelaby_bond.{key}_r_e",
+        f"bond length r_e of {bond} (Kaye & Laby 3.7.2)",
+        f"r_e({bond})",
+        value,
+        "",
+        "pm",
+        kind=_KL_KIND,
+        source=_KL_372_SOURCE,
+        edition=_KL_EDITION,
+        url=_KL_NPL,
+        retrieved_from=_KL_372_WB,
+        keys=("bond length", "kaye and laby"),
+        phrases=(f"bond length of {bond}", "bond lengths of diatomic molecules"),
+        notes=(
+            f"The table prints r_e/pm for {bond} as {value}{'*' if star else ''}; the transcribed pair is '{row}'.",
+            _KL_372_HEAD,
+        ) + (("The asterisk means this value is for the vibrational ground state, not r_e in the absence of vibration.",) if star else ()) + (_KL_RETIRED,),
+    )
+
+
+def _d2(key: str, bond: str, value: str, row: str) -> Quantity:
+    return _q(
+        f"kayelaby_bond.{key}_d",
+        f"bond-dissociation enthalpy of {bond} (Kaye & Laby 3.7.2, from Gaydon 1968)",
+        f"D({bond})",
+        value,
+        "",
+        "kJ/mol",
+        kind=_KL_KIND,
+        source=_KL_372_SOURCE,
+        edition=_KL_EDITION,
+        url=_KL_NPL,
+        retrieved_from=_KL_372_WB,
+        keys=("bond dissociation enthalpy", "kaye and laby"),
+        phrases=(f"bond dissociation enthalpy of {bond}", "bond dissociation enthalpies"),
+        notes=(
+            f"The table prints D/(kJ mol^-1) for {bond} as {value}; the transcribed pair is '{row}'.",
+            _KL_372_HEAD,
+            "Kaye & Laby does not state the temperature of D. Other dissociation energies on the board (CCCBDB D0 at 0 K) are kept beside this, not replaced.",
+            _KL_RETIRED,
+        ),
+    )
+
+
+def _dp(key: str, bond: str, value: str) -> Quantity:
+    return _q(
+        f"kayelaby_bond.{key}_d",
+        f"bond-dissociation enthalpy of {bond} (Kaye & Laby 3.7.4)",
+        f"D({bond})",
+        value,
+        "",
+        "kJ/mol",
+        kind=_KL_KIND,
+        source=_KL_374_SOURCE,
+        edition=_KL_EDITION,
+        url=_KL_NPL,
+        retrieved_from=_KL_374_WB,
+        keys=("bond dissociation enthalpy", "kaye and laby"),
+        phrases=(f"bond dissociation enthalpy of {bond}", "bond dissociation enthalpies in polyatomic molecules"),
+        notes=(f"The table prints D({bond}) = {value} kJ mol^-1.", _KL_374_HEAD, _KL_RETIRED),
+    )
+
+
+_DIATOMIC = (
+    ("h2", "H—H", "74.130", False, "432.00"),
+    ("hd", "H—D", "74.140", False, "435.39"),
+    ("d2", "D—D", "74.143", False, "439.53"),
+    ("c2", "C—C", "131.2", False, "603"),
+    ("n2", "N—N", "109.76", False, "942"),
+    ("p2", "P—P", "189.3", False, "485"),
+    ("o2", "O—O", "120.741", False, "493.6"),
+    ("s2", "S—S", "188.7", False, "423"),
+    ("f2", "F—F", "141.8", True, "155"),
+    ("cl2", "Cl—Cl", "198.8", False, "239"),
+    ("br2", "Br—Br", "228.4", False, "190"),
+    ("i2", "I—I", "266.7", False, "147"),
+    ("ch", "C—H", "112.0", False, "335"),
+    ("nh", "N—H", "103.8", False, "310"),
+    ("ph", "P—H", "143.3", True, "340"),
+    ("oh", "O—H", "97.1", False, "425"),
+    ("hf", "F—H", "91.7", False, "564"),
+    ("hcl", "Cl—H", "127.5", False, "428"),
+    ("hbr", "Br—H", "140.8", False, "362"),
+    ("hi", "I—H", "160.0", False, "295"),
+    ("cn", "C—N", "117.7", False, "745"),
+    ("co", "C—O", "113.1", False, "1069"),
+    ("no", "N—O", "115.02", False, "627"),
+    ("clf", "Cl—F", "162.8", False, "247"),
+)
+
+KAYELABY_BOND_B21: tuple[Quantity, ...] = tuple(
+    _re(k, b, r, s, f"{b} {r}{'*' if s else ''} {d}") for k, b, r, s, d in _DIATOMIC
+) + tuple(
+    _d2(k, b, d, f"{b} {r}{'*' if s else ''} {d}") for k, b, r, s, d in _DIATOMIC
+) + (
+    _dp("ch3_h", "CH3—H", "435"),
+    _dp("c2h5_h", "C2H5—H", "435"),
+    _dp("ipr_h", "(CH3)2CH—H", "395"),
+    _dp("c6h5_h", "C6H5—H", "469"),
+    _dp("benzyl_h", "C6H5CH2—H", "356"),
+    _dp("oh_h", "OH—H", "492"),
+    _dp("nh2_h", "NH2—H", "427"),
+    _dp("sh_h", "SH—H", "377"),
+    _dp("ch3_ch3", "CH3—CH3", "368"),
+    _dp("nc_cn", "NC—CN", "607"),
+    _dp("ch3_nh2", "CH3—NH2", "335"),
+    _dp("ch3_oh", "CH3—OH", "377"),
+    _dp("c6h5_oh", "C6H5—OH", "469"),
+    _dp("ch3_f", "CH3—F", "452"),
+    _dp("ch3_cl", "CH3—Cl", "352"),
+    _dp("ch3_br", "CH3—Br", "293"),
+    _dp("ch3_i", "CH3—I", "234"),
+    _dp("cf3_f", "CF3—F", "540"),
+    _dp("ho_oh", "HO—OH", "213"),
+    _dp("ch3o_och3", "CH3O—OCH3", "151"),
+    _dp("o2n_no2", "O2N—NO2", "57"),
+)
+
+
+QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19 + CMD3_2023_B19 + AUGER2020_B20 + SEARS1992_SCATTERING_B20 + HUBBELL1995_B20 + NIST_ISO_B20 + KAYELABY_RHO_BP_B20 + KAYELABY_EXPANSION_B20 + KAYELABY_BOND_B21
 BOUNDS = BOUNDS + IUPAC_ATOMIC_WEIGHT_INTERVALS + HIGGS_WIDTH_BOUNDS + NULL_BOUNDS + GPA_BOUND + COULOMB_BOUNDS + NULL_B13_BOUNDS + NUFIT_PMNS + COMPASS15_BOUNDS + AUGER2020_BOUNDS_B20
 
 
