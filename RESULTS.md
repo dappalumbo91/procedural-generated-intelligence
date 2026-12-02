@@ -1339,9 +1339,17 @@ That adds 11 records.
 
 On the span of the Hermite-Gaussians psi_0 to psi_8, the oscillator H = (P^2 + X^2) / 2 is diagonal with eigenvalues n + 1/2, checked by applying P and X to the admitted wave. For f = (x^4 + x) e^{-x^2/2}, P_4 f = f, H f = sum_{n <= 4} (n + 1/2) <psi_n, f> psi_n, and (H - 1) R f = f for the resolvent R = sum (n + 1/2 - 1)^{-1} <psi_n, .> psi_n; at N = 3 each of these stays open. The resolvent at an eigenvalue stays open. For e^{-x^2}, of another width, the Bessel gap ||f||^2 - ||P_N f||^2 is (1/sqrt(2) - 2/3) sqrt(pi) at N = 0 and (1/sqrt(2) - 890747/1259712) sqrt(pi) at N = 8, positive at every even N checked. For x^9 e^{-x^2/2} the gap at N = 8 is exactly |<psi_9, f>|^2 = 2835/4 sqrt(pi). These are statements at one finite N. Completeness of L2, a general L2 function, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay open.
 
+### Astrophysics: Pierre Auger cosmic-ray energy spectrum
+
+Aab et al. (Pierre Auger Collaboration), Phys. Rev. D 102, 062005 (2020), read from arXiv:2008.06486v2. Table VI prints the differential intensity J(E) with its statistical uncertainty for 18 bins from log10(E/eV) = 18.45 to 20.15, from `(1.9383 +0.0067 −0.0067)×10⁻¹⁸` down to `(2.9 +1.7 −1.2)×10⁻²⁴` km⁻² yr⁻¹ sr⁻¹ eV⁻¹. The two highest bins have no events and are stored as 90% CL upper limits, `< 9.5×10⁻²⁵` and `< 7.5×10⁻²⁵`. The table prints no per-bin systematic part, so none is stored.
+
+Table III's best-fit parameters keep their statistical and systematic parts separately: J0 `(1.315 ± 0.004 ± 0.400)×10⁻¹⁸`, γ1 `3.29 ± 0.02 ± 0.10`, γ2 `2.51 ± 0.03 ± 0.05`, γ3 `3.05 ± 0.05 ± 0.10`, γ4 `5.1 ± 0.3 ± 0.1`, E12 (ankle) `(5.0 ± 0.1 ± 0.8)×10¹⁸ eV`, E23 `(13 ± 1 ± 2)×10¹⁸ eV`, and E34 (suppression) `(46 ± 3 ± 6)×10¹⁸ eV`.
+
+A new astrophysics gap, ultra-high-energy cosmic-ray flux from a printed table, opens and closes with this slice. That adds 26 records and 2 bounds.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.154.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.155.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.

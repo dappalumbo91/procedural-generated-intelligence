@@ -2288,6 +2288,29 @@ class Cmd32023B19Tests(unittest.TestCase):
         kloe = quantity("cmd3_2023.t4_kloe")
         self.assertGreater(cmd3.value - kloe.value, kloe.uncertainty)
 
+class Auger2020B20Tests(unittest.TestCase):
+    def test_values_as_printed(self) -> None:
+        j = quantity("auger2020.j_18_45")
+        self.assertEqual((j.value_text, j.uncertainty_text, j.lower_text), ("1.9383e-18", "0.0067e-18", "0.0067e-18"))
+        self.assertEqual(j.value, Fraction(19383, 10**22))
+        self.assertEqual(j.uncertainty_kind, "asymmetric standard uncertainty")
+        j = quantity("auger2020.j_20_05")
+        self.assertEqual((j.value_text, j.uncertainty_text, j.lower_text), ("5.5e-24", "2.5e-24", "1.8e-24"))
+        self.assertEqual(quantity("auger2020.j_19_35").value_text, "0.533e-20")
+        g2 = quantity("auger2020.gamma2")
+        self.assertEqual((g2.value_text, g2.uncertainty_text, g2.systematic_text), ("2.51", "0.03", "0.05"))
+        self.assertEqual(quantity("auger2020.e34_suppression").value, 46 * 10**18)
+        self.assertTrue(any("statistical only" in n for n in quantity("auger2020.j_19_05").notes))
+
+    def test_upper_limits_keep_their_level(self) -> None:
+        ul = {b.id: b for b in BOUNDS}
+        b = ul["auger2020.j_20_25_upper_limit"]
+        self.assertEqual((b.lower_text, b.upper_text), ("0", "9.5e-25"))
+        self.assertTrue(any("90% confidence level" in c for c in b.conditions))
+        self.assertEqual(ul["auger2020.j_20_35_upper_limit"].upper, Fraction(75, 10**26))
+        ids = {q.id for q in QUANTITIES}
+        self.assertNotIn("auger2020.j_20_25", ids)
+
 class Gw150914Tests(unittest.TestCase):
     def test_intervals_are_ninety_percent_and_well_formed(self) -> None:
         for item in QUANTITIES:

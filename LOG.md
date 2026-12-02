@@ -1680,3 +1680,17 @@ On the span of psi_0 to psi_8 the oscillator H = (P^2 + X^2) / 2 is diagonal wit
 Further sourced physics data is being admitted on a parallel stream.
 
 `python -m unittest discover -s tests -v` finished 480 tests, 0 failures, about 937.55 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — Astrophysics: Pierre Auger cosmic-ray energy spectrum pgi-0.155.0
+
+Added these records:
+
+- Table VI differential intensities J(E) ± σ_stat, log10(E/eV) = 18.45 to 20.15 (18);
+- Table III spectral-fit parameters J0, γ1–γ4, E12, E23, E34, statistical and systematic printed separately (8);
+- Table VI 90% CL upper limits at log10(E/eV) = 20.25 and 20.35 (2 bounds).
+
+The cosmic-ray gap is added to the catalogue now that a printed flux table is in hand (the arXiv text of the published paper, not the APS supplement), and it closes.
+
+That is 26 records and 2 bounds.
+
+`python -m unittest discover -s tests -v` finished 482 tests, 0 failures, about 926.08 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.

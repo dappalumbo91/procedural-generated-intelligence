@@ -56,7 +56,7 @@ for _domain, _names in {
     "thermodynamics and statistical": ("codata2017", "iapws1992", "iapws2011", "its90", "formula", "kayelaby_gamma", "kayelaby_virial", "kayelaby_crit", "kayelaby_latent"),
     "gravitation": ("cassini", "double_pulsar", "psr_b1913", "gpb", "vlbi", "mercury", "inpop19a", "inpop20a", "inpop21a", "ppn", "g_input", "gw150914", "delva2018", "herrmann2018", "pound1960", "pound1965", "chou2010", "bothwell2022", "ciufolini2016", "williams2004", "hofmann2018", "takamoto2020", "gw170817", "gw190521", "gw190814", "gw190425", "gw200115", "gw230529", "gw231123", "gw250114"),
     "astrophysics": ("borexino", "bond2017", "joyce2018", "fonseca2021", "riley2021", "miller2021", "salmi2024", "dittmann2024", "haberreiter2008",
-                     "iau2015", "iau2012", "iau2026", "nssdc", "williams2016", "gravity2018", "gravity2019", "gravity2022", "eht2019", "eht2022", "torres2010", "asplund2021", "sf3_2025", "deboer2017", "gillon2017"),
+                     "iau2015", "iau2012", "iau2026", "nssdc", "williams2016", "gravity2018", "gravity2019", "gravity2022", "eht2019", "eht2022", "torres2010", "asplund2021", "sf3_2025", "deboer2017", "gillon2017", "auger2020"),
     "cosmology": ("kids2021", "desy3", "aver2021", "cooke2018", "fields2020", "planck2018", "sh0es2022", "desi_dr2", "fixsen2009"),
     "QED and precision": ("sturm2014", "antognini2013", "crema2013", "bezginov2019", "lundeen1981", "matveev2013", "parthey2011", "hellwig1970", "ishida2014",
                           "ritter1984", "kataoka2009", "alramadhan1994", "liu1999", "fan2023", "fnal2025", "zelevinsky2004", "george2001", "kato2018",
@@ -253,6 +253,7 @@ HELD: dict[str, tuple[tuple[str, tuple[str, ...]], ...]] = {
         ("LLR Nordtvedt eta and Gdot/G", ("williams2004.", "hofmann2018.")),
     ),
     "astrophysics": (
+        ("Pierre Auger Observatory 2020 cosmic-ray intensity table (Table VI) and spectral fit parameters (Table III)", ("auger2020.",)),
         ("TRAPPIST-1 planet masses and radii (Gillon et al. 2017)", ("gillon2017.",)),
         ("Solar Fusion III S-factors and the 12C(alpha,gamma)16O S(300 keV) (deBoer 2017)", ("sf3_2025.", "deboer2017.",)),
         ("detached eclipsing-binary masses (Torres et al. 2010)", ("torres2010.",)),
@@ -405,6 +406,7 @@ GAPS: dict[str, tuple[Gap, ...]] = {
         Gap("gravitational-wave events beyond GW150914, with masses and distances", ("id:gw170817.", "id:gw190521.", "id:gwtc3.", "id:gwtc4.")),
     ),
     "astrophysics": (
+        Gap("ultra-high-energy cosmic-ray flux from a printed table", ("cosmic-ray flux",)),
         Gap("solar neutrino fluxes (Borexino)", ("borexino", "solar neutrino flux")),
         Gap("Sgr A* mass and distance (GRAVITY)", ("sgr a*",)),
         Gap("M87* and Sgr A* shadow sizes", ("shadow",)),

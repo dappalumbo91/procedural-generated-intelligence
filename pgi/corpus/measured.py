@@ -6266,8 +6266,129 @@ CMD3_2023_B19: tuple[Quantity, ...] = (
 )
 
 
-QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19 + CMD3_2023_B19
-BOUNDS = BOUNDS + IUPAC_ATOMIC_WEIGHT_INTERVALS + HIGGS_WIDTH_BOUNDS + NULL_BOUNDS + GPA_BOUND + COULOMB_BOUNDS + NULL_B13_BOUNDS + NUFIT_PMNS + COMPASS15_BOUNDS
+_AUGER_SOURCE = (
+    "A. Aab et al. (Pierre Auger Collaboration), Measurement of the cosmic-ray energy spectrum above 2.5x10^18 eV "
+    "using the Pierre Auger Observatory, Phys. Rev. D 102, 062005 (2020), doi:10.1103/PhysRevD.102.062005, arXiv:2008.06486v2."
+)
+_AUGER_EDITION = "Phys. Rev. D 102, 062005 (2020); arXiv:2008.06486v2 (6 Oct 2020)"
+_AUGER_URL = "https://doi.org/10.1103/PhysRevD.102.062005"
+_AUGER_PDF = "https://arxiv.org/pdf/2008.06486v2"
+_AUGER_KEYS = ("cosmic-ray flux", "pierre auger observatory", "ultra-high-energy cosmic rays")
+_AUGER_UNIT = "km^-2 yr^-1 sr^-1 eV^-1"
+_AUGER_ARXIV = "Read from the arXiv v2 text of the published paper (Appendix D, Table VI, and Table III); the journal page was not used."
+_AUGER_T6 = "Table VI: Spectrum data. 'The spectrum data points with their statistical uncertainties are collected in Table VI together with the number of events (N) and the corrected number of events (Ncorr). Upper limits are at the 90% confidence level.'"
+
+
+def _aug(tag: str, lg: str, value: str, up: str, lo: str, n: str, ncorr: str, printed: str) -> Quantity:
+    return _q(
+        f"auger2020.j_{tag}",
+        f"differential cosmic-ray intensity J(E) at log10(E/eV) = {lg} (Pierre Auger Observatory 2020)",
+        f"J(log10 E/eV = {lg})",
+        value,
+        up,
+        _AUGER_UNIT,
+        kind="asymmetric standard uncertainty",
+        lower_text=lo,
+        source=_AUGER_SOURCE,
+        edition=_AUGER_EDITION,
+        url=_AUGER_URL,
+        retrieved_from=_AUGER_PDF,
+        keys=_AUGER_KEYS,
+        phrases=("cosmic-ray flux", "cosmic-ray energy spectrum", f"cosmic-ray flux at log10 e = {lg}"),
+        notes=(
+            f"Table VI row: log10(E/eV) = {lg}, N = {n}, Ncorr = {ncorr}, J +- sigma_stat = {printed} km^-2 yr^-1 sr^-1 eV^-1.",
+            "The printed uncertainty is statistical only (J +- sigma_stat); the table prints no per-bin systematic part, so none is stored.",
+            _AUGER_T6,
+            _AUGER_ARXIV,
+        ),
+    )
+
+
+def _fit(key: str, name: str, symbol: str, value: str, stat: str, sys_: str, unit: str, printed: str) -> Quantity:
+    return _q(
+        f"auger2020.{key}",
+        f"{name} (Pierre Auger Observatory 2020, Table III)",
+        symbol,
+        value,
+        stat,
+        unit,
+        kind=_SPLIT_KIND,
+        systematic_text=sys_,
+        source=_AUGER_SOURCE,
+        edition=_AUGER_EDITION,
+        url=_AUGER_URL,
+        retrieved_from=_AUGER_PDF,
+        keys=_AUGER_KEYS,
+        phrases=("cosmic-ray flux", "cosmic-ray energy spectrum", name.lower()),
+        notes=(
+            f"Table III, 'Best-fit parameters, with statistical and systematic uncertainties, for the energy spectrum measured at the Pierre Auger Observatory', prints {symbol} = {printed} (value +- sigma_stat +- sigma_sys).",
+            "These are parameters of the paper's empirical four-power-law function, Eq. (9), fitted with the transition widths w_ij fixed to 0.05; Table III prints D/ndof = 17.0/12.",
+            _AUGER_ARXIV,
+        ),
+    )
+
+
+AUGER2020_B20: tuple[Quantity, ...] = (
+    _aug("18_45", "18.45", "1.9383e-18", "0.0067e-18", "0.0067e-18", "83143", "76176", "(1.9383 +0.0067 -0.0067) x10^-18"),
+    _aug("18_55", "18.55", "9.076e-19", "0.042e-19", "0.041e-19", "47500", "44904", "(9.076 +0.042 -0.041) x10^-19"),
+    _aug("18_65", "18.65", "4.310e-19", "0.025e-19", "0.025e-19", "28657", "26843", "(4.310 +0.025 -0.025) x10^-19"),
+    _aug("18_75", "18.75", "2.164e-19", "0.016e-19", "0.016e-19", "17843", "16970", "(2.164 +0.016 -0.016) x10^-19"),
+    _aug("18_85", "18.85", "1.227e-19", "0.011e-19", "0.011e-19", "12435", "12109", "(1.227 +0.011 -0.011) x10^-19"),
+    _aug("18_95", "18.95", "6.852e-20", "0.074e-20", "0.073e-20", "8715", "8515", "(6.852 +0.074 -0.073) x10^-20"),
+    _aug("19_05", "19.05", "3.796e-20", "0.049e-20", "0.049e-20", "6050", "5939", "(3.796 +0.049 -0.049) x10^-20"),
+    _aug("19_15", "19.15", "2.055e-20", "0.032e-20", "0.032e-20", "4111", "4048", "(2.055 +0.032 -0.032) x10^-20"),
+    _aug("19_25", "19.25", "1.035e-20", "0.021e-20", "0.020e-20", "2620", "2567", "(1.035 +0.021 -0.020) x10^-20"),
+    _aug("19_35", "19.35", "0.533e-20", "0.013e-20", "0.013e-20", "1691", "1664", "(0.533 +0.013 -0.013) x10^-20"),
+    _aug("19_45", "19.45", "2.492e-21", "0.081e-21", "0.079e-21", "991", "979", "(2.492 +0.081 -0.079) x10^-21"),
+    _aug("19_55", "19.55", "1.252e-21", "0.052e-21", "0.050e-21", "624", "619", "(1.252 +0.052 -0.050) x10^-21"),
+    _aug("19_65", "19.65", "5.98e-22", "0.32e-22", "0.31e-22", "372", "373", "(5.98 +0.32 -0.31) x10^-22"),
+    _aug("19_75", "19.75", "1.93e-22", "0.17e-22", "0.15e-22", "156", "152", "(1.93 +0.17 -0.15) x10^-22"),
+    _aug("19_85", "19.85", "8.10e-23", "0.99e-23", "0.88e-23", "83", "80", "(8.10 +0.99 -0.88) x10^-23"),
+    _aug("19_95", "19.95", "1.86e-23", "0.46e-23", "0.38e-23", "24", "23", "(1.86 +0.46 -0.38) x10^-23"),
+    _aug("20_05", "20.05", "5.5e-24", "2.5e-24", "1.8e-24", "9", "9", "(5.5 +2.5 -1.8) x10^-24"),
+    _aug("20_15", "20.15", "2.9e-24", "1.7e-24", "1.2e-24", "6", "6", "(2.9 +1.7 -1.2) x10^-24"),
+    _fit("j0", "flux normalisation J0 of the four-power-law fit", "J0", "1.315e-18", "0.004e-18", "0.400e-18", "km^-2 sr^-1 yr^-1 eV^-1", "(1.315 +- 0.004 +- 0.400) x10^-18 km^-2 sr^-1 yr^-1 eV^-1"),
+    _fit("gamma1", "spectral index gamma1 below the ankle", "gamma1", "3.29", "0.02", "0.10", "", "3.29 +- 0.02 +- 0.10"),
+    _fit("gamma2", "spectral index gamma2 between the ankle and E23", "gamma2", "2.51", "0.03", "0.05", "", "2.51 +- 0.03 +- 0.05"),
+    _fit("gamma3", "spectral index gamma3 between E23 and the suppression", "gamma3", "3.05", "0.05", "0.10", "", "3.05 +- 0.05 +- 0.10"),
+    _fit("gamma4", "spectral index gamma4 above the suppression", "gamma4", "5.1", "0.3", "0.1", "", "5.1 +- 0.3 +- 0.1"),
+    _fit("e12_ankle", "ankle energy E12", "E12", "5.0e18", "0.1e18", "0.8e18", "eV", "(5.0 +- 0.1 +- 0.8) x10^18 eV (ankle)"),
+    _fit("e23", "break energy E23", "E23", "13e18", "1e18", "2e18", "eV", "(13 +- 1 +- 2) x10^18 eV"),
+    _fit("e34_suppression", "suppression energy E34", "E34", "46e18", "3e18", "6e18", "eV", "(46 +- 3 +- 6) x10^18 eV (suppression)"),
+)
+
+
+def _aug_ul(tag: str, lg: str, upper: str) -> Bound:
+    return Bound(
+        id=f"auger2020.j_{tag}_upper_limit",
+        name=f"upper limit on the differential cosmic-ray intensity J(E) at log10(E/eV) = {lg} (Pierre Auger Observatory 2020)",
+        symbol=f"J(log10 E/eV = {lg})",
+        lower_text="0",
+        upper_text=upper,
+        unit=_AUGER_UNIT,
+        source=_AUGER_SOURCE,
+        edition=_AUGER_EDITION,
+        url=_AUGER_URL,
+        retrieved_from=_AUGER_PDF,
+        retrieved=RETRIEVED,
+        keys=_AUGER_KEYS,
+        phrases=("cosmic-ray flux", "cosmic-ray energy spectrum"),
+        conditions=(
+            f"Table VI row: log10(E/eV) = {lg}, N = 0, Ncorr = 0, J < {upper} km^-2 yr^-1 sr^-1 eV^-1.",
+            "Upper limits are at the 90% confidence level, as the text above Table VI says. The lower end 0 is the physical floor of an intensity, not a printed number.",
+        ),
+        forbids=(),
+    )
+
+
+AUGER2020_BOUNDS_B20: tuple[Bound, ...] = (
+    _aug_ul("20_25", "20.25", "9.5e-25"),
+    _aug_ul("20_35", "20.35", "7.5e-25"),
+)
+
+
+QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19 + CMD3_2023_B19 + AUGER2020_B20
+BOUNDS = BOUNDS + IUPAC_ATOMIC_WEIGHT_INTERVALS + HIGGS_WIDTH_BOUNDS + NULL_BOUNDS + GPA_BOUND + COULOMB_BOUNDS + NULL_B13_BOUNDS + NUFIT_PMNS + COMPASS15_BOUNDS + AUGER2020_BOUNDS_B20
 
 
 def quantity(id: str) -> Quantity:
