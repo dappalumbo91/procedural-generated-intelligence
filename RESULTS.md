@@ -1365,9 +1365,15 @@ NIST SRD 144 (Coursey et al.) prints representative isotopic compositions, which
 
 A new nuclear gap, isotopic compositions of the elements, opens and closes with this slice. That adds 29 records.
 
+### Condensed matter: densities and boiling points of the elements (Kaye & Laby)
+
+The same Kaye & Laby 3.1.2 table that supplied the melting points also prints densities and boiling points at 101.325 kPa. The board now holds 16 densities, e.g. aluminium `2 698`, iron `7 873`, mercury `13 546`, and platinum `21 450` kg m⁻³, and 22 boiling points, e.g. iron `2860` °C, mercury `356.73` °C †, nitrogen `−195.80` °C †, argon `−185.856` °C †, and helium `4.22 K`. Daggers mark ITS-90 fixed points, as the page footnotes them. Gas densities are printed at a stated low temperature, such as nitrogen `1035/−268.8 °C`, and are not stored. No uncertainty is printed.
+
+Two new condensed-matter gaps, densities and boiling points of the elements from a named table, open and close with this slice. That adds 38 records.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.158.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.159.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.

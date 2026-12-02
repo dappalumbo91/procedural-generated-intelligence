@@ -2359,6 +2359,27 @@ class NistIsoB20Tests(unittest.TestCase):
         self.assertEqual(quantity("nist_iso.cu63").value + quantity("nist_iso.cu65").value, 1)
         self.assertEqual(quantity("nist_iso.fe56").value_text, "0.917 54")
 
+class KayelabyRhoBpB20Tests(unittest.TestCase):
+    def test_values_as_printed(self) -> None:
+        self.assertEqual(quantity("kayelaby_rho.iron").value_text, "7 873")
+        self.assertEqual(quantity("kayelaby_rho.iron").value, 7873)
+        self.assertEqual(quantity("kayelaby_rho.platinum").value, 21450)
+        self.assertEqual(quantity("kayelaby_bp.nitrogen").value, Fraction(-19580, 100))
+        self.assertEqual(quantity("kayelaby_bp.helium").unit, "K")
+        self.assertEqual(quantity("kayelaby_bp.helium").value_text, "4.22")
+        self.assertEqual(quantity("kayelaby_bp.argon").value_text, "-185.856")
+        self.assertTrue(any("International Practical Temperature Scale of 1990" in n for n in quantity("kayelaby_bp.mercury").notes))
+        self.assertFalse(any("International Practical Temperature Scale of 1990" in n for n in quantity("kayelaby_bp.iron").notes))
+        for item in QUANTITIES:
+            if item.id.startswith(("kayelaby_rho.", "kayelaby_bp.")):
+                self.assertEqual(item.uncertainty_kind, "no uncertainty printed")
+
+    def test_no_gas_density_is_stored(self) -> None:
+        # Gas densities are printed at a stated low temperature (e.g. '1035/-268.8 °C'); none is stored.
+        ids = {item.id for item in QUANTITIES}
+        self.assertNotIn("kayelaby_rho.nitrogen", ids)
+        self.assertNotIn("kayelaby_rho.helium", ids)
+
 class Gw150914Tests(unittest.TestCase):
     def test_intervals_are_ninety_percent_and_well_formed(self) -> None:
         for item in QUANTITIES:

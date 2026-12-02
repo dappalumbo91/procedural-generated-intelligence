@@ -1730,3 +1730,16 @@ The IUPAC report is read through the NIST compilation, which is cited as the sub
 That is 29 records.
 
 `python -m unittest discover -s tests -v` finished 488 tests, 0 failures, about 925.28 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — Condensed matter: densities and boiling points of the elements pgi-0.159.0
+
+Added these records:
+
+- Kaye & Laby 3.1.2 densities of 16 elements (16);
+- Kaye & Laby 3.1.2 boiling points of 22 elements at 101.325 kPa (22).
+
+kayelaby.npl.co.uk is retired; the Internet Archive copy is the cited substitute.
+
+That is 38 records.
+
+`python -m unittest discover -s tests -v` finished 490 tests, 0 failures, about 922.66 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.

@@ -6593,7 +6593,128 @@ NIST_ISO_B20: tuple[Quantity, ...] = (
 )
 
 
-QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19 + CMD3_2023_B19 + AUGER2020_B20 + SEARS1992_SCATTERING_B20 + HUBBELL1995_B20 + NIST_ISO_B20
+_KL_TABLE = "The table 'Symbols, atomic weights, atomic numbers, densities, melting points and boiling points (pressure 101.325 kN m^{-2}) of the elements' has columns Element, Symbol, Atomic No., Atomic weight, Density rho/(kg m^-3), Melting point theta/degC, Boiling point theta/degC."
+_KL_K = "A double dagger marks a value in kelvins: the page footnote reads 'This and other values marked K are in kelvins.'"
+
+
+def _rho(key: str, element: str, value: str, row: str) -> Quantity:
+    return _q(
+        f"kayelaby_rho.{key}",
+        f"density of {element} (Kaye & Laby 3.1.2)",
+        f"rho({element})",
+        value,
+        "",
+        "kg m^-3",
+        kind=_KL_KIND,
+        source=_KL_MP_SOURCE,
+        edition=_KL_EDITION,
+        url=_KL_NPL,
+        retrieved_from=_KL_MP_WB,
+        keys=("density", "kaye and laby"),
+        phrases=(f"density of {element}", "densities of the elements"),
+        notes=(
+            _KL_TABLE,
+            f"The density column prints {value} kg m^-3 for {element}; the column header names no temperature for solid and liquid entries.",
+            f"The transcribed row is '{row}'.",
+            _KL_RETIRED,
+        ),
+    )
+
+
+def _bp(key: str, element: str, value: str, unit: str, dagger: bool, row: str) -> Quantity:
+    extra = (_KL_DAGGER,) if dagger else ()
+    extra += (_KL_K,) if unit == "K" else ()
+    printed = f"{value} {'K' if unit == 'K' else '°C'}" + (" †" if dagger else "")
+    return _q(
+        f"kayelaby_bp.{key}",
+        f"boiling point of {element} at 101.325 kPa (Kaye & Laby 3.1.2)",
+        f"theta_b({element})",
+        value,
+        "",
+        unit,
+        kind=_KL_KIND,
+        source=_KL_MP_SOURCE,
+        edition=_KL_EDITION,
+        url=_KL_NPL,
+        retrieved_from=_KL_MP_WB,
+        keys=("boiling point", "kaye and laby"),
+        phrases=(f"boiling point of {element}", "boiling points of the elements"),
+        notes=(
+            _KL_TABLE,
+            f"The boiling-point column prints {printed} for {element}.",
+            f"The transcribed row is '{row}'.",
+        ) + extra + (_KL_RETIRED,),
+    )
+
+
+_ROWS = {
+    "aluminium": "Aluminium Al 13 26.981 539 ± 5 2 698 660.323† 2520",
+    "copper": "Copper Cu 29 63.546 ± 3r 8 933 1084.62† 2560",
+    "gold": "Gold Au 79 196.966 54 ± 3 19 281 1064.18† 2850",
+    "iron": "Iron Fe 26 55.847 ± 3 7 873 1540 2860",
+    "lead": "Lead Pb 82 207.2 ± 1g, r 11 343 327.502† 1750",
+    "magnesium": "Magnesium Mg 12 24.305 0 ± 6 1 738 650 1090",
+    "mercury": "Mercury Hg 80 200.59 ± 2 13 546 −38.834† 356.73†",
+    "nickel": "Nickel Ni 28 58.693 4 ± 2 8 907 1455† 2990",
+    "platinum": "Platinum Pt 78 195.08 ± 3 21 450 1768† 3820",
+    "silicon": "Silicon Si 14 28.085 5 ± 3 2 329 1410 3260",
+    "silver": "Silver Ag 47 107.868 2 ± 2g 10 500 961.78† 2160",
+    "sodium": "Sodium Na 11 22.989 768 ± 6 966 97.7 880",
+    "tin": "Tin Sn 50 118.710 ± 7 7 285 231.928† 2620",
+    "titanium": "Titanium Ti 22 47.88 ± 3 4 508 1670 3290",
+    "tungsten": "Tungsten W 74 183.84 ± 1 19 254 3422† 5550",
+    "zinc": "Zinc Zn 30 65.39 ± 2 7 135 419.527† 910",
+    "helium": "Helium He 2 4.002 602 ± 2g, r 120/4.22 K 3–5 K‡ 4.22 K",
+    "hydrogen": "Hydrogen H 1 1.00794 ± 7g, m, r 89/- 266.8 °C − 259.35 - 252.87†",
+    "nitrogen": "Nitrogen N 7 14.006 74 ± 7g 1035/−268.8 °C −210 −195.80†",
+    "oxygen": "Oxygen O 8 15.999 4 ± 3g, r 1460/−252.7 °C − 218.79† −182.96†",
+    "neon": "Neon Ne 10 20.179 7 ± 6g, m 1442/−268 °C −248.59 −246.08†",
+    "argon": "Argon Ar 18 39.948g, r 1656/ − 233 °C –189.34 –185.856†",
+}
+
+KAYELABY_RHO_BP_B20: tuple[Quantity, ...] = (
+    _rho("aluminium", "aluminium", "2 698", _ROWS["aluminium"]),
+    _rho("copper", "copper", "8 933", _ROWS["copper"]),
+    _rho("gold", "gold", "19 281", _ROWS["gold"]),
+    _rho("iron", "iron", "7 873", _ROWS["iron"]),
+    _rho("lead", "lead", "11 343", _ROWS["lead"]),
+    _rho("magnesium", "magnesium", "1 738", _ROWS["magnesium"]),
+    _rho("mercury", "mercury", "13 546", _ROWS["mercury"]),
+    _rho("nickel", "nickel", "8 907", _ROWS["nickel"]),
+    _rho("platinum", "platinum", "21 450", _ROWS["platinum"]),
+    _rho("silicon", "silicon", "2 329", _ROWS["silicon"]),
+    _rho("silver", "silver", "10 500", _ROWS["silver"]),
+    _rho("sodium", "sodium", "966", _ROWS["sodium"]),
+    _rho("tin", "tin", "7 285", _ROWS["tin"]),
+    _rho("titanium", "titanium", "4 508", _ROWS["titanium"]),
+    _rho("tungsten", "tungsten", "19 254", _ROWS["tungsten"]),
+    _rho("zinc", "zinc", "7 135", _ROWS["zinc"]),
+    _bp("aluminium", "aluminium", "2520", "degC", False, _ROWS["aluminium"]),
+    _bp("copper", "copper", "2560", "degC", False, _ROWS["copper"]),
+    _bp("gold", "gold", "2850", "degC", False, _ROWS["gold"]),
+    _bp("iron", "iron", "2860", "degC", False, _ROWS["iron"]),
+    _bp("lead", "lead", "1750", "degC", False, _ROWS["lead"]),
+    _bp("magnesium", "magnesium", "1090", "degC", False, _ROWS["magnesium"]),
+    _bp("mercury", "mercury", "356.73", "degC", True, _ROWS["mercury"]),
+    _bp("nickel", "nickel", "2990", "degC", False, _ROWS["nickel"]),
+    _bp("platinum", "platinum", "3820", "degC", False, _ROWS["platinum"]),
+    _bp("silicon", "silicon", "3260", "degC", False, _ROWS["silicon"]),
+    _bp("silver", "silver", "2160", "degC", False, _ROWS["silver"]),
+    _bp("sodium", "sodium", "880", "degC", False, _ROWS["sodium"]),
+    _bp("tin", "tin", "2620", "degC", False, _ROWS["tin"]),
+    _bp("titanium", "titanium", "3290", "degC", False, _ROWS["titanium"]),
+    _bp("tungsten", "tungsten", "5550", "degC", False, _ROWS["tungsten"]),
+    _bp("zinc", "zinc", "910", "degC", False, _ROWS["zinc"]),
+    _bp("helium", "helium", "4.22", "K", False, _ROWS["helium"]),
+    _bp("hydrogen", "hydrogen", "-252.87", "degC", True, _ROWS["hydrogen"]),
+    _bp("nitrogen", "nitrogen", "-195.80", "degC", True, _ROWS["nitrogen"]),
+    _bp("oxygen", "oxygen", "-182.96", "degC", True, _ROWS["oxygen"]),
+    _bp("neon", "neon", "-246.08", "degC", True, _ROWS["neon"]),
+    _bp("argon", "argon", "-185.856", "degC", True, _ROWS["argon"]),
+)
+
+
+QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19 + CMD3_2023_B19 + AUGER2020_B20 + SEARS1992_SCATTERING_B20 + HUBBELL1995_B20 + NIST_ISO_B20 + KAYELABY_RHO_BP_B20
 BOUNDS = BOUNDS + IUPAC_ATOMIC_WEIGHT_INTERVALS + HIGGS_WIDTH_BOUNDS + NULL_BOUNDS + GPA_BOUND + COULOMB_BOUNDS + NULL_B13_BOUNDS + NUFIT_PMNS + COMPASS15_BOUNDS + AUGER2020_BOUNDS_B20
 
 
