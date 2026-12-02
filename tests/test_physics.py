@@ -2441,6 +2441,20 @@ class KayelabyVpB21Tests(unittest.TestCase):
             if item.id.startswith("kayelaby_vp."):
                 self.assertEqual(item.uncertainty_kind, "no uncertainty printed")
 
+class KayelabyStB21Tests(unittest.TestCase):
+    def test_values_as_printed(self) -> None:
+        self.assertEqual(quantity("kayelaby_st.mercury_tm").value_text, "489")
+        self.assertEqual(quantity("kayelaby_st.ethanol_20c").value, Fraction(2239, 100))
+        self.assertEqual(quantity("kayelaby_st.nitrogen_m183c").value_text, "5.99")
+        self.assertEqual(quantity("kayelaby_st.water_20c").unit, "mN m^-1")
+
+    def test_disagreements_stay_visible(self) -> None:
+        # Kaye & Laby's water value is kept beside the IAPWS 2014 value already on the board.
+        kl = quantity("kayelaby_st.water_20c")
+        iapws = quantity("iapws2014.h2o.surface_tension_20c")
+        self.assertEqual(kl.value_text, "72.75")
+        self.assertNotEqual(kl.id, iapws.id)
+
 class Gw150914Tests(unittest.TestCase):
     def test_intervals_are_ninety_percent_and_well_formed(self) -> None:
         for item in QUANTITIES:

@@ -1407,9 +1407,15 @@ Kaye & Laby 3.4.2 tabulates the saturation vapour pressure of water in kPa for t
 
 A new thermodynamics gap, saturation vapour pressure of water versus temperature, opens and closes with this slice. That adds 16 records.
 
+### Fluids: surface tensions (Kaye & Laby)
+
+Kaye & Laby 2.2.5 prints surface tensions in mN m⁻¹. The board now holds γ at the melting point for 10 liquid metals, e.g. aluminium `871`, iron `1862`, mercury `489`, and gallium `711`; liquid oxygen `13.40` at −184 °C and liquid nitrogen `5.99` at −183 °C; 13 organic liquids at 20 °C, e.g. acetone `23.46`, benzene `28.88`, ethanol `22.39`, glycerol `63.4`, and methanol `22.50`; and water against air at 0, 20, 25, and 100 °C, `75.7`, `72.75`, `72.0`, `58.8`. The water values are kept beside the IAPWS 2014 values already on the board. The temperature slopes and equation constants are not stored. No uncertainty is printed.
+
+A new fluids gap, surface tensions of liquids other than water, opens and closes with this slice. That adds 29 records.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.165.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.166.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.

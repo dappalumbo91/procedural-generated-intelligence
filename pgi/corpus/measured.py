@@ -7086,7 +7086,68 @@ KAYELABY_VP_B21: tuple[Quantity, ...] = (
 )
 
 
-QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19 + CMD3_2023_B19 + AUGER2020_B20 + SEARS1992_SCATTERING_B20 + HUBBELL1995_B20 + NIST_ISO_B20 + KAYELABY_RHO_BP_B20 + KAYELABY_EXPANSION_B20 + KAYELABY_BOND_B21 + KAYELABY_SOLUBILITY_B21 + KAYELABY_VP_B21
+_KL_225_SOURCE = "Kaye & Laby, Tables of Physical and Chemical Constants, Section 2.2.5 Surface tensions (National Physical Laboratory, online edition; B. J. Keene)."
+_KL_225_WB = "https://web.archive.org/web/20170122123508/http://www.kayelaby.npl.co.uk/general_physics/2_2/2_2_5.html"
+
+
+def _st(key: str, liquid: str, t: str, value: str, table: str, row: str) -> Quantity:
+    return _q(
+        f"kayelaby_st.{key}",
+        f"surface tension of {liquid} at {t} (Kaye & Laby 2.2.5)",
+        f"gamma({liquid}, {t})",
+        value,
+        "",
+        "mN m^-1",
+        kind=_KL_KIND,
+        source=_KL_225_SOURCE,
+        edition=_KL_EDITION,
+        url=_KL_NPL,
+        retrieved_from=_KL_225_WB,
+        keys=("surface tension", "kaye and laby"),
+        phrases=(f"surface tension of {liquid}", "surface tensions of liquids"),
+        notes=(f"The '{table}' table prints gamma = {value} mN m^-1 for {liquid} at {t}; the transcribed row is '{row}'.", _KL_RETIRED),
+    )
+
+
+_MET = "Surface tension of various liquids: Metallic elements (gamma at the melting point t_m)"
+_INORG = "Surface tension of various liquids: Inorganic"
+_ORG = "Surface tension of various liquids: Organic"
+_WAT = "Surface tension of water against air"
+
+KAYELABY_ST_B21: tuple[Quantity, ...] = (
+    _st("aluminium_tm", "liquid aluminium", "its melting point 660 °C", "871", _MET, "Aluminium 660 871 −0.155 660–1400"),
+    _st("copper_tm", "liquid copper", "its melting point 1085 °C", "1330", _MET, "Copper 1085 1330 −0.23 1085–1400"),
+    _st("gallium_tm", "liquid gallium", "its melting point 30 °C", "711", _MET, "Gallium 30 711 −0.070 30–1500"),
+    _st("gold_tm", "liquid gold", "its melting point 1065 °C", "1145", _MET, "Gold 1065 1145 −0.20 1065–1600"),
+    _st("iron_tm", "liquid iron", "its melting point 1530 °C", "1862", _MET, "Iron 1530 1862 −0.39 1530–1900"),
+    _st("lead_tm", "liquid lead", "its melting point 327 °C", "457", _MET, "Lead 327 457 −0.11 320–1100"),
+    _st("mercury_tm", "mercury", "its melting point -38 °C", "489", _MET, "Mercury –38 489 −0.231 −38–200"),
+    _st("silver_tm", "liquid silver", "its melting point 960 °C", "925", _MET, "Silver 960 925 –0.21 960–1600"),
+    _st("sodium_tm", "liquid sodium", "its melting point 98 °C", "197", _MET, "Sodium 98 197 −0.09 98–600"),
+    _st("tin_tm", "liquid tin", "its melting point 232 °C", "562", _MET, "Tin 232 562 −0.103 232–1400"),
+    _st("oxygen_m184c", "liquid oxygen", "-184 °C", "13.40", _INORG, "Oxygen −184 13.40 –33.72 0.2561 −202 to −184"),
+    _st("nitrogen_m183c", "liquid nitrogen", "-183 °C", "5.99", _INORG, "Nitrogen −183 5.99 –35.48 0.2266 −195 to −183"),
+    _st("acetic_acid_20c", "acetic acid", "20 °C", "27.59", _ORG, "Acetic acid 20 27.59 29.58 0.099 4 20–90"),
+    _st("acetone_20c", "acetone", "20 °C", "23.46", _ORG, "Acetone 20 23.46 26.26 0.112 20–50"),
+    _st("aniline_20c", "aniline", "20 °C", "42.67", _ORG, "Aniline 20 42.67 44.83 0.108 5 15–90"),
+    _st("benzene_20c", "benzene", "20 °C", "28.88", _ORG, "Benzene 20 28.88 31.50 0.128 7 10–80"),
+    _st("ccl4_20c", "carbon tetrachloride", "20 °C", "27.04", _ORG, "Carbon tetrachloride 20 27.04 29.49 0.122 4 15–105"),
+    _st("chloroform_20c", "chloroform", "20 °C", "27.32", _ORG, "Chloroform 20 27.32 29.91 0.129 5 15–75"),
+    _st("diethyl_ether_20c", "diethyl ether", "20 °C", "17.10", _ORG, "Di-ethyl ether 20 17.10 18.92 0.090 8 15–30"),
+    _st("ethanol_20c", "ethanol", "20 °C", "22.39", _ORG, "Ethanol 20 22.39 24.05 0.083 2 10–70"),
+    _st("glycerol_20c", "glycerol", "20 °C", "63.4", _ORG, "Glycerol 20 63.4 65.17 0.088 45 20–150"),
+    _st("hexane_20c", "n-hexane", "20 °C", "18.40", _ORG, "n-Hexane 20 18.40 20.44 0.102 2 10–60"),
+    _st("octane_20c", "n-octane", "20 °C", "21.62", _ORG, "n-Octane 20 21.62 23.52 0.095 09 10–120"),
+    _st("methanol_20c", "methanol", "20 °C", "22.50", _ORG, "Methanol 20 22.50 24.00 0.077 3 10–60"),
+    _st("toluene_20c", "toluene", "20 °C", "28.52", _ORG, "Toluene 20 28.52 30.90 0.188 9 10–100"),
+    _st("water_0c", "water against air", "0 °C", "75.7", _WAT, "Temp/°C 0 ... gamma 75.7"),
+    _st("water_20c", "water against air", "20 °C", "72.75", _WAT, "Temp/°C 20 ... gamma 72.75"),
+    _st("water_25c", "water against air", "25 °C", "72.0", _WAT, "Temp/°C 25 ... gamma 72.0"),
+    _st("water_100c", "water against air", "100 °C", "58.8", _WAT, "Temp/°C 100 ... gamma 58.8"),
+)
+
+
+QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19 + CMD3_2023_B19 + AUGER2020_B20 + SEARS1992_SCATTERING_B20 + HUBBELL1995_B20 + NIST_ISO_B20 + KAYELABY_RHO_BP_B20 + KAYELABY_EXPANSION_B20 + KAYELABY_BOND_B21 + KAYELABY_SOLUBILITY_B21 + KAYELABY_VP_B21 + KAYELABY_ST_B21
 BOUNDS = BOUNDS + IUPAC_ATOMIC_WEIGHT_INTERVALS + HIGGS_WIDTH_BOUNDS + NULL_BOUNDS + GPA_BOUND + COULOMB_BOUNDS + NULL_B13_BOUNDS + NUFIT_PMNS + COMPASS15_BOUNDS + AUGER2020_BOUNDS_B20
 
 

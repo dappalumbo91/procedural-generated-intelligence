@@ -1812,3 +1812,18 @@ kayelaby.npl.co.uk is retired; the Internet Archive copy is the cited substitute
 That is 16 records.
 
 `python -m unittest discover -s tests -v` finished 511 tests, 0 failures, about 1325.03 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — Fluids: surface tensions pgi-0.166.0
+
+Added these records:
+
+- liquid metals at their melting points (10);
+- liquid oxygen and nitrogen (2);
+- organic liquids at 20 °C (13);
+- water against air at 0, 20, 25, 100 °C (4).
+
+kayelaby.npl.co.uk is retired; the Internet Archive copy is the cited substitute.
+
+That is 29 records.
+
+`python -m unittest discover -s tests -v` finished 513 tests, 0 failures, about 1004.12 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
