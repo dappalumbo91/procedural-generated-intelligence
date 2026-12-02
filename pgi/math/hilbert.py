@@ -7,7 +7,7 @@ linear in the second argument and conjugate-linear in the first:
 Gram–Schmidt is kept only when the result is orthonormal: Q† Q = I.
 A matrix is Hermitian only when A† = A, and unitary only when both
 A† A and A A† are the identity. A commutator is AB − BA. The Pauli
-matrices satisfy [σ_i, σ_j] = 2 i ε_ijk σ_k, checked exactly. The spectral decomposition of a Hermitian matrix is kept only when H = U D U†, U is unitary, and D is real diagonal. Eigenvalues may lie in the radical tower Q, Q(√d), Q(√d, √e), or Q(√d, √e, √f), or in a totally real field Q(α) when the characteristic polynomial is an irreducible that splits completely over the reals and each eigenvector norm is a square in that field. Tensor products
+matrices satisfy [σ_i, σ_j] = 2 i ε_ijk σ_k, checked exactly. The spectral decomposition of a Hermitian matrix is kept only when H = U D U†, U is unitary, and D is real diagonal. Eigenvalues may lie in the radical tower Q, Q(√d), Q(√d, √e), or Q(√d, √e, √f), or in a totally real field Q(α) when an irreducible factor of the characteristic polynomial splits completely over the reals, the complementary factors split in the radical tower, and each algebraic eigenvector norm is a square in that field. Tensor products
 are the Kronecker product, checked on the identity and on Pauli
 matrices. The computational basis kets and the spin-1/2 states
 |+⟩, |−⟩ are unit vectors and are orthonormal as a pair.
@@ -774,24 +774,32 @@ def _rational_hermitian_entries(value: CMatrix) -> tuple[tuple[Ratio, ...], ...]
     return tuple(rows)
 
 
-def _spectral_algebraic(value: CMatrix, roots: tuple) -> tuple[CMatrix, CMatrix]:
+def _is_high_algebraic(root: object) -> bool:
     from pgi.math.algebraic import AlgebraicReal, degree
 
+    return isinstance(root, AlgebraicReal) and degree(root.coeffs) >= 3
+
+
+def _spectral_algebraic(value: CMatrix, roots: tuple) -> tuple[CMatrix, CMatrix]:
+    from pgi.math.algebraic import degree
+
     n = value.nrows
-    if any(not isinstance(root, AlgebraicReal) for root, _mult in roots):
-        raise NotExact("this characteristic polynomial mixed a rational or tower factor with a higher-degree factor")
-    polys = {root.coeffs for root, _mult in roots}
+    algebraic = [(root, mult) for root, mult in roots if _is_high_algebraic(root)]
+    tower = [(root, mult) for root, mult in roots if not _is_high_algebraic(root)]
+    if not algebraic:
+        raise NotExact("this Hermitian matrix has no exact algebraic eigenvalue the kernel can use")
+    polys = {root.coeffs for root, _mult in algebraic}
     if len(polys) != 1:
         raise NotExact("this characteristic polynomial has more than one higher-degree factor")
     minpoly = require_minpoly(next(iter(polys)))
-    if degree(minpoly) != n:
-        raise NotExact("this algebraic eigenspace does not fill the matrix order")
     if not splits_completely(minpoly):
         raise NotExact("a Hermitian characteristic factor did not split over the reals")
-    if any(mult != 1 for _root, mult in roots):
+    if any(mult != 1 for _root, mult in algebraic):
         raise NotExact("this algebraic eigenvalue is not simple")
-    if len(roots) != n:
+    if sum(mult for _root, mult in algebraic) != degree(minpoly):
         raise NotExact("this characteristic polynomial did not split into algebraic factors of full degree")
+    if sum(mult for _root, mult in roots) != n:
+        raise NotExact("this characteristic polynomial did not split into factors of full degree")
     entries = _rational_hermitian_entries(value)
     generator = generator_coords(minpoly)
     shifted = []
@@ -819,9 +827,10 @@ def _spectral_algebraic(value: CMatrix, roots: tuple) -> tuple[CMatrix, CMatrix]
     except NotExact as exc:
         raise NotExact("this eigenvector norm has no square root in the coefficient field") from exc
     # One field square root, with its sign fixed at the first real embedding.
-    # Every column is that same unit vector evaluated at its eigenvalue, so
-    # the entries are one polynomial in the root.
-    first_sign = field_sign_at(scale, minpoly, roots[0][0].index)
+    # Every algebraic column is that same unit vector evaluated at its
+    # eigenvalue, so the entries are one polynomial in the root.
+    first_index = algebraic[0][0].index
+    first_sign = field_sign_at(scale, minpoly, first_index)
     if first_sign < 0:
         scale = field_neg(scale, minpoly)
     elif first_sign == 0:
@@ -832,9 +841,20 @@ def _spectral_algebraic(value: CMatrix, roots: tuple) -> tuple[CMatrix, CMatrix]
         raise KernelError("this algebraic eigenvector was not a unit")
     columns: list[tuple] = []
     values: list = []
-    for root, _mult in roots:
-        columns.append(tuple(galois_embed(component, minpoly, root.index) for component in unit))
-        values.append(galois_embed(generator, minpoly, root.index))
+    for root, multiplicity in roots:
+        if _is_high_algebraic(root):
+            columns.append(tuple(galois_embed(component, minpoly, root.index) for component in unit))
+            values.append(galois_embed(generator, minpoly, root.index))
+            continue
+        lam = _cnum_from_root(root)
+        space = _eigenspace(value, lam)
+        if len(space) != multiplicity:
+            raise NotExact("this eigenspace dimension did not match the algebraic multiplicity")
+        for vector in space:
+            columns.append(tuple(vector.rows[i][0] for i in range(n)))
+            values.append(lam)
+    if len(columns) != n:
+        raise NotExact("this characteristic polynomial did not split into factors of full degree")
     u = CMatrix(tuple(tuple(columns[j][i] for j in range(n)) for i in range(n)))
     d = CMatrix(
         tuple(

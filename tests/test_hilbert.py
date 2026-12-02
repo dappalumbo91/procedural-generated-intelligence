@@ -245,6 +245,34 @@ class HilbertTests(unittest.TestCase):
         unitary_flag = run(Request(ask=f"what is unitary(spectral({matrix}))", seed=1))
         self.assertEqual(unitary_flag.claims[0].atom, "value(1)")
 
+    def test_cubic_factor_that_does_not_fill_the_order(self) -> None:
+        matrix = "[[2, 0, 0, 0], [0, 0, 1, 0], [0, 1, 0, 1], [0, 0, 1, 1]]"
+        diagonal = run(Request(ask=f"what is eigendiag({matrix})", seed=1))
+        self.assertEqual(
+            diagonal.claims[0].atom,
+            "cmatrix([[root(x^3 - x^2 - 2 * x + 1, 1), 0, 0, 0], [0, root(x^3 - x^2 - 2 * x + 1, 2), 0, 0], [0, 0, root(x^3 - x^2 - 2 * x + 1, 3), 0], [0, 0, 0, 2]])",
+        )
+        unitary = run(Request(ask=f"what is spectral({matrix})", seed=1))
+        self.assertEqual(
+            unitary.claims[0].atom,
+            "cmatrix([[0, 0, 0, 1], [6/7 - 1/7 * root(x^3 - x^2 - 2 * x + 1, 1) - 2/7 * root(x^3 - x^2 - 2 * x + 1, 1)^2, 6/7 - 1/7 * root(x^3 - x^2 - 2 * x + 1, 2) - 2/7 * root(x^3 - x^2 - 2 * x + 1, 2)^2, 6/7 - 1/7 * root(x^3 - x^2 - 2 * x + 1, 3) - 2/7 * root(x^3 - x^2 - 2 * x + 1, 3)^2, 0], [2/7 + 2/7 * root(x^3 - x^2 - 2 * x + 1, 1) - 3/7 * root(x^3 - x^2 - 2 * x + 1, 1)^2, 2/7 + 2/7 * root(x^3 - x^2 - 2 * x + 1, 2) - 3/7 * root(x^3 - x^2 - 2 * x + 1, 2)^2, 2/7 + 2/7 * root(x^3 - x^2 - 2 * x + 1, 3) - 3/7 * root(x^3 - x^2 - 2 * x + 1, 3)^2, 0], [-3/7 - 3/7 * root(x^3 - x^2 - 2 * x + 1, 1) + 1/7 * root(x^3 - x^2 - 2 * x + 1, 1)^2, -3/7 - 3/7 * root(x^3 - x^2 - 2 * x + 1, 2) + 1/7 * root(x^3 - x^2 - 2 * x + 1, 2)^2, -3/7 - 3/7 * root(x^3 - x^2 - 2 * x + 1, 3) + 1/7 * root(x^3 - x^2 - 2 * x + 1, 3)^2, 0]])",
+        )
+        rebuilt = run(
+            Request(
+                ask=(
+                    f"prove spectral({matrix}) * eigendiag({matrix}) * dagger(spectral({matrix})) "
+                    f"= {matrix}"
+                ),
+                seed=1,
+            )
+        )
+        self.assertEqual(
+            rebuilt.claims[0].atom,
+            f"identity(spectral({matrix}) * eigendiag({matrix}) * dagger(spectral({matrix})) = {matrix})",
+        )
+        unitary_flag = run(Request(ask=f"what is unitary(spectral({matrix}))", seed=1))
+        self.assertEqual(unitary_flag.claims[0].atom, "value(1)")
+
     def test_tensor_products_and_spin_half(self) -> None:
 
         product = run(Request(ask="what is tensor(ket(0), ket(1))", seed=1))

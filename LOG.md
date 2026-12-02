@@ -1651,3 +1651,11 @@ The 10.7% Table IX normalization error is noted and not combined with the shape 
 That is 31 records.
 
 `python -m unittest discover -s tests -v` finished 472 tests, 0 failures, about 874.24 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — A cubic factor that does not fill the matrix order pgi-0.152.0
+
+A real rational Hermitian matrix may have one irreducible characteristic factor of degree three or more that splits completely over the reals, with the complementary factors splitting in the radical tower, when each algebraic eigenvector norm is a square in Q(alpha). The 4x4 block matrix [[2, 0, 0, 0], [0, 0, 1, 0], [0, 1, 0, 1], [0, 0, 1, 1]] has characteristic polynomial (x - 2)(x^3 - x^2 - 2x + 1). The cubic factor does not fill the matrix order, the complementary eigenvalue is 2, U is unitary, and spectral(H) * eigendiag(H) * dagger(spectral(H)) rebuilds H exactly. A factor of degree four or more that does not denest, more than one higher-degree factor, a matrix whose entries leave the rationals while mixing a tower with a higher-degree factor, and a norm that is not a square in Q(alpha) stay open. A general L2 function outside the already admitted classes, completeness of L2, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay open.
+
+Further sourced physics data is being admitted on a parallel stream.
+
+`python -m unittest discover -s tests -v` finished 473 tests, 0 failures, about 899.10 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
