@@ -1582,3 +1582,18 @@ Complex scalars in the packed radical tower now go up to four independent square
 Further sourced physics data is being admitted on a parallel stream.
 
 `python -m unittest discover -s tests -v` finished 462 tests, 0 failures, about 921.08 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — Particle: proton spin and structure pgi-0.147.0
+
+Added these records:
+
+- PDG 2026 proton electric and magnetic polarizabilities, OUR AVERAGE and three experimental rows (8);
+- HERMES a0 and the EMC ΔΣ as HERMES quotes it (2);
+- COMPASS 2007 a0, â0, and ηΣ, and the COMPASS 2015 ΔΣ interval (3 + 1 bound);
+- Jefferson Lab μ_p G_E^p/G_M^p from Punjabi, Gayou, and Puckett (20).
+
+The EMC papers were not independently retrieved; that ΔΣ is stored as HERMES prints it, with a substitute note. The proton-spin gap closes. The coverage catalogue adds sourceable gaps for HVP/R(s), accelerator neutrino-nucleon cross sections, exoplanet masses and radii, melting points and specific heats of the elements, and the U.S. Standard Atmosphere 1976. A cosmic-ray gap was not added, because a printed flux table was not obtained.
+
+That is 34 records.
+
+`python -m unittest discover -s tests -v` finished 464 tests, 0 failures, about 894.55 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.

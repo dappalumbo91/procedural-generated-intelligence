@@ -2181,6 +2181,31 @@ class SoundScPlasmaB18Tests(unittest.TestCase):
         self.assertEqual(quantity("nrl2023.sigmav_dt_10_0kev").value_text, "1.1 e-16")
         self.assertEqual(quantity("nrl2023.corona.n").uncertainty_kind, "no uncertainty printed")
 
+class ProtonSpinB19Tests(unittest.TestCase):
+    def test_values_as_printed(self) -> None:
+        a0 = quantity("hermes2007.a0")
+        self.assertEqual((a0.value_text, a0.uncertainty_text), ("0.330", "0.011"))
+        self.assertTrue(any("0.330 ± 0.011(theo.) ± 0.025(exp.) ± 0.028(evol.)" in n for n in a0.notes))
+        emc = quantity("hermes2007.emc_delta_sigma")
+        self.assertEqual((emc.value_text, emc.uncertainty_text, emc.systematic_text), ("0.120", "0.094", "0.138"))
+        c = quantity("compass2007.a0")
+        self.assertEqual((c.value_text, c.uncertainty_text, c.systematic_text), ("0.35", "0.03", "0.05"))
+        self.assertEqual(quantity("pdg2026.alpha_p").value_text, "11.5")
+        self.assertEqual(quantity("pdg2026.beta_p").value_text, "2.31")
+        self.assertEqual(quantity("punjabi2005.mu_ge_gm_q2_0p49").value_text, "0.979")
+        self.assertEqual(quantity("gayou2002.mu_ge_gm_q2_5p54").value_text, "0.278")
+        gep = quantity("puckett2017.mu_ge_gm_q2_8p537")
+        self.assertEqual((gep.value_text, gep.uncertainty_text, gep.systematic_text), ("0.145", "0.175", "0.024"))
+        b = [x for x in BOUNDS if x.id == "compass2015.delta_sigma"][0]
+        self.assertEqual((b.lower_text, b.upper_text), ("0.26", "0.36"))
+
+    def test_disagreements_stay_visible(self) -> None:
+        emc, hermes = quantity("hermes2007.emc_delta_sigma"), quantity("hermes2007.a0")
+        self.assertGreater(hermes.value - emc.value, emc.uncertainty)
+        olmos, pdg = quantity("pdg2026.beta_p.olmosdeleon2001"), quantity("pdg2026.beta_p")
+        self.assertNotEqual(olmos.value, pdg.value)
+        self.assertLess(quantity("puckett2017.mu_ge_gm_q2_8p537").value, quantity("punjabi2005.mu_ge_gm_q2_0p49").value)
+
 class Gw150914Tests(unittest.TestCase):
     def test_intervals_are_ninety_percent_and_well_formed(self) -> None:
         for item in QUANTITIES:

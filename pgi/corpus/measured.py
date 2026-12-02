@@ -5452,8 +5452,335 @@ SOUND_SC_PLASMA_B18: tuple[Quantity, ...] = (
 )
 
 
-QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18
-BOUNDS = BOUNDS + IUPAC_ATOMIC_WEIGHT_INTERVALS + HIGGS_WIDTH_BOUNDS + NULL_BOUNDS + GPA_BOUND + COULOMB_BOUNDS + NULL_B13_BOUNDS + NUFIT_PMNS
+_PDG_P_LISTING = "https://pdg.lbl.gov/2026/listings/rpp2026-list-p.pdf"
+_PDG_P_SOURCE = (
+    "F. Takahashi et al. (Particle Data Group), Review of Particle Physics, Int. J. Mod. Phys. A 41, 2630011 (2026), "
+    "proton listing (S016), sections 'p ELECTRIC POLARIZABILITY alpha_p' and 'p MAGNETIC POLARIZABILITY beta_p'."
+)
+_PDG_P_EDITION = "PDG 2026 proton listing, created 6/1/2026 16:25"
+_PDG_P_UNIT = "1e-4 fm^3"
+_SPLIT_NOTE  # already defined
+
+
+def _pdg_pol(kind: str, key: str, name: str, symbol: str, value: str, unc: str, syst: str, printed: str, extra: tuple[str, ...] = (), split: bool = False) -> Quantity:
+    return _q(
+        f"pdg2026.{kind}_p{key}",
+        name,
+        symbol,
+        value,
+        unc,
+        _PDG_P_UNIT,
+        kind=_SPLIT_KIND if split else "standard uncertainty",
+        systematic_text=syst,
+        source=_PDG_P_SOURCE,
+        edition=_PDG_P_EDITION,
+        url=_PDG_P_LISTING,
+        retrieved_from=_PDG_P_LISTING,
+        keys=("proton polarizability", "polarizability"),
+        phrases=("proton polarizability", "proton electric polarizability" if kind == "alpha" else "proton magnetic polarizability", "nucleon polarizability"),
+        notes=(f"The listing prints {printed} in units of 10^{-4} fm^3.",) + extra,
+    )
+
+
+_HERMES_SOURCE = (
+    "A. Airapetian et al. (HERMES Collaboration), Precise determination of the spin structure function g_1 of the proton, "
+    "deuteron, and neutron, Phys. Rev. D 75, 012007 (2007), doi:10.1103/PhysRevD.75.012007, arXiv:hep-ex/0609039."
+)
+_HERMES_PDF = "https://arxiv.org/pdf/hep-ex/0609039"
+_HERMES_URL = "https://doi.org/10.1103/PhysRevD.75.012007"
+
+_COMPASS07_SOURCE = (
+    "V. Yu. Alexakhin et al. (COMPASS Collaboration), The deuteron spin-dependent structure function g_1^d and its first moment, "
+    "Phys. Lett. B 647, 8-17 (2007), doi:10.1016/j.physletb.2006.12.076, arXiv:hep-ex/0609038."
+)
+_COMPASS07_PDF = "https://arxiv.org/pdf/hep-ex/0609038"
+_COMPASS07_URL = "https://doi.org/10.1016/j.physletb.2006.12.076"
+
+_COMPASS15_SOURCE = (
+    "C. Adolph et al. (COMPASS Collaboration), The spin structure function g_1^p of the proton and a test of the Bjorken sum rule, "
+    "Phys. Lett. B 753, 18-28 (2016), doi:10.1016/j.physletb.2015.11.064, arXiv:1503.08935."
+)
+_COMPASS15_PDF = "https://arxiv.org/pdf/1503.08935"
+_COMPASS15_URL = "https://doi.org/10.1016/j.physletb.2015.11.064"
+
+_PUNJABI_SOURCE = (
+    "V. Punjabi et al., Proton elastic form factor ratios to Q^2 = 3.5 GeV^2 by polarization transfer, "
+    "Phys. Rev. C 71, 055202 (2005), doi:10.1103/PhysRevC.71.055202, arXiv:nucl-ex/0501018, Table VI."
+)
+_PUNJABI_PDF = "https://arxiv.org/pdf/nucl-ex/0501018"
+_PUNJABI_URL = "https://doi.org/10.1103/PhysRevC.71.055202"
+
+_GAYOU_SOURCE = (
+    "O. Gayou et al. (Jefferson Lab Hall A Collaboration), Measurement of G_E^p/G_M^p in vec-ep to e vec-p to Q^2 = 5.6 GeV^2, "
+    "Phys. Rev. Lett. 88, 092301 (2002), doi:10.1103/PhysRevLett.88.092301, arXiv:nucl-ex/0111010, Table I."
+)
+_GAYOU_PDF = "https://arxiv.org/pdf/nucl-ex/0111010"
+_GAYOU_URL = "https://doi.org/10.1103/PhysRevLett.88.092301"
+
+_PUCKETT_SOURCE = (
+    "A. J. R. Puckett et al., Polarization transfer observables in elastic electron-proton scattering at Q^2 = 2.5, 5.2, 6.8, and 8.5 GeV^2, "
+    "Phys. Rev. C 96, 055203 (2017), doi:10.1103/PhysRevC.96.055203, arXiv:1707.08587."
+)
+_PUCKETT_PDF = "https://arxiv.org/pdf/1707.08587"
+_PUCKETT_URL = "https://doi.org/10.1103/PhysRevC.96.055203"
+
+_FF_KEYS = ("proton form factor", "ge/gm", "jefferson lab")
+_FF_PHRASES = ("proton form factor ratio", "ge/gm ratio", "recoil polarization form factor")
+_SPIN_KEYS = ("proton spin", "quark spin")
+_SPIN_PHRASES = ("proton spin", "quark spin fraction", "singlet axial charge")
+
+
+def _punjabi(q2: str, dq2: str, chi: str, value: str, stat: str, syst: str, ptpl: str) -> Quantity:
+    return _q(
+        f"punjabi2005.mu_ge_gm_q2_{q2.replace('.', 'p')}",
+        f"proton form-factor ratio mu_p G_E^p/G_M^p at Q^2 = {q2} GeV^2 (Punjabi 2005, JLab Hall A)",
+        "mu_p G_E^p/G_M^p",
+        value,
+        stat,
+        "",
+        kind=_SPLIT_KIND,
+        systematic_text=syst,
+        source=_PUNJABI_SOURCE,
+        edition="Phys. Rev. C 71, 055202 (2005); arXiv:nucl-ex/0501018",
+        url=_PUNJABI_URL,
+        retrieved_from=_PUNJABI_PDF,
+        keys=_FF_KEYS,
+        phrases=_FF_PHRASES,
+        notes=(
+            f"Table VI prints Q^2 = {q2}±{dq2} GeV^2, chi_theta = {chi} deg, mu_p G_E^p/G_M^p = {value} ± {stat} (stat) with Delta_sys = {syst}, and P_t/P_l = {ptpl}.",
+            "The table caption says the statistical uncertainty is 1 sigma. This is the archival publication of the Hall A polarization-transfer measurement first reported in M. K. Jones et al., Phys. Rev. Lett. 84, 1398 (2000).",
+            _SPLIT_NOTE,
+        ),
+    )
+
+
+def _gayou(q2: str, dq2: str, value: str, stat: str, syst: str) -> Quantity:
+    return _q(
+        f"gayou2002.mu_ge_gm_q2_{q2.replace('.', 'p')}",
+        f"proton form-factor ratio mu_p G_E^p/G_M^p at <Q^2> = {q2} GeV^2 (Gayou 2002, JLab Hall A)",
+        "mu_p G_E^p/G_M^p",
+        value,
+        stat,
+        "",
+        kind=_SPLIT_KIND,
+        systematic_text=syst,
+        source=_GAYOU_SOURCE,
+        edition="Phys. Rev. Lett. 88, 092301 (2002); arXiv:nucl-ex/0111010",
+        url=_GAYOU_URL,
+        retrieved_from=_GAYOU_PDF,
+        keys=_FF_KEYS,
+        phrases=_FF_PHRASES,
+        notes=(
+            f"Table I prints <Q^2> ± Delta Q^2 = {q2}±{dq2} GeV^2, mu_p G_E^p/G_M^p = {value}, Delta_stat = {stat} (1 sigma), Delta_sys = {syst}.",
+            _SPLIT_NOTE,
+        ),
+    )
+
+
+def _puckett(table: str, tag: str, q2: str, value: str, stat: str, syst: str, extra: str) -> Quantity:
+    return _q(
+        f"puckett2017.mu_ge_gm_{tag}",
+        f"proton form-factor ratio mu_p G_E^p/G_M^p at central Q^2 = {q2} GeV^2 (Puckett 2017, {table})",
+        "mu_p G_E^p/G_M^p",
+        value,
+        stat,
+        "",
+        kind=_SPLIT_KIND,
+        systematic_text=syst,
+        source=_PUCKETT_SOURCE + f" {table}.",
+        edition="Phys. Rev. C 96, 055203 (2017); arXiv:1707.08587",
+        url=_PUCKETT_URL,
+        retrieved_from=_PUCKETT_PDF,
+        keys=_FF_KEYS,
+        phrases=_FF_PHRASES,
+        notes=(
+            f"{table} prints R ± Delta R_stat ± Delta R_syst (final) = {value} ± {stat} ± {syst} at central Q^2 = {q2} GeV^2. {extra}",
+            "These results supersede the originally published GEp-III and GEp-2γ values, as the table captions state.",
+            _SPLIT_NOTE,
+        ),
+    )
+
+
+PROTON_SPIN_STRUCTURE_B19: tuple[Quantity, ...] = (
+    # --- PDG 2026 polarizabilities (listing, as printed) ---
+    _pdg_pol("alpha", "", "proton electric polarizability (PDG 2026 average)", "alpha_p", "11.5", "0.4", "",
+             "11.5 ± 0.4 OUR AVERAGE", extra=("The listing says 'Error includes scale factor of 1.1'.", "The magnetic-polarizability section states a dispersion sum-rule constraint alpha + beta = (14.2 ± 0.5) × 10^{-4} fm^3, and that the errors on alpha_p and beta_p are anticorrelated because of this constraint. The sum-rule value is not stored as a separate measurement.")),
+    _pdg_pol("beta", "", "proton magnetic polarizability (PDG 2026 average)", "beta_p", "2.31", "0.29", "",
+             "2.31± 0.29 OUR AVERAGE", extra=("The listing says 'Error includes scale factor of 1.1'.", "The listing states a dispersion sum-rule constraint alpha + beta = (14.2 ± 0.5) × 10^{-4} fm^3, with errors anticorrelated with those on alpha_p.")),
+    _pdg_pol("alpha", ".olmosdeleon2001", "proton electric polarizability (Olmos de León 2001, TAPS data alone, as printed by PDG 2026)", "alpha_p", "11.9", "0.5", "1.3",
+             "11.9 ± 0.5 ± 1.3  OLMOSDEL... 01 CNTR γ p Compton scattering", split=True,
+             extra=("PDG footnote 4: this result uses the TAPS data alone, and does not use the (re-evaluated) sum-rule constraint that alpha + beta = (13.8 ± 0.4) × 10^{-4} fm^3.", _SPLIT_NOTE)),
+    _pdg_pol("beta", ".olmosdeleon2001", "proton magnetic polarizability (Olmos de León 2001, TAPS data alone, as printed by PDG 2026)", "beta_p", "1.2", "0.7", "0.5",
+             "1.2 ± 0.7 ± 0.5  OLMOSDEL... 01 CNTR γ p Compton scattering", split=True,
+             extra=("PDG footnote 5 on beta_p: this result uses the TAPS data alone, and does not use the (re-evaluated) sum-rule constraint that alpha + beta = (13.8 ± 0.4) × 10^{-4} fm^3.", _SPLIT_NOTE)),
+    _pdg_pol("alpha", ".macgibbon1995", "proton electric polarizability (MacGibbon 1995 Compton-scattering experiment, as printed by PDG 2026)", "alpha_p", "12.5", "0.6", "0.9",
+             "12.5 ± 0.6 ± 0.9  MACGIBBON 95 CNTR γ p Compton scattering", split=True,
+             extra=("This is the experimental (CNTR) row, not the MACGIBBON 95 RVUE global average, which PDG prints separately.", _SPLIT_NOTE)),
+    _pdg_pol("beta", ".macgibbon1995", "proton magnetic polarizability (MacGibbon 1995 Compton-scattering experiment, as printed by PDG 2026)", "beta_p", "1.7", "0.6", "0.9",
+             "1.7 ± 0.6 ± 0.9  MACGIBBON 95 CNTR γ p Compton scattering", split=True,
+             extra=("This is the experimental (CNTR) row, not the MACGIBBON 95 RVUE global average, which PDG prints separately.", _SPLIT_NOTE)),
+    _pdg_pol("alpha", ".mornacchi2022", "proton electric polarizability (Mornacchi 2022 fit of RCS data, as printed by PDG 2026)", "alpha_p", "12.7", "0.8", "0.1",
+             "12.7 ± 0.8 ± 0.1  MORNACCHI 22 FIT  Fit of RCS data sets", split=True,
+             extra=("PDG footnote 1: Mornacchi 22 perform the first simultaneous extraction of the six leading-order proton polarizabilities using fixed-t subtracted dispersion relations and a bootstrap-based fitting technique.", _SPLIT_NOTE)),
+    _pdg_pol("beta", ".mornacchi2022", "proton magnetic polarizability (Mornacchi 2022 fit of RCS data, as printed by PDG 2026)", "beta_p", "2.4", "0.6", "0.1",
+             "2.4 ± 0.6 ± 0.1  MORNACCHI 22 FIT  Fit of RCS data sets", split=True,
+             extra=("PDG footnote 1: Mornacchi 22 perform the first simultaneous extraction of the six leading-order proton polarizabilities using fixed-t subtracted dispersion relations and a bootstrap-based fitting technique.", _SPLIT_NOTE)),
+    # --- HERMES a0 and the EMC value as HERMES quotes it ---
+    _q(
+        "hermes2007.a0",
+        "flavour-singlet axial charge a0 of the nucleon from HERMES g1 data at Q^2 = 5 GeV^2",
+        "a_0",
+        "0.330",
+        "0.011",
+        "",
+        kind="uncertainty as printed, level not stated",
+        source=_HERMES_SOURCE,
+        edition="Phys. Rev. D 75, 012007 (2007); arXiv:hep-ex/0609039v2",
+        url=_HERMES_URL,
+        retrieved_from=_HERMES_PDF,
+        keys=_SPIN_KEYS,
+        phrases=_SPIN_PHRASES,
+        notes=(
+            "The abstract prints 'a value of 0.330 ± 0.011(theo.) ± 0.025(exp.) ± 0.028(evol.) is obtained for the flavor-singlet axial charge a0 in a leading-twist NNLO analysis', at Q^2 = 5 GeV^2, neglecting any possible contribution to the g_1^d integral from the region x ≤ 0.021.",
+            "The three uncertainties are not combined here. The first printed part (theo., 0.011) is stored as the uncertainty field; the experimental 0.025 and evolution 0.028 parts are kept only in this note and in the printed string.",
+        ),
+    ),
+    _q(
+        "hermes2007.emc_delta_sigma",
+        "quark spin fraction Delta Sigma from a moment analysis of the EMC proton data, as quoted by HERMES 2007",
+        "Delta Sigma",
+        "0.120",
+        "0.094",
+        "",
+        kind=_SPLIT_KIND,
+        systematic_text="0.138",
+        source=_HERMES_SOURCE,
+        edition="Phys. Rev. D 75, 012007 (2007); arXiv:hep-ex/0609039v2, quoting Ashman et al. (1988)",
+        url=_HERMES_URL,
+        retrieved_from=_HERMES_PDF,
+        keys=_SPIN_KEYS,
+        phrases=_SPIN_PHRASES,
+        notes=(
+            "HERMES, in the introduction, prints: 'The first determination of ΔΣ was a moment analysis of the EMC proton data [20], using Eq. (11) and the moments of the Wilson coefficients in O(α_s^1). It resulted in ΔΣ = 0.120±0.094(stat)±0.138(sys)'.",
+            "The EMC papers (J. Ashman et al., Phys. Lett. B 206, 364 (1988) and Nucl. Phys. B 328, 1 (1989)) were not independently retrieved; this record stores the value as HERMES prints it.",
+            _SPLIT_NOTE,
+        ),
+    ),
+    # --- COMPASS 2007 a0 / eta_Sigma ---
+    _q(
+        "compass2007.a0",
+        "singlet axial matrix element a0 from the COMPASS Gamma_1^N result at Q^2 = 3 (GeV/c)^2",
+        "a_0",
+        "0.35",
+        "0.03",
+        "",
+        kind=_SPLIT_KIND,
+        systematic_text="0.05",
+        source=_COMPASS07_SOURCE,
+        edition="Phys. Lett. B 647 (2007); arXiv:hep-ex/0609038v2",
+        url=_COMPASS07_URL,
+        retrieved_from=_COMPASS07_PDF,
+        keys=_SPIN_KEYS,
+        phrases=_SPIN_PHRASES,
+        notes=(
+            "Eq. (12) prints a0(Q^2 = 3 (GeV/c)^2) = 0.35 ± 0.03 (stat.) ± 0.05 (syst.), obtained from the COMPASS Gamma_1^N result and a8 = 0.585 ± 0.025 from hyperon beta decay, assuming SU(3)_f.",
+            "The paper says the quoted systematic error accounts for the error from the evolution and for the experimental systematic error, combined in quadrature.",
+            _SPLIT_NOTE,
+        ),
+    ),
+    _q(
+        "compass2007.a0_hat",
+        "singlet axial matrix element a0-hat in the Q^2 to infinity limit, from COMPASS Gamma_1^N",
+        "a_0-hat",
+        "0.33",
+        "0.03",
+        "",
+        kind=_SPLIT_KIND,
+        systematic_text="0.05",
+        source=_COMPASS07_SOURCE,
+        edition="Phys. Lett. B 647 (2007); arXiv:hep-ex/0609038v2",
+        url=_COMPASS07_URL,
+        retrieved_from=_COMPASS07_PDF,
+        keys=_SPIN_KEYS,
+        phrases=_SPIN_PHRASES,
+        notes=(
+            "Eq. (13) prints a-hat_0 = 0.33 ± 0.03 (stat.) ± 0.05 (syst.), the matrix element a0 in the limit Q^2 → ∞, with coefficient functions through O(α_s^3).",
+            "The paper notes that the data were evolved to a common Q^2 on the basis of a fit at NLO only.",
+            _SPLIT_NOTE,
+        ),
+    ),
+    _q(
+        "compass2007.eta_sigma",
+        "singlet moment eta_Sigma from NLO QCD fits to world g1 data, at Q^2 = 3 (GeV/c)^2 (COMPASS 2007)",
+        "eta_Sigma",
+        "0.30",
+        "0.01",
+        "",
+        kind=_SPLIT_KIND,
+        systematic_text="0.02",
+        source=_COMPASS07_SOURCE,
+        edition="Phys. Lett. B 647 (2007); arXiv:hep-ex/0609038v2",
+        url=_COMPASS07_URL,
+        retrieved_from=_COMPASS07_PDF,
+        keys=_SPIN_KEYS,
+        phrases=_SPIN_PHRASES,
+        notes=(
+            "Eq. (17) prints eta_Sigma(Q^2 = 3 (GeV/c)^2) = 0.30 ± 0.01 (stat.) ± 0.02 (evol.), the singlet moment derived from NLO fits to all g1 data.",
+            "The paper says it has taken the difference between the fits with Delta G positive and negative as an estimate of the systematic error, and that in the MSbar scheme eta_Sigma is identical to the matrix element a0.",
+            "Separate fit values 0.27 ± 0.01 (stat.) (Delta G > 0) and 0.32 ± 0.01 (stat.) (Delta G < 0) are printed in Eqs. (15) and (16); they are not stored as separate records.",
+            _SPLIT_NOTE,
+        ),
+    ),
+    # --- JLab form-factor ratios ---
+    _punjabi("0.49", ".04", "105", "0.979", "0.016", "0.006", "-0.822"),
+    _punjabi("0.79", ".02", "118", "0.951", "0.012", "0.010", "-0.527"),
+    _punjabi("1.18", ".07", "136", "0.883", "0.013", "0.018", "-0.492"),
+    _punjabi("1.48", ".11", "150", "0.798", "0.029", "0.026", "-0.422"),
+    _punjabi("1.77", ".12", "164", "0.789", "0.024", "0.035", "-0.381"),
+    _punjabi("1.88", ".13", "168", "0.777", "0.024", "0.033", "-0.368"),
+    _punjabi("2.13", ".15", "181", "0.747", "0.032", "0.034", "-0.329"),
+    _punjabi("2.47", ".17", "196", "0.703", "0.023", "0.033", "-0.284"),
+    _punjabi("2.97", ".20", "218", "0.615", "0.029", "0.021", "-0.224"),
+    _punjabi("3.47", ".20", "239", "0.606", "0.042", "0.014", "-0.198"),
+    _gayou("3.50", "0.23", "0.571", "0.072", "0.007"),
+    _gayou("3.97", "0.26", "0.483", "0.052", "0.008"),
+    _gayou("4.75", "0.30", "0.385", "0.053", "0.011"),
+    _gayou("5.54", "0.34", "0.278", "0.087", "0.029"),
+    _puckett("Table X", "q2_5p200", "5.200", "0.448", "0.060", "0.006", "GEp-III setting; average Q^2 = 5.17 ± 0.12 GeV^2, <epsilon> = 0.382 ± 0.026."),
+    _puckett("Table X", "q2_6p800", "6.800", "0.348", "0.105", "0.010", "GEp-III setting; average Q^2 = 6.70 ± 0.19 GeV^2, <epsilon> = 0.519 ± 0.027."),
+    _puckett("Table X", "q2_8p537", "8.537", "0.145", "0.175", "0.024", "GEp-III setting; average Q^2 = 8.49 ± 0.17 GeV^2, <epsilon> = 0.243 ± 0.028."),
+    _puckett("Table XI", "q2_2p500_eps_0p149", "2.500", "0.6953", "0.0091", "0.0079", "GEp-2γ setting at central epsilon = 0.149; <epsilon> = 0.153 ± 0.015."),
+    _puckett("Table XI", "q2_2p500_eps_0p632", "2.500", "0.6809", "0.0070", "0.0040", "GEp-2γ setting at central epsilon = 0.632; <epsilon> = 0.638 ± 0.018."),
+    _puckett("Table XI", "q2_2p500_eps_0p783", "2.500", "0.6915", "0.0059", "0.0039", "GEp-2γ setting at central epsilon = 0.783; <epsilon> = 0.790 ± 0.017."),
+)
+
+
+COMPASS15_BOUNDS: tuple[Bound, ...] = (
+    Bound(
+        id="compass2015.delta_sigma",
+        name="first moment Delta Sigma of the singlet quark distribution at Q^2 = 3 (GeV/c)^2, from the COMPASS 2015 NLO QCD fit",
+        symbol="Delta Sigma",
+        lower_text="0.26",
+        upper_text="0.36",
+        unit="",
+        source=_COMPASS15_SOURCE,
+        edition="Phys. Lett. B 753 (2016); arXiv:1503.08935v1",
+        url=_COMPASS15_URL,
+        retrieved_from=_COMPASS15_PDF,
+        retrieved=RETRIEVED,
+        keys=_SPIN_KEYS,
+        phrases=_SPIN_PHRASES,
+        conditions=(
+            "Table 3, 'Value ranges of first moments of quark distributions, as obtained from the QCD fit when taking into account both statistical and systematic uncertainties, as detailed in the text.'",
+            "The range is printed as [ 0.26 , 0.36 ] at Q^2 = 3 (GeV/c)^2. The abstract also says Delta Sigma ranging from 0.26 to 0.36.",
+        ),
+        forbids=(),
+    ),
+)
+
+
+QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19
+BOUNDS = BOUNDS + IUPAC_ATOMIC_WEIGHT_INTERVALS + HIGGS_WIDTH_BOUNDS + NULL_BOUNDS + GPA_BOUND + COULOMB_BOUNDS + NULL_B13_BOUNDS + NUFIT_PMNS + COMPASS15_BOUNDS
 
 
 def quantity(id: str) -> Quantity:

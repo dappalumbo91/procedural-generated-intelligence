@@ -47,7 +47,7 @@ for _domain, _names in {
     "atomic": ("asd512", "rk2002", "blondel2001", "volz1996", "gutterres2002", "young1994", "rafac1999", "patterson2015", "amini2003", "ekstrom1995", "cccbdb_pol", "parthey2010", "huber1998", "knollmann2019"),
     "molecular and chemistry": ("cccbdb", "hh1979", "holsch2019", "codata_key", "crc91", "iupac_pka", "janaf1998", "gurvich1991", "iupac2021", "iapws2024", "shimanouchi1972", "cccbdb_dip", "kayelaby_e0", "kayelaby_ksp", "webbook_comb"),
     "nuclear": ("ame2020", "ddep", "ensdf", "am2013", "sears1992", "livechart", "mueller2007", "sanchez2006"),
-    "particle": ("atlas2024", "cdf2022", "cms2026", "flag2024", "mulan2013", "ucntau2021", "ucntau2025", "nist_beam2013", "lep2005", "atlas2022", "cms2022", "atlas2023", "atlas2020", "cms2019", "nufit60", "nufit50"),
+    "particle": ("atlas2024", "cdf2022", "cms2026", "flag2024", "mulan2013", "ucntau2021", "ucntau2025", "nist_beam2013", "lep2005", "atlas2022", "cms2022", "atlas2023", "atlas2020", "cms2019", "nufit60", "nufit50", "hermes2007", "compass2007", "compass2015", "punjabi2005", "gayou2002", "puckett2017"),
     "condensed matter": ("arajs1964", "ioffe", "srm767a", "wu1987", "knowles2017", "migliori2008", "kamm1964", "vallin1964", "nagamatsu2001", "drozdov2015", "nair2008", "ribeiropalau2015", "martin1973", "hpl1972", "nbs1953", "kayelaby_ferro", "danan1968", "myers1951", "nigh1963", "kayelaby_solidsound", "kayelaby_sc"),
     "mechanics": ("grs80", "leaman2015", "liu2024", "iers2010", "iersc04", "wgs84", "ccmgk2", "lemoine2013", "konopliv2013", "williams2014", "chen2015", "prem1981"),
     "electromagnetism": ("igrf14", "nbs1966", "iapwsr897", "williams1971", "matula1979", "desai1984", "nist_tn1512", "kayelaby_mag", "khatiwada2015", "havens1933", "nrl2023"),
@@ -185,6 +185,9 @@ HELD: dict[str, tuple[tuple[str, tuple[str, ...]], ...]] = {
         ("Angeli-Marinova charge radii", ("am2013.",)),
     ),
     "particle": (
+        ("proton electric and magnetic polarizabilities (PDG 2026 listing and the experimental rows it prints)", ("pdg2026.alpha_p", "pdg2026.beta_p",)),
+        ("HERMES and COMPASS singlet axial charges, and the EMC Delta Sigma as HERMES quotes it", ("hermes2007.", "compass2007.", "compass2015.",)),
+        ("Jefferson Lab recoil-polarization proton form-factor ratios (Punjabi, Gayou, Puckett)", ("punjabi2005.", "gayou2002.", "puckett2017.",)),
         ("NuFIT 6.0 global-fit oscillation parameters and J_CP^max", ("nufit60.",)),
         ("NuFIT 5.0 PMNS magnitude 3 sigma ranges", ("nufit50.",)),
         ("PDG CKM review direct determinations (V_ud, V_us, V_cb, V_ub)", ("pdg2026.ckm_direct.",)),
@@ -367,6 +370,8 @@ GAPS: dict[str, tuple[Gap, ...]] = {
         Gap("PMNS matrix element magnitudes", ("pmns",)),
         Gap("direct CKM determinations (|V_ud| from superallowed decays, inclusive and exclusive |V_cb|)", ("ckm direct determination",)),
         Gap("proton spin and structure (quark spin fraction, polarizabilities)", ("proton spin", "proton polarizability")),
+        Gap("hadronic vacuum polarization and R(s) from e+e- data", ("hadronic vacuum polarization", "r(s)")),
+        Gap("accelerator neutrino-nucleon cross sections", ("neutrino cross section",)),
     ),
     "condensed matter": (
         Gap("calorimetric Debye temperatures (Cu and Si have no reachable primary source yet)", ("calorimetric debye",)),
@@ -375,6 +380,8 @@ GAPS: dict[str, tuple[Gap, ...]] = {
         Gap("magnetic moments of ferromagnets", ("saturation magnetization",)),
         Gap("superconducting transition temperatures of more elements (Sn, Hg, In, ...)", ("transition temperature of tin", "transition temperature of mercury", "transition temperature of indium")),
         Gap("sound speeds in solids", ("longitudinal sound speed",)),
+        Gap("melting points of the elements from a named table", ("melting point of iron", "melting point of copper", "melting point of aluminium")),
+        Gap("specific heats of the elements from a named table", ("specific heat of iron", "specific heat of copper", "specific heat of aluminium")),
     ),
     "fluids": (
         Gap("measured (not correlated) air transport data", ("measured air viscosity",)),
@@ -383,6 +390,7 @@ GAPS: dict[str, tuple[Gap, ...]] = {
         Gap("diffusion coefficients", ("diffusion coefficient",)),
         Gap("helium-4 viscosity and mutual friction", ("mutual friction", "helium ii viscosity")),
         Gap("sound speeds in liquids and gases beyond air and water", ("speed of sound in helium gas", "speed of sound in ethanol", "speed of sound in seawater", "speed of sound in mercury")),
+        Gap("U.S. Standard Atmosphere 1976 sea-level and tropopause values", ("us standard atmosphere", "tropopause temperature", "sea-level air density")),
     ),
     "gravitation": (
         Gap("Pound-Rebka 1960 itself", ("id:pound1960.", "pound-rebka 1960")),
@@ -398,6 +406,7 @@ GAPS: dict[str, tuple[Gap, ...]] = {
         Gap("the solar abundance scale", ("solar abundance",)),
         Gap("solar fusion S-factors (pp chain and CNO)", ("astrophysical s-factor",)),
         Gap("the 12C(alpha,gamma)16O rate", ("12c(alpha,gamma)",)),
+        Gap("exoplanet masses and radii", ("exoplanet mass", "exoplanet radius")),
     ),
     "cosmology": (
         Gap("DESI BAO distances", ("bao distance",)),

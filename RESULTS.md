@@ -1279,9 +1279,21 @@ A real rational Hermitian matrix whose characteristic polynomial is an irreducib
 
 Complex scalars in the packed radical tower now go up to four independent square-free radicands: Q(i), Q(√d, i), Q(√d, √e, i), Q(√d, √e, √f, i), or Q(√d, √e, √f, √g, i) when d, e, f, and g are pairwise coprime square-free integers. The real basis is the sixteen products of 1, √d, √e, √f, and √g. An inverse is kept only when both products are 1. The inverse of √2 + √3 + √5 + √7 is 37/43 √2 − 29/43 √3 − 133/215 √5 + 27/43 √7 + 62/215 √30 − 10/43 √42 − 34/215 √70 + 22/215 √105, and both products are 1. The off-diagonal Hermitian matrix with those entries has eigenvalues ±(√2 + √3 + √5 + √7), and spectral(H) * eigendiag(H) * dagger(spectral(H)) rebuilds H exactly. Five or more independent square-free radicands stay open in this packed tower, so a Hermitian spectrum whose eigenvalues need five or more of them stays open, as does a factor of degree four or more that does not denest, a higher-degree factor that does not fill the matrix order, a mixed tower-and-higher-degree characteristic polynomial, and a norm that is not a square in Q(alpha).
 
+### Particle: proton spin and structure
+
+PDG 2026 (proton listing, F. Takahashi et al.) prints α_p `11.5 ± 0.4` and β_p `2.31 ± 0.29` (OUR AVERAGE, scale factor 1.1) in units of 10^{-4} fm^3, and the experimental rows it reports without a Baldin or EFT constraint: Olmos de León 2001 α `11.9 ± 0.5 ± 1.3`, β `1.2 ± 0.7 ± 0.5`; MacGibbon 1995 α `12.5 ± 0.6 ± 0.9`, β `1.7 ± 0.6 ± 0.9`; Mornacchi 2022 α `12.7 ± 0.8 ± 0.1`, β `2.4 ± 0.6 ± 0.1`.
+
+HERMES (Phys. Rev. D 75, 012007 (2007)) prints a0 = `0.330 ± 0.011(theo.) ± 0.025(exp.) ± 0.028(evol.)`; the stored uncertainty is the first printed part, and the others stay in the notes. It quotes the EMC moment analysis as ΔΣ = `0.120 ± 0.094(stat) ± 0.138(sys)`. The EMC papers were not independently retrieved; that record is stored as HERMES prints it.
+
+COMPASS (Phys. Lett. B 647 (2007)) prints a0 = `0.35 ± 0.03 ± 0.05` at Q^2 = 3, â0 = `0.33 ± 0.03 ± 0.05` (Q^2 → ∞), and ηΣ = `0.30 ± 0.01 ± 0.02`. COMPASS (Phys. Lett. B 753 (2016)) gives ΔΣ in `[0.26, 0.36]` at Q^2 = 3.
+
+Jefferson Lab recoil-polarization μ_p G_E^p/G_M^p ratios are stored from Punjabi 2005 (GEp-I, ten Q^2 points), Gayou 2002 (GEp-II, four points), and Puckett 2017 (GEp-III and GEp-2γ, six points), including `0.145 ± 0.175 ± 0.024` at Q^2 = 8.537 GeV^2.
+
+That adds 34 records.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.146.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.147.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.
