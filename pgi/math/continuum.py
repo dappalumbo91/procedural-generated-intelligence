@@ -1122,6 +1122,9 @@ CONTINUUM_OPS = frozenset({
     "hospectral",
     "horesolvent",
     "besselgap",
+    "uniform",
+    "gausstail",
+    "gaussmodulus",
 })
 
 
@@ -1252,6 +1255,10 @@ def _eval_scalar(term: Term) -> L2Val:
         return expint_poly(_poly_from_term(term.args[0]))
     if isinstance(term, App) and term.op == "l2inner" and len(term.args) == 2:
         return l2_inner(_eval_wave(term.args[0]), _eval_wave(term.args[1]))
+    if isinstance(term, App) and term.op == "gausstail" and len(term.args) == 2:
+        from pgi.math.induct import gauss_tail_bound
+
+        return gauss_tail_bound(_ratio_from_term(term.args[0]), _index(term.args[1], "a Hermite index"))
     if isinstance(term, App) and term.op == "besselgap" and len(term.args) == 2:
         return bessel_gap(_index(term.args[0], "a Hermite index"), _eval_wave(term.args[1]))
     if isinstance(term, App) and term.op == "fockinner" and len(term.args) == 2:
@@ -1382,8 +1389,9 @@ def _detail() -> tuple[str, ...]:
         "The free Gaussian packet satisfies the free Schrodinger equation identically.",
         "Creation and annihilation operators on finitely many Fock modes obey the CCR, and [phi, pi] = i.",
         "On the Hermite span up to psi_8 the oscillator H = (P^2 + X^2) / 2 is diagonal with eigenvalues n + 1/2; finite-rank projections and resolvents are checked there.",
-        "A Bessel gap ||f||^2 - ||P_N f||^2 is an exact number at one N, not a limit.",
-        "A general L2 function, completeness of L2, the spectral theorem for an unbounded operator, and infinitely many field modes stay outside.",
+        "A Bessel gap ||f||^2 - ||P_N f||^2 is an exact number at one N; uniform-in-n theorems (pgi.math.induct) are checked by induction with a symbolic index.",
+        "For a Gaussian e^{-beta x^2/2} of any positive rational width, ||f - P_N f||^2 has a checked bound for every N, so its Hermite partial sums converge to it with a checked modulus.",
+        "A general L2 function, completeness of L2, the density of the Hermite span (on which self-adjointness of the oscillator rests), and infinitely many field modes stay outside.",
     )
 
 
@@ -1395,6 +1403,16 @@ def _eval(term: Term):
         return _eval_wave(term)
     if isinstance(term, App) and term.op in {"fockket", "fockapply"}:
         return _eval_fock_vec(term)
+    if isinstance(term, App) and term.op == "uniform" and len(term.args) == 1:
+        from pgi.math.induct import uniform_theorem
+
+        if not isinstance(term.args[0], Var):
+            raise NotExact("a uniform theorem is named by a variable")
+        return uniform_theorem(term.args[0].name).show()
+    if isinstance(term, App) and term.op == "gaussmodulus" and len(term.args) == 2:
+        from pgi.math.induct import gauss_tail_index
+
+        return str(gauss_tail_index(_ratio_from_term(term.args[0]), _ratio_from_term(term.args[1])))
     if isinstance(term, App) and term.op == "freepacket" and not term.args:
         return "freepacket"
     if isinstance(term, App) and term.op == "planewave" and len(term.args) == 1:

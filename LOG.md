@@ -1756,3 +1756,11 @@ kayelaby.npl.co.uk is retired; the Internet Archive copy is the cited substitute
 That is 21 records.
 
 `python -m unittest discover -s tests -v` finished 492 tests, 0 failures, about 900.92 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — The oscillator and Gaussian expansions for every n pgi-0.161.0
+
+Uniform-in-n theorems are checked by induction with a symbolic index. For every n: H_n' = 2n H_{n-1}, the Hermite equation, H phi_n = (n + 1/2) phi_n, the ladder relations, ||phi_n||^2 = 2^n n! sqrt(pi), orthogonality, skewness of d/dx on the Hermite span, P_m P_n = delta_{mn} P_n, and (H +- i) D = D. Essential self-adjointness and sum P_n = 1 are stated under the premise that the Hermite span is dense, which stays open. For e^{-beta x^2/2} with rational beta > 0, the coefficient recurrence and a Gosper certificate for sum C(2i,i) C(2k-2i,k-i) = 4^k give ||f - P_N f||^2 <= (1 + beta) sqrt(pi)/(2 beta) r^{2 floor(N/2) + 2} for every N, r = (1 - beta)/(1 + beta), so the Hermite partial sums converge to f with a checked modulus. A general L2 element, completeness of L2, the Coulomb continuum, and infinitely many modes stay open.
+
+Further sourced physics data is being admitted on a parallel stream.
+
+`python -m unittest discover -s tests -v` finished 499 tests, 0 failures, about 944.46 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
