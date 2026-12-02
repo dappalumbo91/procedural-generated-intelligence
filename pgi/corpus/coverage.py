@@ -47,7 +47,7 @@ for _domain, _names in {
     "atomic": ("asd512", "rk2002", "blondel2001", "volz1996", "gutterres2002", "young1994", "rafac1999", "patterson2015", "amini2003", "ekstrom1995", "cccbdb_pol", "parthey2010", "huber1998", "knollmann2019"),
     "molecular and chemistry": ("cccbdb", "hh1979", "holsch2019", "codata_key", "crc91", "iupac_pka", "janaf1998", "gurvich1991", "iupac2021", "iapws2024", "shimanouchi1972", "cccbdb_dip", "kayelaby_e0", "kayelaby_ksp", "webbook_comb"),
     "nuclear": ("ame2020", "ddep", "ensdf", "am2013", "sears1992", "livechart", "mueller2007", "sanchez2006"),
-    "particle": ("atlas2024", "cdf2022", "cms2026", "flag2024", "mulan2013", "ucntau2021", "ucntau2025", "nist_beam2013", "lep2005", "atlas2022", "cms2022", "atlas2023", "atlas2020", "cms2019", "nufit60", "nufit50", "hermes2007", "compass2007", "compass2015", "punjabi2005", "gayou2002", "puckett2017", "miniboone2010"),
+    "particle": ("atlas2024", "cdf2022", "cms2026", "flag2024", "mulan2013", "ucntau2021", "ucntau2025", "nist_beam2013", "lep2005", "atlas2022", "cms2022", "atlas2023", "atlas2020", "cms2019", "nufit60", "nufit50", "hermes2007", "compass2007", "compass2015", "punjabi2005", "gayou2002", "puckett2017", "miniboone2010", "cmd3_2023"),
     "condensed matter": ("arajs1964", "ioffe", "srm767a", "wu1987", "knowles2017", "migliori2008", "kamm1964", "vallin1964", "nagamatsu2001", "drozdov2015", "nair2008", "ribeiropalau2015", "martin1973", "hpl1972", "nbs1953", "kayelaby_ferro", "danan1968", "myers1951", "nigh1963", "kayelaby_solidsound", "kayelaby_sc", "kayelaby_mp", "kayelaby_cp"),
     "mechanics": ("grs80", "leaman2015", "liu2024", "iers2010", "iersc04", "wgs84", "ccmgk2", "lemoine2013", "konopliv2013", "williams2014", "chen2015", "prem1981"),
     "electromagnetism": ("igrf14", "nbs1966", "iapwsr897", "williams1971", "matula1979", "desai1984", "nist_tn1512", "kayelaby_mag", "khatiwada2015", "havens1933", "nrl2023"),
@@ -185,6 +185,7 @@ HELD: dict[str, tuple[tuple[str, tuple[str, ...]], ...]] = {
         ("Angeli-Marinova charge radii", ("am2013.",)),
     ),
     "particle": (
+        ("CMD-3 π+π-(γ) contribution to a_mu^{had,LO} in 0.6 < sqrt(s) < 0.88 GeV, with the other Table 4 evaluations", ("cmd3_2023.",)),
         ("MiniBooNE nu_mu CCQE flux-unfolded cross section and d(sigma)/dQ^2 (Aguilar-Arevalo et al. 2010)", ("miniboone2010.",)),
         ("proton electric and magnetic polarizabilities (PDG 2026 listing and the experimental rows it prints)", ("pdg2026.alpha_p", "pdg2026.beta_p",)),
         ("HERMES and COMPASS singlet axial charges, and the EMC Delta Sigma as HERMES quotes it", ("hermes2007.", "compass2007.", "compass2015.",)),
@@ -495,7 +496,7 @@ def gap_table(records=None) -> str:
     lines += ["", "Thinnest domains that still have listed gaps, fewest records first:", ""]
     thin = sorted((n, name) for name, n in rows.items() if missing[name])[:7]
     lines += [f"{i}. {name} ({n} records): {missing[name][0].text}." for i, (n, name) in enumerate(thin, 1)]
-    return "\n".join(lines)
+    return "\n".join(lines).rstrip("\n")
 
 
 if __name__ == "__main__":

@@ -2274,6 +2274,20 @@ class MiniBoone2010B19Tests(unittest.TestCase):
         mid = quantity("miniboone2010.sigma_Enu_1p00_1p10")
         self.assertNotEqual(low.value, mid.value)
 
+class Cmd32023B19Tests(unittest.TestCase):
+    def test_values_as_printed(self) -> None:
+        avg = quantity("cmd3_2023.amu_pipi_lo_average")
+        self.assertEqual((avg.value_text, avg.uncertainty_text, avg.systematic_text), ("379.35", "0.30", "2.95"))
+        self.assertEqual(avg.uncertainty_kind, "statistical and systematic, printed separately")
+        self.assertEqual(quantity("cmd3_2023.amu_pipi_lo_rho2013").value_text, "380.06")
+        self.assertEqual(quantity("cmd3_2023.t4_kloe").value_text, "360.6")
+        self.assertEqual(quantity("cmd3_2023.t4_babar").value_text, "370.1")
+
+    def test_disagreements_stay_visible(self) -> None:
+        cmd3 = quantity("cmd3_2023.amu_pipi_lo_average")
+        kloe = quantity("cmd3_2023.t4_kloe")
+        self.assertGreater(cmd3.value - kloe.value, kloe.uncertainty)
+
 class Gw150914Tests(unittest.TestCase):
     def test_intervals_are_ninety_percent_and_well_formed(self) -> None:
         for item in QUANTITIES:

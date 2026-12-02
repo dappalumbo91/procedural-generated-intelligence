@@ -6187,7 +6187,86 @@ MINIBOONE2010_B19: tuple[Quantity, ...] = (
 )
 
 
-QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19
+_CMD3_SOURCE = (
+    "F. V. Ignatov et al., Measurement of the e+e- → π+π- cross section from threshold to 1.2 GeV with the CMD-3 detector, "
+    "arXiv:2302.08834v3 (5 June 2024)."
+)
+_CMD3_EDITION = "arXiv:2302.08834v3 (5 June 2024)"
+_CMD3_URL = "https://arxiv.org/abs/2302.08834"
+_CMD3_PDF = "https://arxiv.org/pdf/2302.08834"
+_CMD3_KEYS = ("cmd-3", "hadronic vacuum polarization", "pion form factor")
+_CMD3_PHRASES = ("hadronic vacuum polarization", "r(s)", "pion form factor")
+_CMD3_UNIT = "1e-10"
+_CMD3_WIN = "The contribution is a_mu^{π+π-(γ), LO} evaluated from e+e- data in the common energy window 0.6 < sqrt(s) < 0.88 GeV, as printed in Table 4 and Eq. (18)."
+
+
+def _cmd3_eq(key: str, label: str, value: str, stat: str, syst: str, printed: str) -> Quantity:
+    return _q(
+        f"cmd3_2023.{key}",
+        f"π+π-(γ) contribution to a_mu^{{had,LO}} from CMD-3 {label}, 0.6 < sqrt(s) < 0.88 GeV",
+        f"a_mu^{{ππ,LO}}({label})",
+        value,
+        stat,
+        _CMD3_UNIT,
+        kind=_SPLIT_KIND,
+        systematic_text=syst,
+        source=_CMD3_SOURCE,
+        edition=_CMD3_EDITION,
+        url=_CMD3_URL,
+        retrieved_from=_CMD3_PDF,
+        keys=_CMD3_KEYS,
+        phrases=_CMD3_PHRASES,
+        notes=(
+            f"Eq. (18) prints {printed} (in units of 10^{{-10}}).",
+            _CMD3_WIN,
+            "The two parts are statistical and systematic, printed separately, and are not combined.",
+            _SPLIT_NOTE,
+        ),
+    )
+
+
+def _cmd3_t4(key: str, experiment: str, value: str, unc: str) -> Quantity:
+    return _q(
+        f"cmd3_2023.t4_{key}",
+        f"π+π-(γ) contribution to a_mu^{{had,LO}} from {experiment} data, 0.6 < sqrt(s) < 0.88 GeV, as evaluated in the CMD-3 paper Table 4",
+        f"a_mu^{{ππ,LO}}({experiment})",
+        value,
+        unc,
+        _CMD3_UNIT,
+        kind="uncertainty as printed, level not stated",
+        source=_CMD3_SOURCE,
+        edition=_CMD3_EDITION,
+        url=_CMD3_URL,
+        retrieved_from=_CMD3_PDF,
+        keys=_CMD3_KEYS,
+        phrases=_CMD3_PHRASES,
+        notes=(
+            f"Table 4 prints the {experiment} row as {value} ± {unc} in units of 10^{{-10}}.",
+            _CMD3_WIN,
+            "These Table 4 rows are the paper's evaluations from each experiment's data in the common window, kept side by side with the CMD-3 Eq. (18) results. The Table 4 CMD-3 row (379.3 ± 3.0) is the rounded form of the Eq. (18) average and is not stored a second time.",
+        ),
+    )
+
+
+CMD3_2023_B19: tuple[Quantity, ...] = (
+    _cmd3_eq("amu_pipi_lo_rho2013", "RHO2013 season", "380.06", "0.61", "3.64",
+             "a_mu^{ππ,LO}(RHO2013) = (380.06 ± 0.61 ± 3.64) × 10^{-10}"),
+    _cmd3_eq("amu_pipi_lo_rho2018", "RHO2018 season", "379.30", "0.33", "2.62",
+             "a_mu^{ππ,LO}(RHO2018) = (379.30 ± 0.33 ± 2.62) × 10^{-10}"),
+    _cmd3_eq("amu_pipi_lo_average", "combined average", "379.35", "0.30", "2.95",
+             "a_mu^{ππ,LO}(average) = (379.35 ± 0.30 ± 2.95) × 10^{-10}"),
+    _cmd3_t4("before_cmd2", "all measurements before CMD-2", "368.8", "10.3"),
+    _cmd3_t4("cmd2", "CMD-2", "366.5", "3.4"),
+    _cmd3_t4("snd", "SND", "364.7", "4.9"),
+    _cmd3_t4("kloe", "KLOE", "360.6", "2.1"),
+    _cmd3_t4("babar", "BABAR", "370.1", "2.7"),
+    _cmd3_t4("besiii", "BESIII", "361.8", "3.6"),
+    _cmd3_t4("cleo", "CLEO", "370.0", "6.2"),
+    _cmd3_t4("snd2k", "SND2k", "366.7", "3.2"),
+)
+
+
+QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19 + CMD3_2023_B19
 BOUNDS = BOUNDS + IUPAC_ATOMIC_WEIGHT_INTERVALS + HIGGS_WIDTH_BOUNDS + NULL_BOUNDS + GPA_BOUND + COULOMB_BOUNDS + NULL_B13_BOUNDS + NUFIT_PMNS + COMPASS15_BOUNDS
 
 

@@ -1659,3 +1659,16 @@ A real rational Hermitian matrix may have one irreducible characteristic factor 
 Further sourced physics data is being admitted on a parallel stream.
 
 `python -m unittest discover -s tests -v` finished 473 tests, 0 failures, about 899.10 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — Particle: CMD-3 π⁺π⁻ contribution to a_μ^{had,LO} pgi-0.153.0
+
+Added these records:
+
+- CMD-3 Eq. (18) RHO2013, RHO2018, and combined average in 0.6 < √s < 0.88 GeV (3);
+- Table 4 evaluations from other e⁺e⁻ data in the same window (8).
+
+The hadronic-vacuum-polarization / R(s) gap closes.
+
+That is 11 records.
+
+`python -m unittest discover -s tests -v` finished 475 tests, 0 failures, about 921.79 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
