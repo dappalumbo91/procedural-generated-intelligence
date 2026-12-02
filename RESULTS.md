@@ -1250,9 +1250,30 @@ PREM (Dziewonski & Anderson 1981), Table I: a = `6371` km, inner-core boundary `
 
 That adds 31 records.
 
+### Fluids, condensed matter, electromagnetism: sound speeds, superconducting elements, plasma reference values
+
+Kaye & Laby 2.4.1 prints these sound speeds in m/s:
+
+- gases: helium `972.5` and argon `307.85` at 0 °C, nitrogen `354.4` (29 °C), oxygen `332.2` (30 °C), methane `466` (41 °C), carbon dioxide `280` (51 °C), and water vapour `477.5` (100 °C);
+- liquids: ethanol `1145`, methanol `1103`, mercury `1449`, and glycerol `1920` at 25 °C, heavy water `1383.6` at 20 °C, liquid nitrogen `912`, and liquid ⁴He `180`;
+- seawater: `1449.0` at 0 °C and `1521.5` at 20 °C;
+- solids (c_L): aluminium `6 374`, copper `4759`, soft iron `5957`, lead `2160`, beryllium `12 890`, and crown glass `5660`. Kaye & Laby call these typical.
+
+Kaye & Laby 2.6.4 gives these T_c values in K: Sn `3.72`, Hg(α) `4.154`, In `3.41`, Pb `7.2`, Ta `4.47`, V `5.4`, Nb `9.25`, Zn `0.85`, Cd `0.517`, Tl `2.38`, Ti `0.4`, and W `0.015`. H_c(0) is `30.5` mT for Sn, `41.1` for Hg, `28.2` for In, and `80.3` for Pb. Its online aluminium row prints `1.75` K, far from the `1.18074` K SRM 767a value already on the board; it is left out until the printed book can be checked.
+
+The 2023 NRL Plasma Formulary gives Maxwellian ⟨σv⟩ in cm³/s:
+
+- D–T: `5.5×10⁻²¹` at 1 keV, `1.1×10⁻¹⁶` at 10 keV, `4.2×10⁻¹⁶` at 20 keV, `8.7×10⁻¹⁶` at 50 keV, and `8.5×10⁻¹⁶` at 100 keV;
+- D–D: `1.2×10⁻¹⁸` at 10 keV and `4.5×10⁻¹⁷` at 100 keV;
+- D–³He: `2.3×10⁻¹⁹` at 10 keV and `1.6×10⁻¹⁶` at 100 keV.
+
+Its typical-magnitude table is stored for the solar corona (n `10⁹` cm⁻³, T `10²` eV, λ_D `2×10⁻¹` cm) and the Debye length of a thermonuclear plasma (`2×10⁻³` cm), labelled as approximate magnitudes.
+
+That adds 51 records.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.143.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.144.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, Coulomb continuum waves and the Rutherford amplitude, and a field theory with infinitely many modes stay outside.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.

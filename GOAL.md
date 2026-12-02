@@ -78,7 +78,7 @@ Learned modules, if they are added later, supply intuition and candidate links. 
 
 ## Where the work stands
 
-Rule version `pgi-0.143.0`.
+Rule version `pgi-0.144.0`.
 
 In the kernel now:
 
@@ -217,6 +217,7 @@ The records live in `pgi/corpus/records.py`. Each one has a source. Experimental
 | `bothwell2022.aam_*`, `atlas2023.ttbar_*`, `atlas2020.ttbar_*`, `cms2019.ttbar_*`, `atlas2022.higgs_mu_*`, `cms2022.higgs_mu_*`, `mueller2007.*`, `sanchez2006.*` | Open gaps closed; new gap catalogue | Bothwell AAM gradient `−9.8(2.3)×10⁻²⁰/mm`. σ_tt̄ (pb): ATLAS 13 TeV `829 ± 1 ± 13` (+lumi 8, beam 2), ATLAS ℓ+jets `830 ± 0.4 ± 36` (+lumi 14), CMS `803 ± 2 ± 25` (+lumi 20), ATLAS 13.6 TeV `850 ± 3 ± 18` (+lumi 20). Per-channel μ, 68% intervals: ATLAS (HEPData) 6 production + 7 decay, CMS (Fig. 2) 6 + 7. Laser radii (fm): ⁸He `1.93(3)`, ⁶He `2.068(11)`, ⁹Li `2.217(35)`, ¹¹Li `2.467(37)`; 16 more Angeli-Marinova rows. |
 | `nufit60.*`, `nufit50.u_*`, `pdg2026.ckm_direct.*` | NuFIT, PMNS, direct CKM | NuFIT 6.0 IC24 with SK-atm, NO: sin²θ₁₂ `0.308`, sin²θ₂₃ `0.470`, sin²θ₁₃ `0.02215`, δ_CP `212°`, Δm²₂₁ `7.49×10⁻⁵`, Δm²₃₁ `+2.513×10⁻³` eV²; IO and the IC19 variant also stored; J_CP^max `0.0333 ± 0.0007`. PMNS |U| 3σ ranges (NuFIT 5.0, 9 elements). CKM direct: |V_ud| `0.97367(32)` superallowed, |V_us| `0.2233(5)` K_ℓ3 vs `0.2250(4)` K_μ2, |V_cb| `42.0(5)×10⁻³` inclusive vs `39.5(5)×10⁻³` exclusive, |V_ub| `3.89(16)×10⁻³`. |
 | `sf3_2025.*`, `deboer2017.*`, `prem1981.*` | Solar fusion S-factors, ¹²C(α,γ), PREM | Solar Fusion III: S₁₁(0) `4.09(1 ± 0.015)×10⁻²⁵` MeV b, S₃₄(0) `0.561 ± 0.018 ± 0.022` keV b, S_hep(0) `(8.6 ± 2.6)×10⁻²⁰` keV b, S₁₇(0) `20.5(7)` eV b, S₁,₁₄(0) `1.68 ± 0.14` keV b, and six Table I S(0). deBoer 2017: S(300 keV) `140 ± 21 (MC) +18 −11 (model)` keV b. PREM: a `6371` km, ICB `1221.5`, CMB `3480.0`, Moho `6346.6` km, central density `13.0885` g cm⁻³, M `5.974×10²⁴` kg and I/MR² `0.3308` as constraints. |
+| `kayelaby_sound.*`, `kayelaby_solidsound.*`, `kayelaby_sc.*`, `nrl2023.*` | Sound speeds, superconducting elements, plasma | c (m/s): He gas 0 °C `972.5`, Ar `307.85`, ethanol 25 °C `1145`, Hg `1449`, seawater 20 °C `1521.5`; c_L: Al `6 374`, Cu `4759`, Be `12 890`. T_c (K): Sn `3.72`, Hg(α) `4.154`, In `3.41`, Pb `7.2`, Nb `9.25`, W `0.015`; H_c(0) Sn `30.5` mT. ⟨σv⟩ D–T (cm³/s): 10 keV `1.1×10⁻¹⁶`, 50 keV `8.7×10⁻¹⁶`; solar corona n `10⁹` cm⁻³, T `10²` eV, λ_D `2×10⁻¹` cm (typical). |
 | `gw150914.*` | Measured anchors | GWTC-1, Phys. Rev. X 9, 031040 (2019), Table III, via the GWOSC event API: source-frame `m_1 = 35.6 +4.7 −3.1`, `m_2 = 30.6 +3.0 −4.4`, chirp mass `28.6 +1.7 −1.5`, final mass `63.1 +3.4 −3.0` solar masses, final spin, radiated energy `3.1 ± 0.4` solar-mass c², `χ_eff`, `d_L = 440 +150 −170` Mpc, and `z`. Medians with 90% credible intervals. |
 | `bound.gw170817_speed_of_gravity` | Experimental bound | Abbott et al., ApJL 848, L13 (2017), Eq. (2): `−3 × 10^-15 ≤ (v_GW − v_EM)/v_EM ≤ +7 × 10^-16`, from the 1.74 s delay of GRB 170817A, D = 26 Mpc, and an emission lag between 0 and 10 s. |
 | `open.cosmological_constant` | Open problem | Weinberg, Rev. Mod. Phys. 61, 1 (1989), is the named statement of the mismatch between cutoff-dependent vacuum-energy estimates and the observed cosmological constant. No ratio is stored. A later number has to name its cutoff and its source. |

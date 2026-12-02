@@ -2173,6 +2173,14 @@ class AstroPremB18Tests(unittest.TestCase):
         self.assertEqual(quantity("prem1981.rho_center").value_text, "13.0885")
         self.assertLess(quantity("prem1981.r_icb").value, quantity("prem1981.r_cmb").value)
 
+class SoundScPlasmaB18Tests(unittest.TestCase):
+    def test_values_as_printed(self) -> None:
+        self.assertEqual(quantity("kayelaby_sound.helium_gas_0c").value_text, "972.5")
+        self.assertEqual(quantity("kayelaby_solidsound.aluminium_cl").value, 6374)
+        self.assertEqual(quantity("kayelaby_sc.sn_tc").value_text, "3.72")
+        self.assertEqual(quantity("nrl2023.sigmav_dt_10_0kev").value_text, "1.1 e-16")
+        self.assertEqual(quantity("nrl2023.corona.n").uncertainty_kind, "no uncertainty printed")
+
 class Gw150914Tests(unittest.TestCase):
     def test_intervals_are_ninety_percent_and_well_formed(self) -> None:
         for item in QUANTITIES:

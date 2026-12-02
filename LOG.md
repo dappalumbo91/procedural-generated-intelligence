@@ -1551,3 +1551,18 @@ The S-factor, 12C(alpha,gamma), and PREM gaps close.
 That is 31 records.
 
 `python -m unittest discover -s tests -v` finished 458 tests, 0 failures, about 963.50 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-11-26 — Sound speeds, superconducting elements, plasma reference values pgi-0.144.0
+
+Added these records:
+
+- Kaye & Laby sound speeds in gases, liquids, and seawater (16);
+- Kaye & Laby longitudinal sound speeds in solids (6);
+- Kaye & Laby superconducting elements, T_c (12) and H_c(0) (4);
+- NRL Plasma Formulary Maxwellian fusion reactivities (9) and typical plasma magnitudes (4).
+
+The Kaye & Laby aluminium T_c row (1.75 K) is not stored. The sound-speed, superconducting-element, and plasma gaps close; proton spin and structure stays open.
+
+That is 51 records.
+
+`python -m unittest discover -s tests -v` finished 459 tests, 0 failures, about 893.92 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.

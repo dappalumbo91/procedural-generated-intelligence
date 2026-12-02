@@ -5335,7 +5335,124 @@ ASTRO_PREM_B18: tuple[Quantity, ...] = (
 )
 
 
-QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18
+_KL_SOUND_URL = "https://www.npl.co.uk/resources/kaye-laby"
+_KL_SOUND_WB = "https://web.archive.org/web/20161123153843/http://www.kayelaby.npl.co.uk/general_physics/2_4/2_4_1.html"
+_KL_SOUND_SOURCE = "Kaye & Laby, Tables of Physical and Chemical Constants, Section 2.4.1 The speed and attenuation of sound (National Physical Laboratory, online edition)"
+_KL_SC_WB = "https://web.archive.org/web/20170224144523/http://www.kayelaby.npl.co.uk/general_physics/2_6/2_6_4.html"
+_KL_SC_SOURCE = "Kaye & Laby, Tables of Physical and Chemical Constants, Section 2.6.4 Superconductivity, table 'Properties of superconducting elements' (National Physical Laboratory, online edition)"
+_KL_SOLID_NOTE = "Kaye & Laby say the solid values are for the region of 20 C, that metals can depart significantly with texture, cold work, stress and ageing, and that the velocities 'should therefore only be regarded as typical'."
+
+
+def _sound(head: str, key: str, medium: str, t: str, value: str, table: str, row: str, extra: tuple[str, ...] = ()) -> Quantity:
+    return _q(f"{head}.{key}", f"speed of sound in {medium} at {t} C (Kaye & Laby)", f"c({medium})", value, "", "m s^-1", kind="no uncertainty printed",
+              source=_KL_SOUND_SOURCE, edition="Kaye & Laby online, NPL (Wayback copy)", url=_KL_SOUND_URL, retrieved_from=_KL_SOUND_WB,
+              keys=("speed of sound", f"speed of sound in {medium}"), phrases=(f"speed of sound in {medium}", f"sound speed in {medium}", "speeds of sound"),
+              notes=(f"The table '{table}' prints the row '{row}'.",) + extra)
+
+
+def _solid(key: str, material: str, cl: str, row: str) -> Quantity:
+    return _q(f"kayelaby_solidsound.{key}_cl", f"longitudinal bulk sound speed in {material} near 20 C (Kaye & Laby)", f"c_L({material})", cl, "", "m s^-1", kind="no uncertainty printed",
+              source=_KL_SOUND_SOURCE, edition="Kaye & Laby online, NPL (Wayback copy)", url=_KL_SOUND_URL, retrieved_from=_KL_SOUND_WB,
+              keys=("longitudinal sound speed", f"speed of sound in {material}"), phrases=(f"speed of sound in {material}", "longitudinal sound speed", "sound speeds in solids"),
+              notes=(f"The table 'Speed and attenuation of waves in solids' prints the row '{row}' (c_L, c_E, c_S, c_SR in m/s, then attenuation); c_L is stored.", _KL_SOLID_NOTE))
+
+
+def _sc(key: str, element: str, tc: str, row: str) -> Quantity:
+    return _q(f"kayelaby_sc.{key}_tc", f"superconducting transition temperature of {element} (Kaye & Laby)", f"T_c({element})", tc, "", "K", kind="no uncertainty printed",
+              source=_KL_SC_SOURCE, edition="Kaye & Laby online, NPL (Wayback copy)", url=_KL_SOUND_URL, retrieved_from=_KL_SC_WB,
+              keys=("superconducting transition temperature", f"transition temperature of {element}"), phrases=(f"transition temperature of {element}", f"t_c of {element}", "superconducting elements"),
+              notes=(f"The table prints the row '{row}' (group, T_c/K, type, H_c(0)/mT, H_c1(0)/mT, H_c2(0)/mT).",))
+
+
+def _hc(key: str, element: str, hc: str, row: str) -> Quantity:
+    return _q(f"kayelaby_sc.{key}_hc0", f"critical field H_c(0) of superconducting {element} (Kaye & Laby)", f"mu0 H_c(0)({element})", hc, "", "mT", kind="no uncertainty printed",
+              source=_KL_SC_SOURCE, edition="Kaye & Laby online, NPL (Wayback copy)", url=_KL_SOUND_URL, retrieved_from=_KL_SC_WB,
+              keys=("superconducting critical field", f"critical field of {element}"), phrases=(f"critical field of {element}", "superconducting critical field", "superconducting elements"),
+              notes=(f"The table prints the row '{row}'; the column is headed H_c(0)/mT.",))
+
+
+_NRL_SOURCE = "A. Beresnyak, 2023 NRL Plasma Formulary, Naval Research Laboratory, Washington DC (2023), report IR-6723-23-10-U"
+_NRL_URL = "https://www.nrl.navy.mil/News-Media/Publications/nrl-plasma-formulary/"
+_NRL_PDF = "https://plasmalab.aero.upm.es/%7Eentornoespacial/Files/Notes/NRL_Plasma_Formulary_2023.pdf"
+_NRL_COPY = "The NRL site refuses scripted downloads, so a university mirror of the same 2023 PDF was read; values were checked against the rendered page."
+
+
+def _sigmav(key: str, reaction: str, column: str, t: str, value: str) -> Quantity:
+    return _q(f"nrl2023.sigmav_{key}_{t.replace('.', '_')}kev", f"Maxwellian-averaged fusion reactivity <sigma v> of {reaction} at T = {t} keV (NRL Plasma Formulary)", f"<sigma v>_{reaction}", value, "", "cm^3 s^-1",
+              kind="no uncertainty printed", source=_NRL_SOURCE, edition="2023 NRL Plasma Formulary", url=_NRL_URL, retrieved_from=_NRL_PDF,
+              keys=("fusion reactivity", "plasma parameter"), phrases=("fusion reactivity", f"{reaction} reactivity", "maxwellian averaged reaction rate", "thermonuclear fusion"),
+              notes=(f"The 'Thermonuclear Fusion' table 'Reaction rates <sigma v> (in cm^3 sec^-1), averaged over Maxwellian distributions' prints {value.replace(' e', ' x 10^')} in the {column} column at {t} keV.", _NRL_COPY))
+
+
+def _typical(key: str, name: str, symbol: str, value: str, unit: str, row: str) -> Quantity:
+    return _q(f"nrl2023.{key}", f"{name} (NRL Plasma Formulary typical magnitude)", symbol, value, "", unit, kind="no uncertainty printed", source=_NRL_SOURCE, edition="2023 NRL Plasma Formulary",
+              url=_NRL_URL, retrieved_from=_NRL_PDF, keys=("plasma parameter",), phrases=("typical plasma parameters", "plasma parameter", name.lower()),
+              notes=(f"The table 'Approximate Magnitudes in Some Typical Plasmas' prints the row '{row}' (n cm^-3, T eV, omega_pe sec^-1, lambda_D cm, n lambda_D^3, nu_ei sec^-1).",
+                     "The table gives approximate magnitudes for a typical plasma of that kind, not a measurement.", _NRL_COPY))
+
+
+_GAS = "Speed of sound in gases and vapours"
+_LIQ = "Speed of sound in liquids"
+_SEA = "Velocity of sound in sea water"
+_HF = "Kaye & Laby give the low-frequency limiting value; the high-frequency limiting value printed in brackets is kept in this note only."
+
+SOUND_SC_PLASMA_B18: tuple[Quantity, ...] = (
+    _sound("kayelaby_sound", "helium_gas_0c", "helium gas", "0", "972.5", _GAS, "Helium . . . 0 972.5"),
+    _sound("kayelaby_sound", "argon_0c", "argon", "0", "307.85", _GAS, "Argon . . . 0 307.85"),
+    _sound("kayelaby_sound", "nitrogen_29c", "nitrogen gas", "29", "354.4", _GAS, "Nitrogen . . . 29 354.4"),
+    _sound("kayelaby_sound", "oxygen_30c", "oxygen gas", "30", "332.2", _GAS, "Oxygen . . . 30 332.2"),
+    _sound("kayelaby_sound", "methane_41c", "methane gas", "41", "466", _GAS, "Methane . . . 41 466"),
+    _sound("kayelaby_sound", "co2_51c", "carbon dioxide gas", "51", "280", _GAS, "Carbon dioxide . . . 51 280 (293)", (_HF,)),
+    _sound("kayelaby_sound", "steam_100c", "water vapour", "100", "477.5", _GAS, "Water . . . 100 477.5"),
+    _sound("kayelaby_sound", "ethanol_25c", "ethanol", "25", "1145", _LIQ, "Ethyl alcohol 25 1145 -3.3 51 10.5 (20)", ("The next columns are dc/dt in m/s/K, then attenuation and B/A; only the speed is stored.",)),
+    _sound("kayelaby_sound", "methanol_25c", "methanol", "25", "1103", _LIQ, "Methyl alcohol 25 1103 -3.3 32 9.6 (20)"),
+    _sound("kayelaby_sound", "mercury_25c", "mercury", "25", "1449", _LIQ, "Mercury 25 1449 -0.46 5.6 (100) 7.8 (30)"),
+    _sound("kayelaby_sound", "glycerol_25c", "glycerol", "25", "1920", _LIQ, "Glycerol 25 1920 -1.9 ~3000 (4-12) 9.0 (30)"),
+    _sound("kayelaby_sound", "heavy_water_20c", "heavy water", "20", "1383.6", _LIQ, "Water (heavy) 20 1383.6 +3.2 32 (50)"),
+    _sound("kayelaby_sound", "liquid_nitrogen", "liquid nitrogen", "-202", "912", _LIQ, "Nitrogen -202 912 -9.8 - 6.6 (-196)"),
+    _sound("kayelaby_sound", "liquid_helium4", "liquid helium-4", "-269", "180", _LIQ, "*Helium (4He) -269 180 -50",
+           ("The table's footnote says the acoustic properties of helium are highly complex and dependent on temperature (Rudnick 1980).",)),
+    _sound("kayelaby_sound", "seawater_0c", "seawater", "0", "1449.0", _SEA, "t/C 0 ... c 1449.0", ("Values relate to surface depth and a salinity of 3.5 %.",)),
+    _sound("kayelaby_sound", "seawater_20c", "seawater", "20", "1521.5", _SEA, "t/C 20 ... c 1521.5", ("Values relate to surface depth and a salinity of 3.5 %.",)),
+    _solid("aluminium", "aluminium", "6 374", "Aluminium 6 374 5102 3111 2906 0.40 (10)"),
+    _solid("copper", "copper", "4759", "Copper 4759 3813 2325 2171 -"),
+    _solid("iron_soft", "soft iron", "5957", "Iron (soft) 5957 5189 3224 2986 -"),
+    _solid("lead", "lead", "2160", "Lead 2160 1188 700 - -"),
+    _solid("beryllium", "beryllium", "12 890", "Beryllium 12 890 - 8880 - -"),
+    _solid("crown_glass", "crown glass", "5660", "Glass (crown) 5660 5342 3420 3127 2 (10)"),
+    _sc("sn", "tin", "3.72", "Tin IV B 3.72 I 30.5 - -"),
+    _sc("hg_alpha", "mercury", "4.154", "Mercury (alpha) 4.154 I 41.1 - -"),
+    _sc("in", "indium", "3.41", "Indium 3.41 I 28.2 - -"),
+    _sc("pb", "lead", "7.2", "Lead 7.2 I 80.3 - -"),
+    _sc("ta", "tantalum", "4.47", "Tantalum 4.47 II - 45 200"),
+    _sc("v", "vanadium", "5.4", "Vanadium V A 5.4 II - 26 268"),
+    _sc("nb", "niobium", "9.25", "Niobium 9.25 II - 173 405"),
+    _sc("zn", "zinc", "0.85", "Zinc II B 0.85 I 5.4 - -"),
+    _sc("cd", "cadmium", "0.517", "Cadmium 0.517 I 2.8 - -"),
+    _sc("tl", "thallium", "2.38", "Thallium 2.38 I 17.8 - -"),
+    _sc("ti", "titanium", "0.4", "Titanium IVA 0.4 I 5.6 - -"),
+    _sc("w", "tungsten", "0.015", "Tungsten 0.015 I 0.115 - -"),
+    _hc("sn", "tin", "30.5", "Tin IV B 3.72 I 30.5 - -"),
+    _hc("hg_alpha", "mercury", "41.1", "Mercury (alpha) 4.154 I 41.1 - -"),
+    _hc("in", "indium", "28.2", "Indium 3.41 I 28.2 - -"),
+    _hc("pb", "lead", "80.3", "Lead 7.2 I 80.3 - -"),
+    _sigmav("dt", "D-T", "D-T (2)", "1.0", "5.5 e-21"),
+    _sigmav("dt", "D-T", "D-T (2)", "10.0", "1.1 e-16"),
+    _sigmav("dt", "D-T", "D-T (2)", "20.0", "4.2 e-16"),
+    _sigmav("dt", "D-T", "D-T (2)", "50.0", "8.7 e-16"),
+    _sigmav("dt", "D-T", "D-T (2)", "100.0", "8.5 e-16"),
+    _sigmav("dd", "D-D", "D-D (1a + 1b)", "10.0", "1.2 e-18"),
+    _sigmav("dd", "D-D", "D-D (1a + 1b)", "100.0", "4.5 e-17"),
+    _sigmav("dhe3", "D-He3", "D-He3 (3)", "10.0", "2.3 e-19"),
+    _sigmav("dhe3", "D-He3", "D-He3 (3)", "100.0", "1.6 e-16"),
+    _typical("corona.n", "solar corona electron density", "n_e", "1 e9", "cm^-3", "Solar Corona 10^9 10^2 2 x 10^9 2 x 10^-1 8 x 10^6 60"),
+    _typical("corona.t", "solar corona temperature", "T", "1 e2", "eV", "Solar Corona 10^9 10^2 2 x 10^9 2 x 10^-1 8 x 10^6 60"),
+    _typical("corona.lambda_d", "solar corona Debye length", "lambda_D", "2 e-1", "cm", "Solar Corona 10^9 10^2 2 x 10^9 2 x 10^-1 8 x 10^6 60"),
+    _typical("thermonuclear.lambda_d", "thermonuclear plasma Debye length", "lambda_D", "2 e-3", "cm", "Thermonuclear plasma 10^15 10^4 2 x 10^12 2 x 10^-3 8 x 10^6 5 x 10^4"),
+)
+
+
+QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18
 BOUNDS = BOUNDS + IUPAC_ATOMIC_WEIGHT_INTERVALS + HIGGS_WIDTH_BOUNDS + NULL_BOUNDS + GPA_BOUND + COULOMB_BOUNDS + NULL_B13_BOUNDS + NUFIT_PMNS
 
 
