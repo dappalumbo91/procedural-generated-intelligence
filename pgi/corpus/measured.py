@@ -6522,7 +6522,78 @@ HUBBELL1995_B20: tuple[Quantity, ...] = sum((
 ), ())
 
 
-QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19 + CMD3_2023_B19 + AUGER2020_B20 + SEARS1992_SCATTERING_B20 + HUBBELL1995_B20
+_ISO_SOURCE = (
+    "M. Berglund and M. E. Wieser, Isotopic compositions of the elements 2009 (IUPAC Technical Report), Pure Appl. Chem. 83, 397-410 (2011), "
+    "as compiled in NIST Standard Reference Database 144, Atomic Weights and Isotopic Compositions (J. S. Coursey, D. J. Schwab, J. J. Tsai, and R. A. Dragoset)."
+)
+_ISO_EDITION = "NIST SRD 144 online tables (isotopic compositions from Berglund & Wieser 2009)"
+_ISO_HOME = "https://www.nist.gov/pml/atomic-weights-and-isotopic-compositions-relative-atomic-masses"
+_ISO_NOTE = (
+    "NIST's column notes say of the Representative Isotopic Composition (mole fraction): 'The uncertainties listed in parenthesis cover the range of "
+    "probable variations of the materials as well as experimental errors.' No coverage level is stated, so the kind is 'uncertainty as printed, level not stated'."
+)
+_ISO_SUB = "The IUPAC report is read through the NIST compilation, which the NIST database page says draws its isotopic compositions from Berglund and Wieser (Isotopic Compositions of the Elements 2009); its column-notes page still mentions the 2001 values. Both statements are kept here as printed."
+
+
+def _iso(sym: str, a: str, nuclide: str, printed: str, row: str) -> Quantity:
+    value, unc = printed[:-1].split("(")
+    digits = value.replace(" ", "")
+    places = len(digits.split(".")[1])
+    u = format(int(unc) * 10**-places, f".{places}f") if places else unc
+    url = f"https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele={sym}&ascii=html&isotype=some"
+    return _q(
+        f"nist_iso.{sym.lower()}{a}",
+        f"representative isotopic composition (mole fraction) of {nuclide}",
+        f"x({a}{sym})",
+        value,
+        u,
+        "",
+        kind="uncertainty as printed, level not stated",
+        printed=printed,
+        source=_ISO_SOURCE,
+        edition=_ISO_EDITION,
+        url=_ISO_HOME,
+        retrieved_from=url,
+        keys=("isotopic composition", "isotopic abundance", f"isotopic abundance of {nuclide}"),
+        phrases=(f"isotopic abundance of {nuclide}", f"natural abundance of {nuclide}", f"isotopic composition of {sym}", "isotopic compositions"),
+        notes=(f"The NIST row for {a}{sym} reads '{row}'; the Isotopic Composition column prints {printed}.", _ISO_NOTE, _ISO_SUB),
+    )
+
+
+NIST_ISO_B20: tuple[Quantity, ...] = (
+    _iso("H", "1", "hydrogen-1", "0.999 885(70)", "1 H 1 1.007 825 032 23(9) 0.999 885(70) [1.007 84, 1.008 11] m"),
+    _iso("H", "2", "deuterium", "0.000 115(70)", "D 2 2.014 101 778 12(12) 0.000 115(70)"),
+    _iso("Li", "6", "lithium-6", "0.0759(4)", "3 Li 6 6.015 122 8874(16) 0.0759(4) [6.938, 6.997] m"),
+    _iso("Li", "7", "lithium-7", "0.9241(4)", "7 7.016 003 4366(45) 0.9241(4)"),
+    _iso("B", "10", "boron-10", "0.199(7)", "5 B 10 10.012 936 95(41) 0.199(7) [10.806, 10.821] m"),
+    _iso("B", "11", "boron-11", "0.801(7)", "11 11.009 305 36(45) 0.801(7)"),
+    _iso("C", "12", "carbon-12", "0.9893(8)", "6 C 12 12.0000000(00) 0.9893(8) [12.0096, 12.0116]"),
+    _iso("C", "13", "carbon-13", "0.0107(8)", "13 13.003 354 835 07(23) 0.0107(8)"),
+    _iso("N", "14", "nitrogen-14", "0.996 36(20)", "7 N 14 14.003 074 004 43(20) 0.996 36(20) [14.006 43, 14.007 28]"),
+    _iso("N", "15", "nitrogen-15", "0.003 64(20)", "15 15.000 108 898 88(64) 0.003 64(20)"),
+    _iso("O", "16", "oxygen-16", "0.997 57(16)", "8 O 16 15.994 914 619 57(17) 0.997 57(16) [15.999 03, 15.999 77]"),
+    _iso("O", "17", "oxygen-17", "0.000 38(1)", "17 16.999 131 756 50(69) 0.000 38(1)"),
+    _iso("O", "18", "oxygen-18", "0.002 05(14)", "18 17.999 159 612 86(76) 0.002 05(14)"),
+    _iso("Ne", "20", "neon-20", "0.9048(3)", "10 Ne 20 19.992 440 1762(17) 0.9048(3) 20.1797(6) g,m"),
+    _iso("Ne", "21", "neon-21", "0.0027(1)", "21 20.993 846 685(41) 0.0027(1)"),
+    _iso("Ne", "22", "neon-22", "0.0925(3)", "22 21.991 385 114(18) 0.0925(3)"),
+    _iso("Si", "28", "silicon-28", "0.922 23(19)", "14 Si 28 27.976 926 534 65(44) 0.922 23(19) [28.084, 28.086]"),
+    _iso("Si", "29", "silicon-29", "0.046 85(8)", "29 28.976 494 664 90(52) 0.046 85(8)"),
+    _iso("Si", "30", "silicon-30", "0.030 92(11)", "30 29.973 770 136(23) 0.030 92(11)"),
+    _iso("Cl", "35", "chlorine-35", "0.7576(10)", "17 Cl 35 34.968 852 682(37) 0.7576(10) [35.446, 35.457] m"),
+    _iso("Cl", "37", "chlorine-37", "0.2424(10)", "37 36.965 902 602(55) 0.2424(10)"),
+    _iso("Fe", "54", "iron-54", "0.058 45(35)", "26 Fe 54 53.939 608 99(53) 0.058 45(35) 55.845(2)"),
+    _iso("Fe", "56", "iron-56", "0.917 54(36)", "56 55.934 936 33(49) 0.917 54(36)"),
+    _iso("Fe", "57", "iron-57", "0.021 19(10)", "57 56.935 392 84(49) 0.021 19(10)"),
+    _iso("Fe", "58", "iron-58", "0.002 82(4)", "58 57.933 274 43(53) 0.002 82(4)"),
+    _iso("Cu", "63", "copper-63", "0.6915(15)", "29 Cu 63 62.929 597 72(56) 0.6915(15) 63.546(3) r"),
+    _iso("Cu", "65", "copper-65", "0.3085(15)", "65 64.927 789 70(71) 0.3085(15)"),
+    _iso("Ag", "107", "silver-107", "0.518 39(8)", "47 Ag 107 106.905 0916(26) 0.518 39(8) 107.8682(2) g"),
+    _iso("Ag", "109", "silver-109", "0.481 61(8)", "109 108.904 7553(14) 0.481 61(8)"),
+)
+
+
+QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19 + CMD3_2023_B19 + AUGER2020_B20 + SEARS1992_SCATTERING_B20 + HUBBELL1995_B20 + NIST_ISO_B20
 BOUNDS = BOUNDS + IUPAC_ATOMIC_WEIGHT_INTERVALS + HIGGS_WIDTH_BOUNDS + NULL_BOUNDS + GPA_BOUND + COULOMB_BOUNDS + NULL_B13_BOUNDS + NUFIT_PMNS + COMPASS15_BOUNDS + AUGER2020_BOUNDS_B20
 
 

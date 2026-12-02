@@ -46,7 +46,7 @@ _PREFIX: dict[str, str] = {}
 for _domain, _names in {
     "atomic": ("asd512", "rk2002", "blondel2001", "volz1996", "gutterres2002", "young1994", "rafac1999", "patterson2015", "amini2003", "ekstrom1995", "cccbdb_pol", "parthey2010", "huber1998", "knollmann2019", "hubbell1995"),
     "molecular and chemistry": ("cccbdb", "hh1979", "holsch2019", "codata_key", "crc91", "iupac_pka", "janaf1998", "gurvich1991", "iupac2021", "iapws2024", "shimanouchi1972", "cccbdb_dip", "kayelaby_e0", "kayelaby_ksp", "webbook_comb"),
-    "nuclear": ("ame2020", "ddep", "ensdf", "am2013", "sears1992", "livechart", "mueller2007", "sanchez2006"),
+    "nuclear": ("ame2020", "ddep", "ensdf", "am2013", "sears1992", "livechart", "mueller2007", "sanchez2006", "nist_iso"),
     "particle": ("atlas2024", "cdf2022", "cms2026", "flag2024", "mulan2013", "ucntau2021", "ucntau2025", "nist_beam2013", "lep2005", "atlas2022", "cms2022", "atlas2023", "atlas2020", "cms2019", "nufit60", "nufit50", "hermes2007", "compass2007", "compass2015", "punjabi2005", "gayou2002", "puckett2017", "miniboone2010", "cmd3_2023"),
     "condensed matter": ("arajs1964", "ioffe", "srm767a", "wu1987", "knowles2017", "migliori2008", "kamm1964", "vallin1964", "nagamatsu2001", "drozdov2015", "nair2008", "ribeiropalau2015", "martin1973", "hpl1972", "nbs1953", "kayelaby_ferro", "danan1968", "myers1951", "nigh1963", "kayelaby_solidsound", "kayelaby_sc", "kayelaby_mp", "kayelaby_cp"),
     "mechanics": ("grs80", "leaman2015", "liu2024", "iers2010", "iersc04", "wgs84", "ccmgk2", "lemoine2013", "konopliv2013", "williams2014", "chen2015", "prem1981"),
@@ -176,6 +176,7 @@ HELD: dict[str, tuple[tuple[str, tuple[str, ...]], ...]] = {
         ("water ionization constant", ("iapws2024.",)),
     ),
     "nuclear": (
+        ("representative isotopic compositions of H, Li, B, C, N, O, Ne, Si, Cl, Fe, Cu, Ag (Berglund & Wieser 2009 via NIST SRD 144)", ("nist_iso.",)),
         ("Sears 1992 bound coherent neutron scattering lengths and total scattering cross sections (NCNR table)", ("sears1992.bcoh_", "sears1992.sscat_",)),
         ("laser-spectroscopy charge radii of He and Li halo isotopes (Mueller 2007, Sanchez 2006)", ("mueller2007.", "sanchez2006.",)),
         ("thermal neutron absorption cross sections (Sears 1992, NIST NCNR)", ("sears1992.",)),
@@ -360,6 +361,7 @@ GAPS: dict[str, tuple[Gap, ...]] = {
         Gap("enthalpies of combustion", ("enthalpy of combustion",)),
     ),
     "nuclear": (
+        Gap("isotopic compositions (natural abundances) of the elements", ("isotopic composition", "isotopic abundance",)),
         Gap("bound coherent neutron scattering lengths", ("neutron scattering length",)),
         Gap("half-lives of short-lived and medical isotopes (e.g. Tc-99m, F-18)", ("tc-99m", "f-18")),
         Gap("the rest of the Angeli-Marinova table and newer laser-spectroscopy radii", ("laser spectroscopy radius",)),

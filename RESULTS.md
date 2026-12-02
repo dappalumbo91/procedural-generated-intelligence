@@ -1359,9 +1359,15 @@ The NIST SRD 126 tables (Hubbell and Seltzer, NISTIR 5632) print, for each mater
 
 A new atomic gap, X-ray and gamma-ray mass attenuation coefficients, opens and closes with this slice. That adds 40 records.
 
+### Nuclear: isotopic compositions of the elements
+
+NIST SRD 144 (Coursey et al.) prints representative isotopic compositions, which its database page attributes to Berglund and Wieser, Isotopic Compositions of the Elements 2009. The board now holds 29 of them for H, Li, B, C, N, O, Ne, Si, Cl, Fe, Cu, and Ag, as printed, e.g. ¹H `0.999 885(70)`, ²H `0.000 115(70)`, ¹²C `0.9893(8)`, ¹⁷O `0.000 38(1)`, ³⁵Cl `0.7576(10)`, and ⁵⁶Fe `0.917 54(36)`. NIST says the uncertainties in parentheses 'cover the range of probable variations of the materials as well as experimental errors' and states no coverage level, so each keeps the kind 'uncertainty as printed, level not stated'.
+
+A new nuclear gap, isotopic compositions of the elements, opens and closes with this slice. That adds 29 records.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.157.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.158.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.

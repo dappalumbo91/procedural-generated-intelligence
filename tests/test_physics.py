@@ -2343,6 +2343,22 @@ class Hubbell1995B20Tests(unittest.TestCase):
     def test_attenuation_and_absorption_kept_apart(self) -> None:
         self.assertNotEqual(quantity("hubbell1995.lead_mu_rho_1mev").value, quantity("hubbell1995.lead_mu_en_rho_1mev").value)
 
+class NistIsoB20Tests(unittest.TestCase):
+    def test_values_as_printed(self) -> None:
+        h1 = quantity("nist_iso.h1")
+        self.assertEqual((h1.value_text, h1.uncertainty_text, h1.printed), ("0.999 885", "0.000070", "0.999 885(70)"))
+        self.assertEqual(h1.value, Fraction(999885, 10**6))
+        self.assertEqual(h1.uncertainty, Fraction(70, 10**6))
+        self.assertEqual(h1.uncertainty_kind, "uncertainty as printed, level not stated")
+        self.assertEqual(quantity("nist_iso.o17").uncertainty, Fraction(1, 10**5))
+        self.assertEqual(quantity("nist_iso.cl35").value, Fraction(7576, 10000))
+        self.assertEqual(quantity("nist_iso.cl35").uncertainty, Fraction(10, 10000))
+
+    def test_printed_pairs_are_kept_not_normalised(self) -> None:
+        # Each printed composition is stored as printed; none is rescaled to force a sum.
+        self.assertEqual(quantity("nist_iso.cu63").value + quantity("nist_iso.cu65").value, 1)
+        self.assertEqual(quantity("nist_iso.fe56").value_text, "0.917 54")
+
 class Gw150914Tests(unittest.TestCase):
     def test_intervals_are_ninety_percent_and_well_formed(self) -> None:
         for item in QUANTITIES:

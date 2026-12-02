@@ -1718,3 +1718,15 @@ Added these records:
 That is 40 records.
 
 `python -m unittest discover -s tests -v` finished 486 tests, 0 failures, about 889.71 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — Nuclear: isotopic compositions of the elements pgi-0.158.0
+
+Added these records:
+
+- representative isotopic compositions (mole fractions) for 29 isotopes of H, Li, B, C, N, O, Ne, Si, Cl, Fe, Cu, Ag (29).
+
+The IUPAC report is read through the NIST compilation, which is cited as the substitute. NIST's column-notes page still mentions the 2001 values while its database page names the 2009 report; both statements are kept in the notes.
+
+That is 29 records.
+
+`python -m unittest discover -s tests -v` finished 488 tests, 0 failures, about 925.28 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
