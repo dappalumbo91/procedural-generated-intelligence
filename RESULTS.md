@@ -1309,9 +1309,15 @@ Section 2.3.6 prints c_p / J g^{-1} K^{-1} at 77, 173, 273, 373, 573, and 773 K.
 
 That adds 26 records.
 
+### Astrophysics: TRAPPIST-1 masses and radii
+
+Gillon et al., Nature 542, 456–460 (2017), Table 1, print 1-sigma values. Planet radii in R_⊕ are b `1.086 ± 0.035`, c `1.056 ± 0.035`, d `0.772 ± 0.030`, e `0.918 ± 0.039`, f `1.045 ± 0.038`, g `1.127 ± 0.041`, and h `0.755 ± 0.034`. Masses from TTVs in M_⊕ are b `0.85 ± 0.72`, c `1.38 ± 0.61`, d `0.41 ± 0.27`, e `0.62 ± 0.58`, f `0.68 ± 0.18`, and g `1.34 ± 0.88`. Planet h has no mass in the table, and none is stored. The star is `0.0802 ± 0.0073` M_☉ and `0.117 ± 0.0036` R_☉, with informative priors as footnoted.
+
+That adds 15 records.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.149.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.150.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.

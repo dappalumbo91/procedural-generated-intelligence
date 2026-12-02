@@ -5976,7 +5976,119 @@ KAYELABY_MATERIALS_B19: tuple[Quantity, ...] = (
 )
 
 
-QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19
+_TRAPPIST_SOURCE = (
+    "M. Gillon et al., Seven temperate terrestrial planets around the nearby ultracool dwarf star TRAPPIST-1, "
+    "Nature 542, 456-460 (2017), doi:10.1038/nature21360, arXiv:1703.01424."
+)
+_TRAPPIST_EDITION = "Nature 542, 456-460 (2017); arXiv:1703.01424"
+_TRAPPIST_URL = "https://doi.org/10.1038/nature21360"
+_TRAPPIST_PDF = "https://arxiv.org/pdf/1703.01424"
+_TRAPPIST_KEYS = ("trappist-1", "exoplanet")
+_TRAPPIST_KIND = "standard uncertainty"
+_TRAPPIST_NOTE = "Table 1 says the values and 1-sigma errors are deduced for most parameters from a global analysis of the Spitzer photometry, including a priori knowledge on the stellar properties. Masses of the planets were deduced from the analysis of the TTVs."
+
+
+def _tr_r(letter: str, value: str, unc: str) -> Quantity:
+    return _q(
+        f"gillon2017.trappist1{letter}_radius",
+        f"radius of TRAPPIST-1{letter} (Gillon et al. 2017)",
+        f"R_p(TRAPPIST-1{letter})",
+        value,
+        unc,
+        "R_earth",
+        kind=_TRAPPIST_KIND,
+        source=_TRAPPIST_SOURCE,
+        edition=_TRAPPIST_EDITION,
+        url=_TRAPPIST_URL,
+        retrieved_from=_TRAPPIST_PDF,
+        keys=_TRAPPIST_KEYS,
+        phrases=("exoplanet radius", f"trappist-1{letter} radius"),
+        notes=(
+            f"Table 1 prints Radius R_p [R_Earth] of TRAPPIST-1{letter} as {value} ± {unc}.",
+            _TRAPPIST_NOTE,
+        ),
+    )
+
+
+def _tr_m(letter: str, value: str, unc: str) -> Quantity:
+    return _q(
+        f"gillon2017.trappist1{letter}_mass",
+        f"mass of TRAPPIST-1{letter} from TTVs (Gillon et al. 2017)",
+        f"M_p(TRAPPIST-1{letter})",
+        value,
+        unc,
+        "M_earth",
+        kind=_TRAPPIST_KIND,
+        source=_TRAPPIST_SOURCE,
+        edition=_TRAPPIST_EDITION,
+        url=_TRAPPIST_URL,
+        retrieved_from=_TRAPPIST_PDF,
+        keys=_TRAPPIST_KEYS,
+        phrases=("exoplanet mass", f"trappist-1{letter} mass"),
+        notes=(
+            f"Table 1 prints Mass M_p [M_Earth] (from TTVs) of TRAPPIST-1{letter} as {value} ± {unc}.",
+            "Planet h has no mass in Table 1 (printed as a dash); none is stored.",
+            _TRAPPIST_NOTE,
+        ),
+    )
+
+
+GILLON2017_B19: tuple[Quantity, ...] = (
+    _q(
+        "gillon2017.trappist1_star_mass",
+        "mass of TRAPPIST-1 (Gillon et al. 2017)",
+        "M_star(TRAPPIST-1)",
+        "0.0802",
+        "0.0073",
+        "M_sun",
+        kind=_TRAPPIST_KIND,
+        source=_TRAPPIST_SOURCE,
+        edition=_TRAPPIST_EDITION,
+        url=_TRAPPIST_URL,
+        retrieved_from=_TRAPPIST_PDF,
+        keys=_TRAPPIST_KEYS,
+        phrases=("trappist-1 stellar mass",),
+        notes=(
+            "Table 1 prints Mass M_star [M_sun] as 0.0802 ± 0.0073, with footnote a: informative prior probability distribution functions were assumed for these stellar parameters.",
+            _TRAPPIST_NOTE,
+        ),
+    ),
+    _q(
+        "gillon2017.trappist1_star_radius",
+        "radius of TRAPPIST-1 (Gillon et al. 2017)",
+        "R_star(TRAPPIST-1)",
+        "0.117",
+        "0.0036",
+        "R_sun",
+        kind=_TRAPPIST_KIND,
+        source=_TRAPPIST_SOURCE,
+        edition=_TRAPPIST_EDITION,
+        url=_TRAPPIST_URL,
+        retrieved_from=_TRAPPIST_PDF,
+        keys=_TRAPPIST_KEYS,
+        phrases=("trappist-1 stellar radius",),
+        notes=(
+            "Table 1 prints Radius R_star [R_sun] as 0.117 ± 0.0036, with footnote a: informative prior probability distribution functions were assumed for these stellar parameters.",
+            _TRAPPIST_NOTE,
+        ),
+    ),
+    _tr_r("b", "1.086", "0.035"),
+    _tr_r("c", "1.056", "0.035"),
+    _tr_r("d", "0.772", "0.030"),
+    _tr_r("e", "0.918", "0.039"),
+    _tr_r("f", "1.045", "0.038"),
+    _tr_r("g", "1.127", "0.041"),
+    _tr_r("h", "0.755", "0.034"),
+    _tr_m("b", "0.85", "0.72"),
+    _tr_m("c", "1.38", "0.61"),
+    _tr_m("d", "0.41", "0.27"),
+    _tr_m("e", "0.62", "0.58"),
+    _tr_m("f", "0.68", "0.18"),
+    _tr_m("g", "1.34", "0.88"),
+)
+
+
+QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19
 BOUNDS = BOUNDS + IUPAC_ATOMIC_WEIGHT_INTERVALS + HIGGS_WIDTH_BOUNDS + NULL_BOUNDS + GPA_BOUND + COULOMB_BOUNDS + NULL_B13_BOUNDS + NUFIT_PMNS + COMPASS15_BOUNDS
 
 

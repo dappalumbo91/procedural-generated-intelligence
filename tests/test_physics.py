@@ -2243,6 +2243,22 @@ class KayelabyMaterialsB19Tests(unittest.TestCase):
         self.assertNotEqual(quantity("kayelaby_mp.iron").value, quantity("kayelaby_mp.aluminium").value)
         self.assertNotEqual(quantity("kayelaby_cp.iron_273k").value, quantity("kayelaby_cp.aluminium_273k").value)
 
+class Gillon2017B19Tests(unittest.TestCase):
+    def test_values_as_printed(self) -> None:
+        self.assertEqual(quantity("gillon2017.trappist1b_radius").value_text, "1.086")
+        self.assertEqual(quantity("gillon2017.trappist1b_mass").value_text, "0.85")
+        self.assertEqual(quantity("gillon2017.trappist1h_radius").value_text, "0.755")
+        self.assertEqual(quantity("gillon2017.trappist1_star_mass").value_text, "0.0802")
+        ids = {item.id for item in QUANTITIES if item.id.startswith("gillon2017.")}
+        self.assertNotIn("gillon2017.trappist1h_mass", ids)
+        b = quantity("gillon2017.trappist1b_radius")
+        self.assertEqual(b.uncertainty_kind, "standard uncertainty")
+        self.assertEqual(b.uncertainty_text, "0.035")
+
+    def test_disagreements_stay_visible(self) -> None:
+        self.assertNotEqual(quantity("gillon2017.trappist1b_mass").value, quantity("gillon2017.trappist1f_mass").value)
+        self.assertNotEqual(quantity("gillon2017.trappist1d_radius").value, quantity("gillon2017.trappist1g_radius").value)
+
 class Gw150914Tests(unittest.TestCase):
     def test_intervals_are_ninety_percent_and_well_formed(self) -> None:
         for item in QUANTITIES:

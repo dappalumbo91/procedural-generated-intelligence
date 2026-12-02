@@ -78,7 +78,7 @@ Learned modules, if they are added later, supply intuition and candidate links. 
 
 ## Where the work stands
 
-Rule version `pgi-0.149.0`.
+Rule version `pgi-0.150.0`.
 
 In the kernel now:
 
@@ -221,6 +221,7 @@ The records live in `pgi/corpus/records.py`. Each one has a source. Experimental
 | `pdg2026.alpha_p`, `pdg2026.beta_p`, `hermes2007.*`, `compass2007.*`, `compass2015.delta_sigma`, `punjabi2005.*`, `gayou2002.*`, `puckett2017.*` | Proton spin and structure | PDG 2026: α_p `11.5 ± 0.4`, β_p `2.31 ± 0.29` (10^{-4} fm^3), plus Olmos de León, MacGibbon, and Mornacchi rows. HERMES a0 `0.330` (theo. `0.011`; exp. and evol. in the notes) and the EMC ΔΣ `0.120 ± 0.094 ± 0.138` as HERMES quotes it. COMPASS 2007 a0 `0.35 ± 0.03 ± 0.05`, â0 `0.33 ± 0.03 ± 0.05`, ηΣ `0.30 ± 0.01 ± 0.02`; COMPASS 2015 ΔΣ interval `[0.26, 0.36]`. JLab μ_p G_E^p/G_M^p from Punjabi, Gayou, and Puckett, including Puckett Q^2 `8.537` GeV^2 `0.145 ± 0.175 ± 0.024`. |
 | `uss1976.*` | U.S. Standard Atmosphere 1976 | Adopted: T_0 `288.15` K, P_0 `1.013250×10^5` Pa, g_0 `9.80665` m s^{-2}, R* `8.31432×10^3` N m kmol^{-1} K^{-1}, r_0 `6356.766` km, γ `1.400`, σ `3.65×10^{-10}` m (from the defining prose). Table 10: ρ_0 `1.2250` kg m^{-3}, C_{s,0} `3.40294×10^2` m s^{-1}, M_0 `28.9644` kg kmol^{-1}. Table 4 tropopause geopotential height `11` km. No tropopause temperature is stored; the Standard does not print one as a defined constant. |
 | `kayelaby_mp.*`, `kayelaby_cp.*` | Melting points and specific heats of the elements | Kaye & Laby 3.1.2 melting points (°C): Al `660.323` †, Cu `1084.62` †, Fe `1540`, Hg `−38.834` †, and nine further elements (dagger = IPTS-90 fixed point, as the page footnotes it). Section 2.3.6 c_p at 273 K (J g^{-1} K^{-1}): Al `0.880`, Cu `0.379`, Fe (α) `0.442`, Si `0.68`, and nine further elements. |
+| `gillon2017.*` | TRAPPIST-1 masses and radii | Gillon et al., Nature 542, 456–460 (2017), Table 1, 1-sigma: R_p (R_⊕) b `1.086 ± 0.035`, c `1.056 ± 0.035`, d `0.772 ± 0.030`, e `0.918 ± 0.039`, f `1.045 ± 0.038`, g `1.127 ± 0.041`, h `0.755 ± 0.034`. M_p from TTVs (M_⊕): b `0.85 ± 0.72`, c `1.38 ± 0.61`, d `0.41 ± 0.27`, e `0.62 ± 0.58`, f `0.68 ± 0.18`, g `1.34 ± 0.88`; planet h has no mass in the table. Stellar M `0.0802 ± 0.0073` M_☉, R `0.117 ± 0.0036` R_☉. |
 | `gw150914.*` | Measured anchors | GWTC-1, Phys. Rev. X 9, 031040 (2019), Table III, via the GWOSC event API: source-frame `m_1 = 35.6 +4.7 −3.1`, `m_2 = 30.6 +3.0 −4.4`, chirp mass `28.6 +1.7 −1.5`, final mass `63.1 +3.4 −3.0` solar masses, final spin, radiated energy `3.1 ± 0.4` solar-mass c², `χ_eff`, `d_L = 440 +150 −170` Mpc, and `z`. Medians with 90% credible intervals. |
 | `bound.gw170817_speed_of_gravity` | Experimental bound | Abbott et al., ApJL 848, L13 (2017), Eq. (2): `−3 × 10^-15 ≤ (v_GW − v_EM)/v_EM ≤ +7 × 10^-16`, from the 1.74 s delay of GRB 170817A, D = 26 Mpc, and an emission lag between 0 and 10 s. |
 | `open.cosmological_constant` | Open problem | Weinberg, Rev. Mod. Phys. 61, 1 (1989), is the named statement of the mismatch between cutoff-dependent vacuum-energy estimates and the observed cosmological constant. No ratio is stored. A later number has to name its cutoff and its source. |

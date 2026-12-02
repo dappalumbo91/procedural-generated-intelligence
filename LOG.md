@@ -1624,3 +1624,17 @@ The pages were read from Internet Archive copies of the retired NPL site. The me
 That is 26 records.
 
 `python -m unittest discover -s tests -v` finished 468 tests, 0 failures, about 968.41 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — Astrophysics: TRAPPIST-1 masses and radii pgi-0.150.0
+
+Added these records:
+
+- Gillon et al. 2017 Table 1 radii for TRAPPIST-1b–h (7);
+- TTV masses for TRAPPIST-1b–g (6); planet h has no mass in the table;
+- the star's mass and radius (2).
+
+The exoplanet mass-and-radius gap closes.
+
+That is 15 records.
+
+`python -m unittest discover -s tests -v` finished 470 tests, 0 failures, about 930.88 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
