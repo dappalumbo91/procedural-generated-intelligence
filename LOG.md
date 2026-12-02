@@ -1566,3 +1566,11 @@ The Kaye & Laby aluminium T_c row (1.75 K) is not stored. The sound-speed, super
 That is 51 records.
 
 `python -m unittest discover -s tests -v` finished 459 tests, 0 failures, about 893.92 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — Cubic algebraic Hermitian spectra pgi-0.145.0
+
+A real rational Hermitian matrix whose characteristic polynomial is an irreducible that splits completely over the reals, of degree equal to the matrix order, with simple eigenvalues, is kept when each eigenvector norm is a square in the simple field Q(alpha). Arithmetic stays in the power basis of that field: an inverse is kept only when the product is 1, and a square root is kept only when it squares back to the radicand. The 3x3 matrix [[0, 1, 0], [1, 0, 1], [0, 1, 1]] has characteristic polynomial x^3 - x^2 - 2x + 1 and three real roots. Its unit eigenvectors lie in Q(alpha), U is unitary, and spectral(H) * eigendiag(H) * dagger(spectral(H)) rebuilds H exactly. Four or more independent square-free radicands stay open, as does a factor of degree four or more that does not denest, a higher-degree factor that does not fill the matrix order, a mixed tower-and-higher-degree characteristic polynomial, and a norm that is not a square in Q(alpha). A general L2 function outside the already admitted classes, completeness of L2, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay open.
+
+Further sourced physics data is being admitted on a parallel stream.
+
+`python -m unittest discover -s tests -v` finished 461 tests, 0 failures, about 886.31 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.

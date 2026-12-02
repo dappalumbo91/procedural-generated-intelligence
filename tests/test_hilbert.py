@@ -207,7 +207,46 @@ class HilbertTests(unittest.TestCase):
             "identity(spectral([[2, 1, 1], [1, 2, 1], [1, 1, 2]]) * eigendiag([[2, 1, 1], [1, 2, 1], [1, 1, 2]]) * dagger(spectral([[2, 1, 1], [1, 2, 1], [1, 1, 2]])) = [[2, 1, 1], [1, 2, 1], [1, 1, 2]])",
         )
 
+    def test_cubic_algebraic_hermitian_spectrum(self) -> None:
+        matrix = "[[0, 1, 0], [1, 0, 1], [0, 1, 1]]"
+        diagonal = run(Request(ask=f"what is eigendiag({matrix})", seed=1))
+        self.assertEqual(
+            diagonal.claims[0].atom,
+            "cmatrix([[root(x^3 - x^2 - 2 * x + 1, 1), 0, 0], [0, root(x^3 - x^2 - 2 * x + 1, 2), 0], [0, 0, root(x^3 - x^2 - 2 * x + 1, 3)]])",
+        )
+        unitary = run(Request(ask=f"what is spectral({matrix})", seed=1))
+        self.assertEqual(
+            unitary.claims[0].atom,
+            "cmatrix([[6/7 - 1/7 * root(x^3 - x^2 - 2 * x + 1, 1) - 2/7 * root(x^3 - x^2 - 2 * x + 1, 1)^2, 6/7 - 1/7 * root(x^3 - x^2 - 2 * x + 1, 2) - 2/7 * root(x^3 - x^2 - 2 * x + 1, 2)^2, 6/7 - 1/7 * root(x^3 - x^2 - 2 * x + 1, 3) - 2/7 * root(x^3 - x^2 - 2 * x + 1, 3)^2], [2/7 + 2/7 * root(x^3 - x^2 - 2 * x + 1, 1) - 3/7 * root(x^3 - x^2 - 2 * x + 1, 1)^2, 2/7 + 2/7 * root(x^3 - x^2 - 2 * x + 1, 2) - 3/7 * root(x^3 - x^2 - 2 * x + 1, 2)^2, 2/7 + 2/7 * root(x^3 - x^2 - 2 * x + 1, 3) - 3/7 * root(x^3 - x^2 - 2 * x + 1, 3)^2], [-3/7 - 3/7 * root(x^3 - x^2 - 2 * x + 1, 1) + 1/7 * root(x^3 - x^2 - 2 * x + 1, 1)^2, -3/7 - 3/7 * root(x^3 - x^2 - 2 * x + 1, 2) + 1/7 * root(x^3 - x^2 - 2 * x + 1, 2)^2, -3/7 - 3/7 * root(x^3 - x^2 - 2 * x + 1, 3) + 1/7 * root(x^3 - x^2 - 2 * x + 1, 3)^2]])",
+        )
+        rebuilt = run(
+            Request(
+                ask=(
+                    f"prove spectral({matrix}) * eigendiag({matrix}) * dagger(spectral({matrix})) "
+                    f"= {matrix}"
+                ),
+                seed=1,
+            )
+        )
+        self.assertEqual(
+            rebuilt.claims[0].atom,
+            f"identity(spectral({matrix}) * eigendiag({matrix}) * dagger(spectral({matrix})) = {matrix})",
+        )
+        false = run(
+            Request(
+                ask=(
+                    f"prove spectral({matrix}) * eigendiag({matrix}) * dagger(spectral({matrix})) "
+                    "= [[1, 0, 0], [0, 1, 0], [0, 0, 1]]"
+                ),
+                seed=1,
+            )
+        )
+        self.assertTrue(false.claims[0].atom.startswith("open("))
+        unitary_flag = run(Request(ask=f"what is unitary(spectral({matrix}))", seed=1))
+        self.assertEqual(unitary_flag.claims[0].atom, "value(1)")
+
     def test_tensor_products_and_spin_half(self) -> None:
+
         product = run(Request(ask="what is tensor(ket(0), ket(1))", seed=1))
         self.assertEqual(product.claims[0].atom, "cmatrix([[0], [1], [0], [0]])")
         identity = run(

@@ -7,10 +7,7 @@ linear in the second argument and conjugate-linear in the first:
 Gram–Schmidt is kept only when the result is orthonormal: Q† Q = I.
 A matrix is Hermitian only when A† = A, and unitary only when both
 A† A and A A† are the identity. A commutator is AB − BA. The Pauli
-matrices satisfy [σ_i, σ_j] = 2 i ε_ijk σ_k, checked exactly. The
-spectral decomposition of a Hermitian matrix is kept only when the
-eigenvalues lie in Q or Q(√d), eigenvector norms are positive
-rationals, H = U D U†, U is unitary, and D is real diagonal. Tensor products
+matrices satisfy [σ_i, σ_j] = 2 i ε_ijk σ_k, checked exactly. The spectral decomposition of a Hermitian matrix is kept only when H = U D U†, U is unitary, and D is real diagonal. Eigenvalues may lie in the radical tower Q, Q(√d), Q(√d, √e), or Q(√d, √e, √f), or in a totally real field Q(α) when the characteristic polynomial is an irreducible that splits completely over the reals and each eigenvector norm is a square in that field. Tensor products
 are the Kronecker product, checked on the identity and on Pauli
 matrices. The computational basis kets and the spin-1/2 states
 |+⟩, |−⟩ are unit vectors and are orthonormal as a pair.
@@ -53,6 +50,40 @@ from pgi.math.cnum import (
     show_ratio,
 )
 from pgi.math.kernel import KernelError, NotExact
+from pgi.math.numfield import (
+    Comp2,
+    GaloisSum,
+    comp2_add,
+    comp2_as_ratio,
+    comp2_is_zero,
+    comp2_neg,
+    comp2_plus_ratio,
+    const_coords,
+    field_add,
+    field_inner,
+    field_inv,
+    field_mul,
+    field_neg,
+    field_nullspace,
+    field_sign_at,
+    field_sqrt,
+    field_sub,
+    galois_add,
+    galois_as_ratio,
+    galois_embed,
+    galois_from_ratio,
+    galois_is_zero,
+    galois_mul,
+    galois_neg,
+    galois_normalize,
+    galois_scale,
+    generator_coords,
+    one_coords,
+    require_minpoly,
+    show_comp2,
+    show_galois,
+    splits_completely,
+)
 from pgi.math.rational import Ratio, RatTheorem, rat_normalize
 from pgi.math.syntax import App, IntLit, Term, Var, pretty
 from pgi.model import Rule
@@ -66,7 +97,7 @@ _NEG_ONE = Ratio(-1, 1)
 
 @dataclass(frozen=True)
 class CMatrix:
-    rows: tuple[tuple[CNum, ...], ...]
+    rows: tuple[tuple[object, ...], ...]
 
     def __post_init__(self) -> None:
         if not self.rows or not self.rows[0]:
@@ -116,10 +147,173 @@ class ScalarTheorem:
             raise KernelError("this inner-product result does not match the exact evaluation")
 
 
+HilbEntry = CNum | GaloisSum | Comp2
+
+
+def _ratio_from_cnum(value: CNum) -> Ratio | None:
+    if not c_is_real(value):
+        return None
+    return c_as_ratio(value)
+
+
+def entry_normalize(value: object) -> HilbEntry:
+    if isinstance(value, CNum):
+        return value
+    if isinstance(value, GaloisSum):
+        value = galois_normalize(value)
+        ratio = galois_as_ratio(value)
+        if ratio is not None:
+            return c_from_ratio(ratio)
+        return value
+    if isinstance(value, Comp2):
+        ratio = comp2_as_ratio(value)
+        if ratio is not None:
+            return c_from_ratio(ratio)
+        return value
+    raise KernelError("this Hilbert-space entry has no recognized type")
+
+
+def _as_galois(value: HilbEntry) -> GaloisSum:
+    value = entry_normalize(value)
+    if isinstance(value, GaloisSum):
+        return value
+    if isinstance(value, CNum):
+        ratio = _ratio_from_cnum(value)
+        if ratio is None:
+            raise NotExact("this sum mixes a radical tower with a higher-degree algebraic number")
+        return galois_from_ratio(ratio)
+    raise NotExact("this sum is not a field embedding")
+
+
+def entry_zero() -> CNum:
+    return c_zero()
+
+
+def entry_is_zero(value: object) -> bool:
+    value = entry_normalize(value)
+    if isinstance(value, CNum):
+        return c_is_zero(value)
+    if isinstance(value, GaloisSum):
+        return galois_is_zero(value)
+    if isinstance(value, Comp2):
+        return comp2_is_zero(value)
+    return False
+
+
+def entry_is_real(value: object) -> bool:
+    value = entry_normalize(value)
+    if isinstance(value, CNum):
+        return c_is_real(value)
+    return True
+
+
+def entry_eq(left: object, right: object) -> bool:
+    left = entry_normalize(left)
+    right = entry_normalize(right)
+    if isinstance(left, CNum) and isinstance(right, CNum):
+        return c_eq(left, right)
+    if isinstance(left, GaloisSum) and isinstance(right, GaloisSum):
+        left = galois_normalize(left)
+        right = galois_normalize(right)
+        return left.rat == right.rat and left.minpoly == right.minpoly and left.terms == right.terms
+    if isinstance(left, Comp2) and isinstance(right, Comp2):
+        return (
+            left.minpoly == right.minpoly
+            and left.index_a == right.index_a
+            and left.index_b == right.index_b
+            and left.coeffs == right.coeffs
+        )
+    return False
+
+
+def entry_neg(value: object) -> HilbEntry:
+    value = entry_normalize(value)
+    if isinstance(value, CNum):
+        return c_neg(value)
+    if isinstance(value, GaloisSum):
+        return entry_normalize(galois_neg(value))
+    if isinstance(value, Comp2):
+        return entry_normalize(comp2_neg(value))
+    raise NotExact("this entry has no negative")
+
+
+def entry_conj(value: object) -> HilbEntry:
+    value = entry_normalize(value)
+    if isinstance(value, CNum):
+        return c_conj(value)
+    return value
+
+
+def entry_add(left: object, right: object) -> HilbEntry:
+    left = entry_normalize(left)
+    right = entry_normalize(right)
+    if isinstance(left, CNum) and isinstance(right, CNum):
+        return c_add(left, right)
+    if isinstance(left, Comp2) or isinstance(right, Comp2):
+        return _entry_add_comp(left, right)
+    return entry_normalize(galois_add(_as_galois(left), _as_galois(right)))
+
+
+def _entry_add_comp(left: HilbEntry, right: HilbEntry) -> HilbEntry:
+    def as_comp_or_ratio(value: HilbEntry) -> Comp2 | Ratio:
+        if isinstance(value, Comp2):
+            return value
+        if isinstance(value, CNum):
+            ratio = _ratio_from_cnum(value)
+            if ratio is None:
+                raise NotExact("this sum mixes a radical tower with a compositum")
+            return ratio
+        ratio = galois_as_ratio(value)
+        if ratio is None:
+            raise NotExact("this sum mixed a compositum with a residual embedding")
+        return ratio
+
+    left_c = as_comp_or_ratio(left)
+    right_c = as_comp_or_ratio(right)
+    if isinstance(left_c, Comp2) and isinstance(right_c, Comp2):
+        return entry_normalize(comp2_add(left_c, right_c))
+    if isinstance(left_c, Comp2) and isinstance(right_c, Ratio):
+        return entry_normalize(comp2_plus_ratio(left_c, right_c))
+    if isinstance(left_c, Ratio) and isinstance(right_c, Comp2):
+        return entry_normalize(comp2_plus_ratio(right_c, left_c))
+    return c_add(c_from_ratio(left_c), c_from_ratio(right_c))
+
+
+def entry_mul(left: object, right: object) -> HilbEntry:
+    left = entry_normalize(left)
+    right = entry_normalize(right)
+    if isinstance(left, CNum) and isinstance(right, CNum):
+        return c_mul(left, right)
+    if isinstance(left, Comp2) or isinstance(right, Comp2):
+        raise NotExact("this product of compositum elements stays outside")
+    if isinstance(left, CNum):
+        ratio = _ratio_from_cnum(left)
+        if ratio is None:
+            raise NotExact("this product mixes a radical tower with a higher-degree algebraic number")
+        return entry_normalize(galois_scale(_as_galois(right), ratio))
+    if isinstance(right, CNum):
+        ratio = _ratio_from_cnum(right)
+        if ratio is None:
+            raise NotExact("this product mixes a radical tower with a higher-degree algebraic number")
+        return entry_normalize(galois_scale(_as_galois(left), ratio))
+    return entry_normalize(galois_mul(left, right))
+
+
+def entry_show(value: object) -> str:
+    value = entry_normalize(value)
+    if isinstance(value, CNum):
+        return show_cnum(value)
+    if isinstance(value, GaloisSum):
+        return show_galois(value)
+    if isinstance(value, Comp2):
+        return show_comp2(value)
+    raise KernelError("this Hilbert-space entry cannot be shown")
+
+
 def show_cmatrix(value: CMatrix) -> str:
     rows = []
     for row in value.rows:
-        rows.append("[" + ", ".join(show_cnum(entry) for entry in row) + "]")
+        rows.append("[" + ", ".join(entry_show(entry) for entry in row) + "]")
     return "[" + ", ".join(rows) + "]"
 
 
@@ -127,7 +321,7 @@ def cmatrix_eq(left: CMatrix, right: CMatrix) -> bool:
     if left.nrows != right.nrows or left.ncols != right.ncols:
         return False
     return all(
-        c_eq(left.rows[i][j], right.rows[i][j])
+        entry_eq(left.rows[i][j], right.rows[i][j])
         for i in range(left.nrows)
         for j in range(left.ncols)
     )
@@ -150,22 +344,22 @@ def cmatrix_add(left: CMatrix, right: CMatrix) -> CMatrix:
         raise NotExact("these matrices do not add")
     return CMatrix(
         tuple(
-            tuple(c_add(a, b) for a, b in zip(lrow, rrow))
-            for lrow, rrow in zip(left.rows, right.rows)
+            tuple(entry_add(left.rows[i][j], right.rows[i][j]) for j in range(left.ncols))
+            for i in range(left.nrows)
         )
     )
 
 
 def cmatrix_neg(value: CMatrix) -> CMatrix:
-    return CMatrix(tuple(tuple(c_neg(entry) for entry in row) for row in value.rows))
+    return CMatrix(tuple(tuple(entry_neg(entry) for entry in row) for row in value.rows))
 
 
 def cmatrix_sub(left: CMatrix, right: CMatrix) -> CMatrix:
     return cmatrix_add(left, cmatrix_neg(right))
 
 
-def cmatrix_smul(scalar: CNum, value: CMatrix) -> CMatrix:
-    return CMatrix(tuple(tuple(c_mul(scalar, entry) for entry in row) for row in value.rows))
+def cmatrix_smul(scalar, value: CMatrix) -> CMatrix:
+    return CMatrix(tuple(tuple(entry_mul(scalar, entry) for entry in row) for row in value.rows))
 
 
 def cmatrix_mul(left: CMatrix, right: CMatrix) -> CMatrix:
@@ -175,9 +369,9 @@ def cmatrix_mul(left: CMatrix, right: CMatrix) -> CMatrix:
     for i in range(left.nrows):
         row = []
         for j in range(right.ncols):
-            total = c_zero()
+            total = entry_zero()
             for k in range(left.ncols):
-                total = c_add(total, c_mul(left.rows[i][k], right.rows[k][j]))
+                total = entry_add(total, entry_mul(left.rows[i][k], right.rows[k][j]))
             row.append(total)
         rows.append(tuple(row))
     return CMatrix(tuple(rows))
@@ -186,7 +380,7 @@ def cmatrix_mul(left: CMatrix, right: CMatrix) -> CMatrix:
 def cmatrix_dagger(value: CMatrix) -> CMatrix:
     rows = []
     for j in range(value.ncols):
-        rows.append(tuple(c_conj(value.rows[i][j]) for i in range(value.nrows)))
+        rows.append(tuple(entry_conj(value.rows[i][j]) for i in range(value.nrows)))
     return CMatrix(tuple(rows))
 
 
@@ -532,11 +726,13 @@ def _spectral_general(value: CMatrix) -> tuple[CMatrix, CMatrix]:
     annihilated = _apply_poly(poly, value)
     if not cmatrix_eq(annihilated, cmatrix_zero(value.nrows, value.ncols)):
         raise KernelError("the characteristic polynomial did not annihilate this Hermitian matrix")
-    from pgi.math.algebraic import from_ratio_coeffs, roots_of_rational_polynomial
+    from pgi.math.algebraic import AlgebraicReal, degree, from_ratio_coeffs, roots_of_rational_polynomial
 
     roots = roots_of_rational_polynomial(from_ratio_coeffs(poly))
     if not roots:
         raise NotExact("this Hermitian matrix has no exact algebraic eigenvalue the kernel can use")
+    if any(isinstance(root, AlgebraicReal) and degree(root.coeffs) >= 3 for root, _mult in roots):
+        return _spectral_algebraic(value, roots)
     columns: list[CMatrix] = []
     values: list[CNum] = []
     accounted = 0
@@ -556,6 +752,94 @@ def _spectral_general(value: CMatrix) -> tuple[CMatrix, CMatrix]:
         tuple(
             tuple(values[i] if i == j else c_zero() for j in range(len(values)))
             for i in range(len(values))
+        )
+    )
+    _require_spectral(value, u, d)
+    return u, d
+
+
+def _rational_hermitian_entries(value: CMatrix) -> tuple[tuple[Ratio, ...], ...]:
+    rows = []
+    for i in range(value.nrows):
+        row = []
+        for j in range(value.ncols):
+            entry = value.rows[i][j]
+            if not isinstance(entry, CNum) or not c_is_real(entry):
+                raise NotExact("this algebraic spectrum needs a real rational Hermitian matrix")
+            ratio = c_as_ratio(entry)
+            if ratio is None:
+                raise NotExact("this algebraic spectrum needs a real rational Hermitian matrix")
+            row.append(ratio)
+        rows.append(tuple(row))
+    return tuple(rows)
+
+
+def _spectral_algebraic(value: CMatrix, roots: tuple) -> tuple[CMatrix, CMatrix]:
+    from pgi.math.algebraic import AlgebraicReal, degree
+
+    n = value.nrows
+    if any(not isinstance(root, AlgebraicReal) for root, _mult in roots):
+        raise NotExact("this characteristic polynomial mixed a rational or tower factor with a higher-degree factor")
+    polys = {root.coeffs for root, _mult in roots}
+    if len(polys) != 1:
+        raise NotExact("this characteristic polynomial has more than one higher-degree factor")
+    minpoly = require_minpoly(next(iter(polys)))
+    if degree(minpoly) != n:
+        raise NotExact("this algebraic eigenspace does not fill the matrix order")
+    if not splits_completely(minpoly):
+        raise NotExact("a Hermitian characteristic factor did not split over the reals")
+    if any(mult != 1 for _root, mult in roots):
+        raise NotExact("this algebraic eigenvalue is not simple")
+    if len(roots) != n:
+        raise NotExact("this characteristic polynomial did not split into algebraic factors of full degree")
+    entries = _rational_hermitian_entries(value)
+    generator = generator_coords(minpoly)
+    shifted = []
+    for i in range(n):
+        row = []
+        for j in range(n):
+            entry = const_coords(entries[i][j], minpoly)
+            if i == j:
+                entry = field_sub(entry, generator, minpoly)
+            row.append(entry)
+        shifted.append(row)
+    space = field_nullspace(shifted, minpoly)
+    if len(space) != 1:
+        raise NotExact("this algebraic eigenspace dimension did not match the algebraic multiplicity")
+    raw = space[0]
+    zero = const_coords(Ratio(0, 1), minpoly)
+    for i in range(n):
+        acc = zero
+        for j in range(n):
+            acc = field_add(acc, field_mul(const_coords(entries[i][j], minpoly), raw[j], minpoly), minpoly)
+        if acc != field_mul(generator, raw[i], minpoly):
+            raise KernelError("this field eigenvector did not satisfy H v = α v")
+    try:
+        scale = field_sqrt(field_inner(raw, raw, minpoly), minpoly)
+    except NotExact as exc:
+        raise NotExact("this eigenvector norm has no square root in the coefficient field") from exc
+    # One field square root, with its sign fixed at the first real embedding.
+    # Every column is that same unit vector evaluated at its eigenvalue, so
+    # the entries are one polynomial in the root.
+    first_sign = field_sign_at(scale, minpoly, roots[0][0].index)
+    if first_sign < 0:
+        scale = field_neg(scale, minpoly)
+    elif first_sign == 0:
+        raise KernelError("this eigenvector norm vanished at an embedding")
+    inv = field_inv(scale, minpoly)
+    unit = tuple(field_mul(component, inv, minpoly) for component in raw)
+    if field_inner(unit, unit, minpoly) != one_coords(minpoly):
+        raise KernelError("this algebraic eigenvector was not a unit")
+    columns: list[tuple] = []
+    values: list = []
+    for root, _mult in roots:
+        columns.append(tuple(galois_embed(component, minpoly, root.index) for component in unit))
+        values.append(galois_embed(generator, minpoly, root.index))
+    u = CMatrix(tuple(tuple(columns[j][i] for j in range(n)) for i in range(n)))
+    d = CMatrix(
+        tuple(
+            tuple(values[i] if i == j else c_zero() for j in range(n))
+            for i in range(n)
         )
     )
     _require_spectral(value, u, d)
@@ -719,10 +1003,10 @@ def _require_spectral(value: CMatrix, u: CMatrix, d: CMatrix) -> None:
     if not is_hermitian(d):
         raise KernelError("the spectral diagonal was not real")
     for i in range(d.nrows):
-        if not c_is_real(d.rows[i][i]):
+        if not entry_is_real(d.rows[i][i]):
             raise KernelError("the spectral diagonal was not real")
         for j in range(d.ncols):
-            if i != j and not c_is_zero(d.rows[i][j]):
+            if i != j and not entry_is_zero(d.rows[i][j]):
                 raise KernelError("the spectral diagonal was not diagonal")
     rebuilt = cmatrix_mul(u, cmatrix_mul(d, cmatrix_dagger(u)))
     if not cmatrix_eq(rebuilt, value):

@@ -1271,10 +1271,14 @@ Its typical-magnitude table is stored for the solar corona (n `10⁹` cm⁻³, T
 
 That adds 51 records.
 
+### Cubic algebraic Hermitian spectra
+
+A real rational Hermitian matrix whose characteristic polynomial is an irreducible that splits completely over the reals, of degree equal to the matrix order, with simple eigenvalues, is kept when each eigenvector norm is a square in the simple field Q(alpha). Arithmetic stays in the power basis of that field: an inverse is kept only when the product is 1, and a square root is kept only when it squares back to the radicand. The 3x3 matrix [[0, 1, 0], [1, 0, 1], [0, 1, 1]] has characteristic polynomial x^3 - x^2 - 2x + 1 and three real roots. Its unit eigenvectors lie in Q(alpha), U is unitary, and spectral(H) * eigendiag(H) * dagger(spectral(H)) rebuilds H exactly. The reconstruction is the field trace of the orbit, so the three embeddings do not need a compositum whose degree would exceed the algebraic limit. Four or more independent square-free radicands stay open, as does a factor of degree four or more that does not denest, a higher-degree factor that does not fill the matrix order, a mixed tower-and-higher-degree characteristic polynomial, and a norm that is not a square in Q(alpha).
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.144.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
-- A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, Coulomb continuum waves and the Rutherford amplitude, and a field theory with infinitely many modes stay outside.
+This list is the current state as of `pgi-0.145.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+- A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.
 - A boolean connective whose sides the kernel cannot settle stays outside.
@@ -1282,5 +1286,5 @@ This list is the current state as of `pgi-0.144.0`. Earlier sections above are h
 - A negative radicand stays open. Division by zero stays open. Isabelle `real_sqrt_minus` and `inverse (0::real) = 0` stay refused.
 - `primitive.continuum` still blocks `law(sqrt_two_is_rational)`.
 - An unbounded quantifier stays open unless a uniform reason covers it. The least-upper-bound proof for a completely general set stays outside.
-- A Hermitian matrix whose eigenvalues leave the radical tower Q, Q(√d), Q(√d, √e), or Q(√d, √e, √f), or whose eigenvector norm does not have a square root that denests in that tower, stays open. Four or more independent square-free radicands stay open. An algebraic eigenvalue given only as a minimal polynomial of degree three or more that does not denest in the tower stays open.
+- A Hermitian matrix whose eigenvalues need four or more independent square-free radicands, or whose characteristic polynomial has a factor of degree four or more that does not denest in the radical tower, or a cubic or higher factor that does not fill the matrix order, or a mix of a tower factor with a higher-degree factor, or whose eigenvector norm has no square root in the coefficient field Q(α), stays open.
 - CODATA 2022, PDG 2026, Clemence's Mercury residual, GW150914, the GW170817 bound, and the Planck and Rayleigh–Jeans formulas are on the board. Rayleigh's and Jeans' own pages are not. The modern Mercury fits are on the board since `pgi-0.53.0`. The neutron lifetime, `g_A`, muon and electron `g − 2`, and the proton radius entered in `pgi-0.56.0`. NIST ASD first ionization energies H to Ne entered in `pgi-0.57.0`, and Na to Kr in `pgi-0.59.0`. INPOP perihelion and PPN results entered in `pgi-0.58.0`. AME2020 atomic masses entered in `pgi-0.61.0`. PDG 2026 light hadron masses entered in `pgi-0.62.0`. Binary pulsar, Gravity Probe B, VLBI, and the 16 values of G entered in `pgi-0.63.0`. Hydrogen spectroscopy (1S–2S, Lamb shift, 21 cm, H-alpha, muonic hydrogen) entered in `pgi-0.64.0`. Nuclear constants (deuteron binding, alpha mass, nucleon moments) entered in `pgi-0.65.0`. Stefan–Boltzmann and Wien constants entered in `pgi-0.67.0`. The rest of the gravitational-wave catalogs are not.
