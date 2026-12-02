@@ -1125,6 +1125,10 @@ CONTINUUM_OPS = frozenset({
     "uniform",
     "gausstail",
     "gaussmodulus",
+    "expenclose",
+    "expmodulus",
+    "cohtail",
+    "cohmodulus",
 })
 
 
@@ -1259,6 +1263,10 @@ def _eval_scalar(term: Term) -> L2Val:
         from pgi.math.induct import gauss_tail_bound
 
         return gauss_tail_bound(_ratio_from_term(term.args[0]), _index(term.args[1], "a Hermite index"))
+    if isinstance(term, App) and term.op == "cohtail" and len(term.args) == 3:
+        from pgi.math.expreal import coherent_tail
+
+        return coherent_tail(_ratio_from_term(term.args[0]), _ratio_from_term(term.args[1]), _index(term.args[2], "a Hermite index"))
     if isinstance(term, App) and term.op == "besselgap" and len(term.args) == 2:
         return bessel_gap(_index(term.args[0], "a Hermite index"), _eval_wave(term.args[1]))
     if isinstance(term, App) and term.op == "fockinner" and len(term.args) == 2:
@@ -1391,7 +1399,8 @@ def _detail() -> tuple[str, ...]:
         "On the Hermite span up to psi_8 the oscillator H = (P^2 + X^2) / 2 is diagonal with eigenvalues n + 1/2; finite-rank projections and resolvents are checked there.",
         "A Bessel gap ||f||^2 - ||P_N f||^2 is an exact number at one N; uniform-in-n theorems (pgi.math.induct) are checked by induction with a symbolic index.",
         "For a Gaussian e^{-beta x^2/2} of any positive rational width, ||f - P_N f||^2 has a checked bound for every N, so its Hermite partial sums converge to it with a checked modulus.",
-        "A general L2 function, completeness of L2, the density of the Hermite span (on which self-adjointness of the oscillator rests), and infinitely many field modes stay outside.",
+        "exp(q) for rational q is a Cauchy real with a checked modulus, exp(a) exp(b) = exp(a + b), and exp(q) > 0; coherent states e^{-(x-a)^2/2 + ikx} have checked Hermite expansions.",
+        "A general L2 function, completeness of L2, density of the Hermite span in all of L2 (on which self-adjointness of the oscillator rests), and infinitely many field modes stay outside.",
     )
 
 
@@ -1413,6 +1422,21 @@ def _eval(term: Term):
         from pgi.math.induct import gauss_tail_index
 
         return str(gauss_tail_index(_ratio_from_term(term.args[0]), _ratio_from_term(term.args[1])))
+    if isinstance(term, App) and term.op in {"expenclose", "expmodulus", "cohmodulus"}:
+        from pgi.math.expreal import coherent_modulus, exp_enclose, exp_modulus
+
+        def _sr(value: Ratio) -> str:
+            return str(value.num) if value.den == 1 else f"{value.num}/{value.den}"
+
+        args = term.args
+        if term.op == "expenclose" and len(args) == 2:
+            low, high = exp_enclose(_ratio_from_term(args[0]), _index(args[1], "a series cutoff"))
+            return f"interval({_sr(low)}, {_sr(high)})"
+        if term.op == "expmodulus" and len(args) == 2:
+            return str(exp_modulus(_ratio_from_term(args[0]), _ratio_from_term(args[1])))
+        if term.op == "cohmodulus" and len(args) == 3:
+            return str(coherent_modulus(_ratio_from_term(args[0]), _ratio_from_term(args[1]), _ratio_from_term(args[2])))
+        raise NotExact("this series term has the wrong number of arguments")
     if isinstance(term, App) and term.op == "freepacket" and not term.args:
         return "freepacket"
     if isinstance(term, App) and term.op == "planewave" and len(term.args) == 1:

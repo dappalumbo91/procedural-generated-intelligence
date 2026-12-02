@@ -1764,3 +1764,11 @@ Uniform-in-n theorems are checked by induction with a symbolic index. For every 
 Further sourced physics data is being admitted on a parallel stream.
 
 `python -m unittest discover -s tests -v` finished 499 tests, 0 failures, about 944.46 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — A checked exponential and coherent states pgi-0.162.0
+
+exp(q) for rational q is a Cauchy real with a modulus proved for every N: |E_M(q) - E_N(q)| <= 2 |q|^{N+1}/(N+1)! once N + 2 >= 2|q|. The binomial theorem is checked for every degree, and that gives exp(a) exp(b) = exp(a + b) with a vanishing bound and exp(q) > 0 with an explicit lower bound. Coherent states e^{-(x-a)^2/2 + ikx} with rational a, k have b_{n+1} = z b_n and ||f_z - P_N f_z||^2 <= 2 sqrt(pi) u^{N+1}/(N+1)!, u = (a^2 + k^2)/2, so they lie in the closure of the Hermite span with a checked modulus. Density in all of L2(R) stays open; it needs the Lebesgue integral of a general measurable function.
+
+Further sourced physics data is being admitted on a parallel stream.
+
+`python -m unittest discover -s tests -v` finished 506 tests, 0 failures, about 1049.05 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.

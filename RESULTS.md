@@ -1383,9 +1383,15 @@ These statements hold for every index, not for n <= 8. Each is an induction whos
 
 For f = e^{-beta x^2/2} with beta a positive rational, b_{n+1} = 2n r b_{n-1} with r = (1 - beta)/(1 + beta), so |c_{n+1}|^2 = r^2 n/(n+1) |c_{n-1}|^2. The convolution sum_{i <= k} C(2i,i) C(2k-2i,k-i) = 4^k is checked for every k by the Gosper certificate g = i(2k+1-2i)/(k+1). With 1 - r^2 = 4 beta/(1 + beta)^2, (|c_0|^2)^2/(1 - r^2) = ||f||^4, and the geometric partial sums, this gives for every N ||f - P_N f||^2 <= (1 + beta) sqrt(pi)/(2 beta) r^{2 floor(N/2) + 2}. For beta = 2 the bound is sqrt(pi)/12 at N = 0 and sqrt(pi)/78732 at N = 8, and N = 12 brings it under 10^{-6} sqrt(pi). The exact Bessel gap lies under the bound at every sampled width and N. So a Gaussian of any rational width is the L2 limit of its Hermite partial sums with a checked modulus. A general L2 element, the density of D, completeness of L2, the Coulomb continuum, and infinitely many field modes stay open.
 
+### A checked exponential and coherent states in the Hermite closure
+
+exp(q) for rational q is the sequence of partial sums E_N(q) with a modulus proved for every N at once: once N + 2 >= 2|q|, each later term is at most half the one before, so every later partial sum stays within 2 |q|^{N+1}/(N+1)! of E_N(q). The binomial theorem, sum_{i+j=k} a^i b^j/(i! j!) = (a + b)^k/k!, is checked for every k by the coefficient identity (k+1) = i + (k+1-i). From it, E_N(a) E_N(b) and E_N(a + b) differ by at most 2 (|a| + |b|)^{N+1}/(N+1)!, so exp(a) exp(b) = exp(a + b) as Cauchy reals. exp(q) > 0 with an explicit rational lower bound. exp(1) lies in [16926797483/6227020800, 5642265829/2075673600] at N = 12, and N = 15 brings the modulus under 10^{-12}.
+
+For a coherent state f_z = e^{-(x-a)^2/2 + ikx}, (x + d/dx) f_z = z f_z with z = a + ik, so b_{n+1} = z b_n and |c_n|^2 = sqrt(pi) e^{-u} u^n/n! with u = |z|^2/2. With the checked exponential, ||f_z - P_N f_z||^2 <= 2 sqrt(pi) u^{N+1}/(N+1)! for every N with N + 2 >= 2u. For a = k = 1 the bound is sqrt(pi)/60 at N = 4. b_0 uses translation invariance of the Gaussian integral and the Fourier transform of the Gaussian, which the continuum kernel already has. So the closure of the Hermite span contains every polynomial times e^{-x^2/2}, every e^{-beta x^2/2} with rational beta > 0, and every coherent state with rational a, k. Density in all of L2(R), and with it the premise of essential self-adjointness, stays open: it needs the Lebesgue integral of a general measurable function.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.161.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.162.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.

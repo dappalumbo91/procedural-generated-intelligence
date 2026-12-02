@@ -633,6 +633,10 @@ THEOREMS = {
 
 
 def uniform_theorem(name: str) -> UniformTheorem:
-    if name not in THEOREMS:
-        raise NotExact("this uniform theorem is not in the kernel")
-    return THEOREMS[name]()
+    if name in THEOREMS:
+        return THEOREMS[name]()
+    from pgi.math.expreal import THEOREMS as EXP_THEOREMS
+
+    if name in EXP_THEOREMS:
+        return EXP_THEOREMS[name]()
+    raise NotExact("this uniform theorem is not in the kernel")
