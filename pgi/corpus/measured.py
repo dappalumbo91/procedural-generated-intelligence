@@ -7027,7 +7027,66 @@ KAYELABY_SOLUBILITY_B21: tuple[Quantity, ...] = tuple(
 )
 
 
-QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19 + CMD3_2023_B19 + AUGER2020_B20 + SEARS1992_SCATTERING_B20 + HUBBELL1995_B20 + NIST_ISO_B20 + KAYELABY_RHO_BP_B20 + KAYELABY_EXPANSION_B20 + KAYELABY_BOND_B21 + KAYELABY_SOLUBILITY_B21
+_KL_342_SOURCE = "Kaye & Laby, Tables of Physical and Chemical Constants, Section 3.4.2 Vapour pressure of water at temperatures between 0 and 360 °C (National Physical Laboratory, online edition; D. Ambrose)."
+_KL_342_WB = "https://web.archive.org/web/20161126161259/http://www.kayelaby.npl.co.uk/chemistry/3_4/3_4_2.html"
+_KL_342_HEAD = "The page says: 'The table has been calculated from the equation given by Wagner and Pruss (1993)' (J. Phys. Chem. Ref. Data 22, 783-787), with T = T_90, T_c = 647.096 K and p_c = 22 064 kPa. 'Pressures are tabulated in kPa for Celsius temperatures t_90.'"
+
+
+def _vp(t: str, value: str, where: str) -> Quantity:
+    return _q(
+        f"kayelaby_vp.h2o_{t}c",
+        f"saturation vapour pressure of water at {t} °C (Kaye & Laby 3.4.2)",
+        f"p_sat(H2O, {t} °C)",
+        value,
+        "",
+        "kPa",
+        kind=_KL_KIND,
+        source=_KL_342_SOURCE,
+        edition=_KL_EDITION,
+        url=_KL_NPL,
+        retrieved_from=_KL_342_WB,
+        keys=("vapour pressure of water", "vapor pressure of water", "kaye and laby"),
+        phrases=("vapour pressure of water", "vapor pressure of water", f"vapour pressure of water at {t} c"),
+        notes=(f"{where} prints p = {value} kPa at t_90 = {t} °C.", _KL_342_HEAD, "These are tabulated values computed by the source from the Wagner-Pruss equation; they are stored as the table prints them, not recomputed.", _KL_RETIRED),
+    )
+
+
+KAYELABY_VP_B21: tuple[Quantity, ...] = (
+    _vp("0", "0.6112", "Row 0, column 0"),
+    _vp("10", "1.2281", "Row 0, column 10"),
+    _vp("20", "2.3392", "Row 20, column 0"),
+    _vp("30", "4.2452", "Row 20, column 10"),
+    _vp("40", "7.3848", "Row 40, column 0"),
+    _vp("50", "12.352", "Row 40, column 10"),
+    _vp("60", "19.948", "Row 60, column 0"),
+    _vp("70", "31.210", "Row 60, column 10"),
+    _vp("80", "47.416", "Row 80, column 0"),
+    _vp("90", "70.183", "Row 80, column 10"),
+    _vp("100", "101.42", "Row 100, column 0"),
+    _vp("150", "476.16", "Row 140, column 10"),
+    _vp("200", "1554.9", "Row 200, column 0"),
+    _vp("300", "8587.9", "The 220-360 °C line"),
+    _vp("360", "18 666", "The 220-360 °C line"),
+    _q(
+        "kayelaby_vp.h2o_t_at_101325pa",
+        "temperature at which the vapour pressure of water is one standard atmosphere (Kaye & Laby 3.4.2)",
+        "T(p_sat = 101.325 kPa)",
+        "372.124",
+        "",
+        "K",
+        kind=_KL_KIND,
+        source=_KL_342_SOURCE,
+        edition=_KL_EDITION,
+        url=_KL_NPL,
+        retrieved_from=_KL_342_WB,
+        keys=("vapour pressure of water", "kaye and laby"),
+        phrases=("vapour pressure of water", "normal boiling point of water"),
+        notes=("The page says 'the temperature at which the pressure is one standard atmosphere, 101.325 kPa, is 372.124 K (99.974 °C).'", _KL_342_HEAD, _KL_RETIRED),
+    ),
+)
+
+
+QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19 + CMD3_2023_B19 + AUGER2020_B20 + SEARS1992_SCATTERING_B20 + HUBBELL1995_B20 + NIST_ISO_B20 + KAYELABY_RHO_BP_B20 + KAYELABY_EXPANSION_B20 + KAYELABY_BOND_B21 + KAYELABY_SOLUBILITY_B21 + KAYELABY_VP_B21
 BOUNDS = BOUNDS + IUPAC_ATOMIC_WEIGHT_INTERVALS + HIGGS_WIDTH_BOUNDS + NULL_BOUNDS + GPA_BOUND + COULOMB_BOUNDS + NULL_B13_BOUNDS + NUFIT_PMNS + COMPASS15_BOUNDS + AUGER2020_BOUNDS_B20
 
 

@@ -1,1 +1,1 @@
-RULE_VERSION = "pgi-0.164.0"
+RULE_VERSION = "pgi-0.165.0"

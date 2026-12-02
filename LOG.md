@@ -1799,3 +1799,16 @@ kayelaby.npl.co.uk is retired; the Internet Archive copy is the cited substitute
 That is 35 records.
 
 `python -m unittest discover -s tests -v` finished 510 tests, 0 failures, about 911.71 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — Thermodynamics: vapour pressure of water pgi-0.165.0
+
+Added these records:
+
+- Kaye & Laby 3.4.2 saturation vapour pressures of water at 15 temperatures (15);
+- the temperature at which the vapour pressure is 101.325 kPa (1).
+
+kayelaby.npl.co.uk is retired; the Internet Archive copy is the cited substitute.
+
+That is 16 records.
+
+`python -m unittest discover -s tests -v` finished 511 tests, 0 failures, about 1325.03 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.

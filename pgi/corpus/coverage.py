@@ -53,7 +53,7 @@ for _domain, _names in {
     "electromagnetism": ("igrf14", "nbs1966", "iapwsr897", "williams1971", "matula1979", "desai1984", "nist_tn1512", "kayelaby_mag", "khatiwada2015", "havens1933", "nrl2023"),
     "optics": ("schott", "iapws1997", "bipm2003", "bipm2025", "malitson1965", "nist_emt", "sivaramakrishnan1956", "turvey1993", "leviton2008", "frey2006"),
     "fluids": ("webbook", "iapws2014", "wong1986", "greenspan1987", "lemmon2004", "db1998", "jones1984", "berg2012", "teos10", "mills1973", "kayelaby_sound", "uss1976"),
-    "thermodynamics and statistical": ("codata2017", "iapws1992", "iapws2011", "its90", "formula", "kayelaby_gamma", "kayelaby_virial", "kayelaby_crit", "kayelaby_latent"),
+    "thermodynamics and statistical": ("codata2017", "iapws1992", "iapws2011", "its90", "formula", "kayelaby_gamma", "kayelaby_virial", "kayelaby_crit", "kayelaby_latent", "kayelaby_vp"),
     "gravitation": ("cassini", "double_pulsar", "psr_b1913", "gpb", "vlbi", "mercury", "inpop19a", "inpop20a", "inpop21a", "ppn", "g_input", "gw150914", "delva2018", "herrmann2018", "pound1960", "pound1965", "chou2010", "bothwell2022", "ciufolini2016", "williams2004", "hofmann2018", "takamoto2020", "gw170817", "gw190521", "gw190814", "gw190425", "gw200115", "gw230529", "gw231123", "gw250114"),
     "astrophysics": ("borexino", "bond2017", "joyce2018", "fonseca2021", "riley2021", "miller2021", "salmi2024", "dittmann2024", "haberreiter2008",
                      "iau2015", "iau2012", "iau2026", "nssdc", "williams2016", "gravity2018", "gravity2019", "gravity2022", "eht2019", "eht2022", "torres2010", "asplund2021", "sf3_2025", "deboer2017", "gillon2017", "auger2020"),
@@ -122,6 +122,7 @@ HELD: dict[str, tuple[tuple[str, tuple[str, ...]], ...]] = {
         ("WGS 84", ("wgs84.",)),
     ),
     "thermodynamics and statistical": (
+        ("Kaye & Laby 3.4.2 vapour pressure of water, 0-360 °C, and the 101.325 kPa temperature", ("kayelaby_vp.",)),
         ("latent heats of water, nitrogen, and helium (Kaye & Laby)", ("kayelaby_latent.",)),
         ("second virial coefficient fits (Kaye & Laby)", ("kayelaby_virial.",)),
         ("critical constants of He, N2, CO2 (Kaye & Laby)", ("kayelaby_crit.",)),
@@ -328,6 +329,7 @@ GAPS: dict[str, tuple[Gap, ...]] = {
         Gap("Earth's interior density and seismic-velocity profile (PREM)", ("preliminary reference earth model",)),
     ),
     "thermodynamics and statistical": (
+        Gap("saturation vapour pressure of water versus temperature", ("vapour pressure of water",)),
         Gap("pre-2019 Boltzmann-constant determinations (acoustic gas thermometry, DCGT, Johnson noise)", ("acoustic gas thermometry", "johnson noise")),
         Gap("heat-capacity ratios of common gases", ("heat capacity ratio", "adiabatic index")),
         Gap("second virial coefficients", ("virial coefficient",)),

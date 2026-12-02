@@ -1401,9 +1401,15 @@ Kaye & Laby 3.6.1 prints the mole fraction x of gas B dissolved in water at 101.
 
 Two new gaps, solubilities of gases and of solids in water, open and close with this slice. That adds 35 records.
 
+### Thermodynamics: vapour pressure of water (Kaye & Laby)
+
+Kaye & Laby 3.4.2 tabulates the saturation vapour pressure of water in kPa for t₉₀ from 0 to 360 °C, computed by the source from the Wagner and Pruss (1993) equation. The board now holds 15 entries as printed, e.g. 0 °C `0.6112`, 20 °C `2.3392`, 50 °C `12.352`, 100 °C `101.42`, 200 °C `1554.9`, and 360 °C `18 666`, and the page's statement that the pressure is 101.325 kPa at `372.124 K` (99.974 °C). The values are stored as the table prints them, not recomputed. No uncertainty is printed.
+
+A new thermodynamics gap, saturation vapour pressure of water versus temperature, opens and closes with this slice. That adds 16 records.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.164.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.165.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.

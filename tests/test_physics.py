@@ -2430,6 +2430,17 @@ class KayelabySolubilityB21Tests(unittest.TestCase):
     def test_temperature_columns_stay_apart(self) -> None:
         self.assertNotEqual(quantity("kayelaby_solgas.co2_273k").value, quantity("kayelaby_solgas.co2_333k").value)
 
+class KayelabyVpB21Tests(unittest.TestCase):
+    def test_values_as_printed(self) -> None:
+        self.assertEqual(quantity("kayelaby_vp.h2o_0c").value_text, "0.6112")
+        self.assertEqual(quantity("kayelaby_vp.h2o_100c").value, Fraction(10142, 100))
+        self.assertEqual(quantity("kayelaby_vp.h2o_360c").value, 18666)
+        self.assertEqual(quantity("kayelaby_vp.h2o_t_at_101325pa").value_text, "372.124")
+        self.assertTrue(any("Wagner-Pruss" in n for n in quantity("kayelaby_vp.h2o_50c").notes))
+        for item in QUANTITIES:
+            if item.id.startswith("kayelaby_vp."):
+                self.assertEqual(item.uncertainty_kind, "no uncertainty printed")
+
 class Gw150914Tests(unittest.TestCase):
     def test_intervals_are_ninety_percent_and_well_formed(self) -> None:
         for item in QUANTITIES:
