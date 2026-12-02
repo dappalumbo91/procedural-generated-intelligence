@@ -2225,6 +2225,24 @@ class Uss1976B19Tests(unittest.TestCase):
                 self.assertEqual(item.uncertainty_kind, "no uncertainty printed", item.id)
                 self.assertEqual(item.uncertainty_text, "", item.id)
 
+class KayelabyMaterialsB19Tests(unittest.TestCase):
+    def test_values_as_printed(self) -> None:
+        self.assertEqual(quantity("kayelaby_mp.aluminium").value_text, "660.323")
+        self.assertEqual(quantity("kayelaby_mp.copper").value_text, "1084.62")
+        self.assertEqual(quantity("kayelaby_mp.iron").value_text, "1540")
+        self.assertEqual(quantity("kayelaby_mp.mercury").value_text, "-38.834")
+        self.assertEqual(quantity("kayelaby_cp.aluminium_273k").value_text, "0.880")
+        self.assertEqual(quantity("kayelaby_cp.copper_273k").value_text, "0.379")
+        self.assertEqual(quantity("kayelaby_cp.iron_273k").value_text, "0.442")
+        self.assertEqual(quantity("kayelaby_cp.silicon_273k").value_text, "0.68")
+        self.assertTrue(any("International Practical Temperature Scale of 1990" in n for n in quantity("kayelaby_mp.aluminium").notes))
+        self.assertFalse(any("International Practical Temperature Scale of 1990" in n for n in quantity("kayelaby_mp.iron").notes))
+
+    def test_disagreements_stay_visible(self) -> None:
+        # Distinct elements keep distinct printed melting points and 273 K specific heats.
+        self.assertNotEqual(quantity("kayelaby_mp.iron").value, quantity("kayelaby_mp.aluminium").value)
+        self.assertNotEqual(quantity("kayelaby_cp.iron_273k").value, quantity("kayelaby_cp.aluminium_273k").value)
+
 class Gw150914Tests(unittest.TestCase):
     def test_intervals_are_ninety_percent_and_well_formed(self) -> None:
         for item in QUANTITIES:

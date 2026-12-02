@@ -1611,3 +1611,16 @@ No tropopause temperature is stored. The U.S. Standard Atmosphere 1976 gap close
 That is 24 records.
 
 `python -m unittest discover -s tests -v` finished 466 tests, 0 failures, about 925.77 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — Condensed matter: Kaye & Laby melting points and specific heats pgi-0.149.0
+
+Added these records:
+
+- Kaye & Laby 3.1.2 melting points of 13 elements (13);
+- Kaye & Laby 2.3.6 specific heats at 273 K for the same 13 elements (13).
+
+The pages were read from Internet Archive copies of the retired NPL site. The melting-point and specific-heat gaps close.
+
+That is 26 records.
+
+`python -m unittest discover -s tests -v` finished 468 tests, 0 failures, about 968.41 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.

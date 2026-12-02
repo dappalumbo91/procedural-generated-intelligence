@@ -1301,9 +1301,17 @@ Table 4 prints the tropopause geopotential height as `11` km (first isothermal l
 
 That adds 24 records.
 
+### Condensed matter: Kaye & Laby melting points and specific heats
+
+Kaye & Laby 3.1.2 (Wayback copy of the retired NPL page) prints melting points in °C at 101.325 kN m^{-2}: aluminium `660.323` †, copper `1084.62` †, gold `1064.18` †, iron `1540`, lead `327.502` †, mercury `−38.834` †, nickel `1455` †, platinum `1768` †, silicon `1410`, silver `961.78` †, tin `231.928` †, tungsten `3422` †, and zinc `419.527` †. The dagger is footnoted as a primary or secondary fixed point on the International Practical Temperature Scale of 1990.
+
+Section 2.3.6 prints c_p / J g^{-1} K^{-1} at 77, 173, 273, 373, 573, and 773 K. The 273 K entries stored are aluminium `0.880`, copper `0.379`, gold `0.128`, iron (α) `0.442`, lead `0.127`, mercury `0.140`, nickel `0.429`, platinum `0.132`, silver `0.235`, tin `0.221`, tungsten `0.133`, zinc `0.385`, and silicon `0.68`. Copper's 773 K entry is printed `~ 0.43` and is not stored.
+
+That adds 26 records.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.148.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.149.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.

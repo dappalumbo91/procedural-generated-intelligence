@@ -5881,7 +5881,102 @@ USS1976_B19: tuple[Quantity, ...] = (
 )
 
 
-QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19
+_KL_MP_SOURCE = (
+    "Kaye & Laby, Tables of Physical and Chemical Constants, Section 3.1.2 Properties of the elements "
+    "(National Physical Laboratory, online edition)."
+)
+_KL_MP_WB = "https://web.archive.org/web/20161126135518/http://www.kayelaby.npl.co.uk/chemistry/3_1/3_1_2.html"
+_KL_CP_SOURCE = (
+    "Kaye & Laby, Tables of Physical and Chemical Constants, Section 2.3.6 Specific heat capacities "
+    "(National Physical Laboratory, online edition)."
+)
+_KL_CP_WB = "https://web.archive.org/web/20161123192207/http://www.kayelaby.npl.co.uk/general_physics/2_3/2_3_6.html"
+_KL_NPL = "https://www.npl.co.uk/resources/kaye-laby"
+_KL_EDITION = "Kaye & Laby online, NPL (Wayback copy)"
+_KL_RETIRED = "kayelaby.npl.co.uk is retired; the page was read from the Internet Archive copy."
+_KL_DAGGER = "A dagger marks a primary or secondary fixed point on the International Practical Temperature Scale of 1990, as the page footnotes the symbol."
+_KL_KIND = "no uncertainty printed"
+
+
+def _mp(key: str, element: str, value: str, dagger: bool, row: str) -> Quantity:
+    extra = (_KL_DAGGER,) if dagger else ()
+    printed = f"{value} °C" + (" †" if dagger else "")
+    return _q(
+        f"kayelaby_mp.{key}",
+        f"melting point of {element} (Kaye & Laby 3.1.2)",
+        f"theta_m({element})",
+        value,
+        "",
+        "degC",
+        kind=_KL_KIND,
+        source=_KL_MP_SOURCE,
+        edition=_KL_EDITION,
+        url=_KL_NPL,
+        retrieved_from=_KL_MP_WB,
+        keys=("melting point", "kaye and laby"),
+        phrases=(f"melting point of {element}", "melting points of the elements"),
+        notes=(
+            f"The table 'Symbols, atomic weights, atomic numbers, densities, melting points and boiling points (pressure 101.325 kN m^{{-2}}) of the elements' prints the melting point of {element} as {printed}.",
+            f"The transcribed row is '{row}'.",
+        ) + extra + (_KL_RETIRED,),
+    )
+
+
+def _cp(key: str, element: str, value: str, row: str, phrase_element: str | None = None) -> Quantity:
+    el = phrase_element or element
+    return _q(
+        f"kayelaby_cp.{key}_273k",
+        f"specific heat of {el} at 273 K (Kaye & Laby 2.3.6)",
+        f"c_p({el}, 273 K)",
+        value,
+        "",
+        "J g^-1 K^-1",
+        kind=_KL_KIND,
+        source=_KL_CP_SOURCE,
+        edition=_KL_EDITION,
+        url=_KL_NPL,
+        retrieved_from=_KL_CP_WB,
+        keys=("specific heat", "kaye and laby"),
+        phrases=(f"specific heat of {el}", "specific heats of the elements"),
+        notes=(
+            f"The table 'Specific heat capacities of metals, alloys and miscellaneous substances' prints c_p / J g^{{-1}} K^{{-1}} at 77, 173, 273, 373, 573 and 773 K. The 273 K entry for {element} is {value}.",
+            f"The transcribed row is '{row}'.",
+            _KL_RETIRED,
+        ),
+    )
+
+
+KAYELABY_MATERIALS_B19: tuple[Quantity, ...] = (
+    _mp("aluminium", "aluminium", "660.323", True, "Aluminium Al 13 ... 2 698  660.323 †  2520"),
+    _mp("copper", "copper", "1084.62", True, "Copper Cu 29 ... 8 933  1084.62 †  2560"),
+    _mp("gold", "gold", "1064.18", True, "Gold Au 79 ... 19 281  1064.18 †  2850"),
+    _mp("iron", "iron", "1540", False, "Iron Fe 26 ... 7 873  1540  2860"),
+    _mp("lead", "lead", "327.502", True, "Lead Pb 82 ... 11 343  327.502 †  1750"),
+    _mp("mercury", "mercury", "-38.834", True, "Mercury Hg 80 ... 13 546  −38.834 †  356.73 †"),
+    _mp("nickel", "nickel", "1455", True, "Nickel Ni 28 ... 8 907  1455 †  2990"),
+    _mp("platinum", "platinum", "1768", True, "Platinum Pt 78 ... 21 450  1768 †  3820"),
+    _mp("silicon", "silicon", "1410", False, "Silicon Si 14 ... 2 329  1410  3260"),
+    _mp("silver", "silver", "961.78", True, "Silver Ag 47 ... 10 500  961.78 †  2160"),
+    _mp("tin", "tin", "231.928", True, "Tin Sn 50 ... 7 285  231.928 †  2620"),
+    _mp("tungsten", "tungsten", "3422", True, "Tungsten W 74 ... 19 254  3422 †  5550"),
+    _mp("zinc", "zinc", "419.527", True, "Zinc Zn 30 ... 7 135  419.527 †  910"),
+    _cp("aluminium", "Aluminium", "0.880", "Aluminium . . . 0.336  0.743  0.880  0.937  1.021  1.130"),
+    _cp("copper", "Copper", "0.379", "Copper . . . 0.195  0.341  0.379  0.397  0.419  ~ 0.43"),
+    _cp("gold", "Gold", "0.128", "Gold . . . 0.097  0.121  0.128  0.131  0.135  0.140"),
+    _cp("iron", "Iron (α)", "0.442", "Iron (α) . . . 0.144  0.336  0.442  0.484  0.567  0.665", "iron"),
+    _cp("lead", "Lead", "0.127", "Lead . . . 0.114  0.124  0.127  0.131  0.141  0.132"),
+    _cp("mercury", "Mercury", "0.140", "Mercury . . . 0.115  0.132  0.140  0.137  0.135  0.137"),
+    _cp("nickel", "Nickel", "0.429", "Nickel . . . 0.163  0.357  0.429  0.465  0.569  0.527"),
+    _cp("platinum", "Platinum", "0.132", "Platinum . . . 0.085  0.123  0.132  0.135  0.141  0.146"),
+    _cp("silver", "Silver", "0.235", "Silver . . . 0.162  0.219  0.235  0.239  0.249  0.257"),
+    _cp("tin", "Tin", "0.221", "Tin . . . 0.170  0.211  0.221  0.240  0.244  0.235"),
+    _cp("tungsten", "Tungsten", "0.133", "Tungsten . . . 0.068  0.120  0.133  0.135  0.140  0.143"),
+    _cp("zinc", "Zinc", "0.385", "Zinc . . . 0.251  0.357  0.385  0.402  0.437  0.470"),
+    _cp("silicon", "Silicon", "0.68", "Silicon . . . 0.18  0.49  0.68  0.77  0.85  0.88"),
+)
+
+
+QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19
 BOUNDS = BOUNDS + IUPAC_ATOMIC_WEIGHT_INTERVALS + HIGGS_WIDTH_BOUNDS + NULL_BOUNDS + GPA_BOUND + COULOMB_BOUNDS + NULL_B13_BOUNDS + NUFIT_PMNS + COMPASS15_BOUNDS
 
 
