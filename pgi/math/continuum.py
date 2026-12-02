@@ -22,10 +22,19 @@ quadrature identity [phi_i, pi_i] = i, are checked exactly.
 Certificates are identities, checked exactly, with no approximation.
 The polynomial degree and term limits are not raised.
 
+On the span of the Hermite-Gaussians psi_0 to psi_8 the oscillator
+H = (P^2 + X^2) / 2 is diagonal, H psi_n = (n + 1/2) psi_n, checked by
+applying P and X. A finite-rank projection P_N, the oscillator's action
+through its eigenvalues, and its resolvent at a rational point off the
+spectrum are checked on that span. The Bessel gap ||f||^2 - ||P_N f||^2
+is computed exactly at each N for a Gaussian of another width; it is not
+a limit and does not prove completeness.
+
 What stays outside is recorded with the standing checks: a general L2
 function, completeness of L2 as a metric space, the spectral theorem
-for an unbounded operator, Coulomb continuum waves and the Rutherford
-amplitude, and a field theory with infinitely many modes.
+for an unbounded operator, and a field theory with infinitely many
+modes. Coulomb continuum waves and the Rutherford amplitude are in
+coulomb.py.
 """
 
 from __future__ import annotations
@@ -181,7 +190,10 @@ def show_val(value: L2Val) -> str:
         return pi
     if c_eq(value.coeff, c_from_int(-1)):
         return "-" + pi
-    return show_cnum(value.coeff) + " * " + pi
+    coeff = show_cnum(value.coeff)
+    if " + " in coeff or " - " in coeff:
+        coeff = f"({coeff})"
+    return coeff + " * " + pi
 
 
 def _show_pi_power(quarters: int) -> str:
@@ -708,6 +720,99 @@ def _fourier_times_x(fwave: Wave) -> Wave:
 # Free particle
 # ---------------------------------------------------------------------------
 
+# ---------------------------------------------------------------------------
+# The harmonic oscillator on the Hermite span, and finite-rank projections.
+# H = (P^2 + X^2) / 2 with hbar = m = omega = 1. On the span of psi_0..psi_8
+# H is diagonal with eigenvalues n + 1/2, checked by applying P and X to the
+# admitted wave. P_N f = sum_{n <= N} <psi_n, f> psi_n is a finite-rank
+# orthogonal projection. ||f||^2 - ||P_N f||^2 is an exact number at each N.
+# None of this is completeness of L2 or the spectral theorem for an unbounded
+# operator: no limit in N is taken, and nothing is said off this domain.
+# ---------------------------------------------------------------------------
+
+HERMITE_SPAN_LIMIT = 8
+
+
+def _span_index(n: int) -> int:
+    if n < 0:
+        raise NotExact("a negative Hermite index is not admitted")
+    if n > HERMITE_SPAN_LIMIT:
+        raise NotExact("this Hermite index stays outside the admitted range")
+    return n
+
+
+def ho_hamiltonian(wave: Wave) -> Wave:
+    """(P^2 + X^2) / 2 applied to an admitted Gaussian wave."""
+    if wave.kind != GAUSS:
+        raise NotExact("the oscillator Hamiltonian is admitted on the Gaussian class")
+    pp = apply_p(apply_p(wave))
+    xx = apply_x(apply_x(wave))
+    return _wave_scale(_wave_add(pp, xx), _val(_q(1, 2)))
+
+
+def hermite_coeffs(n_max: int, wave: Wave) -> tuple[L2Val, ...]:
+    _span_index(n_max)
+    if wave.kind != GAUSS:
+        raise NotExact("a Hermite expansion is admitted on the Gaussian class")
+    return tuple(l2_inner(hermite_wave(n), wave) for n in range(n_max + 1))
+
+
+def _hermite_sum(weights: tuple[L2Val, ...]) -> Wave:
+    total = Wave(GAUSS, _val(0), (), _ONE)
+    for n, weight in enumerate(weights):
+        if val_is_zero(weight):
+            continue
+        total = _wave_add(total, _wave_scale(hermite_wave(n), weight))
+    return total
+
+
+def ho_project(n_max: int, wave: Wave) -> Wave:
+    """P_N f = sum_{n <= N} <psi_n, f> psi_n."""
+    return _hermite_sum(hermite_coeffs(n_max, wave))
+
+
+def ho_spectral(n_max: int, wave: Wave) -> Wave:
+    """sum_{n <= N} (n + 1/2) <psi_n, f> psi_n."""
+    coeffs = hermite_coeffs(n_max, wave)
+    return _hermite_sum(tuple(val_mul(_val(_q(2 * n + 1, 2)), c) for n, c in enumerate(coeffs)))
+
+
+def ho_resolvent(z: Ratio, n_max: int, wave: Wave) -> Wave:
+    """sum_{n <= N} <psi_n, f> / (n + 1/2 - z) psi_n, for rational z off the spectrum."""
+    coeffs = hermite_coeffs(n_max, wave)
+    weights = []
+    for n, c in enumerate(coeffs):
+        if val_is_zero(c):
+            weights.append(c)
+            continue
+        gap = _qsub(_q(2 * n + 1, 2), z)
+        if gap.num == 0:
+            raise NotExact("this resolvent point is an eigenvalue of the oscillator")
+        weights.append(val_mul(c, _val(_qdiv(_ONE, gap))))
+    return _hermite_sum(tuple(weights))
+
+
+def bessel_gap(n_max: int, wave: Wave) -> L2Val:
+    """||f||^2 - sum_{n <= N} |<psi_n, f>|^2, exactly, at this N only."""
+    total = l2_inner(wave, wave)
+    for c in hermite_coeffs(n_max, wave):
+        if val_is_zero(c):
+            continue
+        total = val_sub(total, val_mul(_val(c_conj(c.coeff), c.pi_quarters), c))
+    return total
+
+
+def bessel_gap_is_positive(n_max: int, wave: Wave) -> bool:
+    gap = bessel_gap(n_max, wave)
+    if val_is_zero(gap):
+        return False
+    from pgi.math.cnum import c_is_pos
+
+    if not c_is_real(gap.coeff):
+        raise KernelError("a Bessel gap was not real")
+    return c_is_pos(gap.coeff)
+
+
 def free_energy_k() -> str:
     return "k^2 / 2"
 
@@ -1012,6 +1117,11 @@ CONTINUUM_OPS = frozenset({
     "fieldphi",
     "fieldpi",
     "fieldcomm",
+    "hoham",
+    "hoproject",
+    "hospectral",
+    "horesolvent",
+    "besselgap",
 })
 
 
@@ -1068,6 +1178,18 @@ def _eval_wave(term: Term) -> Wave:
         if axis == "p":
             return apply_p(wave)
         raise NotExact("l2apply acts by x or p")
+    if isinstance(term, App) and term.op == "hoham" and len(term.args) == 1:
+        return ho_hamiltonian(_eval_wave(term.args[0]))
+    if isinstance(term, App) and term.op == "hoproject" and len(term.args) == 2:
+        return ho_project(_index(term.args[0], "a Hermite index"), _eval_wave(term.args[1]))
+    if isinstance(term, App) and term.op == "hospectral" and len(term.args) == 2:
+        return ho_spectral(_index(term.args[0], "a Hermite index"), _eval_wave(term.args[1]))
+    if isinstance(term, App) and term.op == "horesolvent" and len(term.args) == 3:
+        return ho_resolvent(
+            _ratio_from_term(term.args[0]),
+            _index(term.args[1], "a Hermite index"),
+            _eval_wave(term.args[2]),
+        )
     if isinstance(term, App) and term.op == "mul" and len(term.args) == 2:
         # scalar * wave
         try:
@@ -1076,6 +1198,12 @@ def _eval_wave(term: Term) -> Wave:
             return _wave_scale(_eval_wave(term.args[0]), _eval_scalar(term.args[1]))
     if isinstance(term, App) and term.op == "neg" and len(term.args) == 1:
         return _wave_scale(_eval_wave(term.args[0]), _val(-1))
+    if isinstance(term, App) and term.op in {"add", "sub"} and len(term.args) == 2:
+        left = _eval_wave(term.args[0])
+        right = _eval_wave(term.args[1])
+        if term.op == "add":
+            return _wave_add(left, right)
+        return _wave_sub(left, right)
     raise NotExact("this is not an admitted wave")
 
 
@@ -1124,6 +1252,8 @@ def _eval_scalar(term: Term) -> L2Val:
         return expint_poly(_poly_from_term(term.args[0]))
     if isinstance(term, App) and term.op == "l2inner" and len(term.args) == 2:
         return l2_inner(_eval_wave(term.args[0]), _eval_wave(term.args[1]))
+    if isinstance(term, App) and term.op == "besselgap" and len(term.args) == 2:
+        return bessel_gap(_index(term.args[0], "a Hermite index"), _eval_wave(term.args[1]))
     if isinstance(term, App) and term.op == "fockinner" and len(term.args) == 2:
         return fock_inner(_eval_fock_vec(term.args[0]), _eval_fock_vec(term.args[1]))
     if isinstance(term, App) and term.op == "fockcomm" and len(term.args) == 2:
@@ -1251,7 +1381,9 @@ def _detail() -> tuple[str, ...]:
         "Plane waves are generalized eigenfunctions of the free particle, not L2 vectors.",
         "The free Gaussian packet satisfies the free Schrodinger equation identically.",
         "Creation and annihilation operators on finitely many Fock modes obey the CCR, and [phi, pi] = i.",
-        "A general L2 function, completeness of L2, Coulomb continuum waves, the Rutherford amplitude, and infinitely many field modes stay outside.",
+        "On the Hermite span up to psi_8 the oscillator H = (P^2 + X^2) / 2 is diagonal with eigenvalues n + 1/2; finite-rank projections and resolvents are checked there.",
+        "A Bessel gap ||f||^2 - ||P_N f||^2 is an exact number at one N, not a limit.",
+        "A general L2 function, completeness of L2, the spectral theorem for an unbounded operator, and infinitely many field modes stay outside.",
     )
 
 
@@ -1259,7 +1391,7 @@ def _eval(term: Term):
     _standing()
     if isinstance(term, App) and term.op == "l2comm" and len(term.args) == 1:
         return apply_comm_xp(_eval_wave(term.args[0]))
-    if isinstance(term, App) and term.op in {"hermite", "gausswave", "expwave", "fourier", "l2apply"}:
+    if isinstance(term, App) and term.op in {"hermite", "gausswave", "expwave", "fourier", "l2apply", "hoham", "hoproject", "hospectral", "horesolvent"}:
         return _eval_wave(term)
     if isinstance(term, App) and term.op in {"fockket", "fockapply"}:
         return _eval_fock_vec(term)
@@ -1277,7 +1409,7 @@ def _eval(term: Term):
         if term.op in {"focka", "fockadag", "fockn", "fieldphi", "fieldpi"}:
             raise NotExact("a Fock operator is applied with fockapply")
         return _eval_scalar(term)
-    if isinstance(term, App) and term.op in {"mul", "neg"} and has_continuum(term):
+    if isinstance(term, App) and term.op in {"mul", "neg", "add", "sub"} and has_continuum(term):
         # try wave, then fock, then scalar
         for ev in (_eval_wave, _eval_fock_vec, _eval_scalar):
             try:

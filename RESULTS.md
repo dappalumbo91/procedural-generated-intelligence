@@ -1335,9 +1335,13 @@ Table 4 of the same paper keeps the evaluations from other e⁺e⁻ data in that
 
 That adds 11 records.
 
+### The oscillator on the Hermite span
+
+On the span of the Hermite-Gaussians psi_0 to psi_8, the oscillator H = (P^2 + X^2) / 2 is diagonal with eigenvalues n + 1/2, checked by applying P and X to the admitted wave. For f = (x^4 + x) e^{-x^2/2}, P_4 f = f, H f = sum_{n <= 4} (n + 1/2) <psi_n, f> psi_n, and (H - 1) R f = f for the resolvent R = sum (n + 1/2 - 1)^{-1} <psi_n, .> psi_n; at N = 3 each of these stays open. The resolvent at an eigenvalue stays open. For e^{-x^2}, of another width, the Bessel gap ||f||^2 - ||P_N f||^2 is (1/sqrt(2) - 2/3) sqrt(pi) at N = 0 and (1/sqrt(2) - 890747/1259712) sqrt(pi) at N = 8, positive at every even N checked. For x^9 e^{-x^2/2} the gap at N = 8 is exactly |<psi_9, f>|^2 = 2835/4 sqrt(pi). These are statements at one finite N. Completeness of L2, a general L2 function, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay open.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.153.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.154.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.

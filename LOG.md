@@ -1672,3 +1672,11 @@ The hadronic-vacuum-polarization / R(s) gap closes.
 That is 11 records.
 
 `python -m unittest discover -s tests -v` finished 475 tests, 0 failures, about 921.79 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — The oscillator on the Hermite span pgi-0.154.0
+
+On the span of psi_0 to psi_8 the oscillator H = (P^2 + X^2) / 2 is diagonal with eigenvalues n + 1/2. Finite-rank projections, the action of H through its eigenvalues, and the resolvent at a rational point off the spectrum are checked on that span, and stay open one index short. The Bessel gap ||f||^2 - ||P_N f||^2 is an exact number at each N; for e^{-x^2} it is positive at N = 0, 2, 4, 6, 8. No limit in N is taken. A general L2 function, completeness of L2, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay open.
+
+Further sourced physics data is being admitted on a parallel stream.
+
+`python -m unittest discover -s tests -v` finished 480 tests, 0 failures, about 937.55 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
