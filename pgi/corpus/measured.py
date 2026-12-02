@@ -5152,8 +5152,107 @@ GAPS_B18: tuple[Quantity, ...] = (
 )
 
 
-QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18
-BOUNDS = BOUNDS + IUPAC_ATOMIC_WEIGHT_INTERVALS + HIGGS_WIDTH_BOUNDS + NULL_BOUNDS + GPA_BOUND + COULOMB_BOUNDS + NULL_B13_BOUNDS
+_NUFIT6_SOURCE = ("I. Esteban, M. C. Gonzalez-Garcia, M. Maltoni, I. Martinez-Soler, J. P. Pinheiro, and T. Schwetz, NuFit-6.0: updated global analysis of three-flavor neutrino oscillations, "
+                  "JHEP 12 (2024) 216, doi:10.1007/JHEP12(2024)216, arXiv:2410.05380, Table 1")
+_NUFIT6_URL = "https://doi.org/10.1007/JHEP12(2024)216"
+_NUFIT6_PDF = "https://arxiv.org/pdf/2410.05380"
+_NUFIT_VARIANT = {
+    "ic24": "IC24 with SK atmospheric data (the variant whose global best fit is normal ordering; inverted ordering sits at Delta chi^2 = 6.1)",
+    "ic19": "IC19 without SK atmospheric data (the variant whose global best fit is inverted ordering; normal ordering sits at Delta chi^2 = 0.6)",
+}
+_NUFIT_LEVEL = "Table 1 prints the best-fit point with its 1 sigma range ('bfp +-1sigma'), relative to the local minimum of the stated ordering; it is stored under the 68% interval kind. The 3 sigma range printed beside it is kept in this note only."
+
+
+def _nufit(variant: str, order: str, key: str, name: str, symbol: str, value: str, up: str, down: str, unit: str, three_sigma: str) -> Quantity:
+    ordering = "normal ordering" if order == "no" else "inverted ordering"
+    return _q(f"nufit60.{variant}.{order}.{key}", f"NuFIT 6.0 {name}, {ordering}, {variant.upper()} variant", symbol, value, up, unit,
+              kind="68% interval", lower_text=down, source=_NUFIT6_SOURCE, edition="NuFIT 6.0 (2024)", url=_NUFIT6_URL, retrieved_from=_NUFIT6_PDF,
+              keys=("nufit", "neutrino oscillation"), phrases=("nufit", "neutrino oscillation parameters", "global fit of neutrino oscillations", f"nufit {name}"),
+              notes=(f"Table 1, {_NUFIT_VARIANT[variant]}, {ordering} column, prints {symbol} = {value} +{up} -{down}{(' ' + unit) if unit else ''}; 3 sigma range {three_sigma}.", _NUFIT_LEVEL))
+
+
+_U_SOURCE = ("I. Esteban, M. C. Gonzalez-Garcia, M. Maltoni, T. Schwetz, and A. Zhou, The fate of hints: updated global analysis of three-flavor neutrino oscillations (NuFIT 5.0), "
+             "JHEP 09 (2020) 178, doi:10.1007/JHEP09(2020)178, arXiv:2007.14792, Eq. (4.2)")
+
+
+def _pmns(row: str, col: str, low: str, high: str) -> Bound:
+    return Bound(
+        id=f"nufit50.u_{row}{col}", name=f"PMNS matrix element magnitude |U_{row}{col}|, 3 sigma range (NuFIT 5.0, with SK atmospheric data)", symbol=f"|U_{row}{col}|",
+        lower_text=low, upper_text=high, unit="", source=_U_SOURCE, edition="NuFIT 5.0 (2020)", url="https://doi.org/10.1007/JHEP09(2020)178",
+        retrieved_from="https://arxiv.org/pdf/2007.14792", retrieved=RETRIEVED,
+        keys=("pmns", "neutrino mixing matrix"), phrases=("pmns matrix", "pmns matrix elements", "leptonic mixing matrix", f"pmns |u_{row}{col}|"),
+        conditions=(f"Eq. (4.2), the |U|_3sigma^with SK-atm matrix, prints {low} -> {high} for this element.",
+                    "The paper gives 3 sigma ranges only, with no central value, and notes strong correlations between these ranges from unitarity.",
+                    "NuFIT 6.0 (2024) does not print this matrix in its paper, so the 2020 NuFIT 5.0 ranges are stored."),
+        forbids=(),
+    )
+
+
+_CKM_REVIEW = ("A. Ceccucci, Z. Ligeti, and Y. Sakai, 12. CKM Quark-Mixing Matrix (revised March 2026), in Review of Particle Physics (Particle Data Group), 2026 edition, "
+               "Sect. 12.2 direct determinations")
+_CKM_REVIEW_URL = "https://pdg.lbl.gov/2026/reviews/rpp2026-rev-ckm-matrix.pdf"
+_CKM_DIRECT_NOTE = "This is a direct determination from the review text, not the global-fit value stored as pdg2026.ckm.*; both are kept."
+
+
+def _ckm_direct(key: str, name: str, symbol: str, value: str, unc: str, printed: str, extra: tuple[str, ...] = ()) -> Quantity:
+    return _q(f"pdg2026.ckm_direct.{key}", name, symbol, value, unc, "", kind="uncertainty as printed, level not stated", source=_CKM_REVIEW, edition="RPP 2026, CKM review (1st June 2026)",
+              url=_CKM_REVIEW_URL, retrieved_from=_CKM_REVIEW_URL,
+              keys=("ckm", "ckm direct determination"), phrases=("ckm direct determination", "ckm matrix elements", f"direct determination of {symbol.lower()}"),
+              notes=(f"The review prints '{printed}'.",) + extra + (_CKM_DIRECT_NOTE,))
+
+
+NEUTRINO_CKM_B18: tuple[Quantity, ...] = (
+    _nufit("ic24", "no", "sin2_theta12", "sin^2 theta_12", "sin^2(theta_12)", "0.308", "0.012", "0.011", "", "0.275 -> 0.345"),
+    _nufit("ic24", "no", "sin2_theta23", "sin^2 theta_23", "sin^2(theta_23)", "0.470", "0.017", "0.013", "", "0.435 -> 0.585"),
+    _nufit("ic24", "no", "sin2_theta13", "sin^2 theta_13", "sin^2(theta_13)", "0.02215", "0.00056", "0.00058", "", "0.02030 -> 0.02388"),
+    _nufit("ic24", "no", "delta_cp", "CP phase delta_CP", "delta_CP", "212", "26", "41", "deg", "124 -> 364"),
+    _nufit("ic24", "no", "dm2_21", "Delta m^2_21", "Delta m^2_21", "7.49 e-5", "0.19 e-5", "0.19 e-5", "eV^2", "6.92 -> 8.05 (x 10^-5 eV^2)"),
+    _nufit("ic24", "no", "dm2_3l", "Delta m^2_3l (= Delta m^2_31 for normal ordering)", "Delta m^2_31", "+2.513 e-3", "0.021 e-3", "0.019 e-3", "eV^2", "+2.451 -> +2.578 (x 10^-3 eV^2)"),
+    _nufit("ic24", "io", "sin2_theta12", "sin^2 theta_12", "sin^2(theta_12)", "0.308", "0.012", "0.011", "", "0.275 -> 0.345"),
+    _nufit("ic24", "io", "sin2_theta23", "sin^2 theta_23", "sin^2(theta_23)", "0.550", "0.012", "0.015", "", "0.440 -> 0.584"),
+    _nufit("ic24", "io", "sin2_theta13", "sin^2 theta_13", "sin^2(theta_13)", "0.02231", "0.00056", "0.00056", "", "0.02060 -> 0.02409"),
+    _nufit("ic24", "io", "delta_cp", "CP phase delta_CP", "delta_CP", "274", "22", "25", "deg", "201 -> 335"),
+    _nufit("ic24", "io", "dm2_21", "Delta m^2_21", "Delta m^2_21", "7.49 e-5", "0.19 e-5", "0.19 e-5", "eV^2", "6.92 -> 8.05 (x 10^-5 eV^2)"),
+    _nufit("ic24", "io", "dm2_3l", "Delta m^2_3l (= Delta m^2_32 for inverted ordering)", "Delta m^2_32", "-2.484 e-3", "0.020 e-3", "0.020 e-3", "eV^2", "-2.547 -> -2.421 (x 10^-3 eV^2)"),
+    _nufit("ic19", "no", "sin2_theta23", "sin^2 theta_23", "sin^2(theta_23)", "0.561", "0.012", "0.015", "", "0.430 -> 0.596"),
+    _nufit("ic19", "no", "delta_cp", "CP phase delta_CP", "delta_CP", "177", "19", "20", "deg", "96 -> 422"),
+    _q("nufit60.jcp_max", "maximum leptonic Jarlskog invariant J_CP^max (NuFIT 6.0)", "J_CP^max", "0.0333", "0.0007", "", kind="68% interval",
+       source=_NUFIT6_SOURCE.replace("Table 1", "Eq. (2.6)"), edition="NuFIT 6.0 (2024)", url=_NUFIT6_URL, retrieved_from=_NUFIT6_PDF,
+       keys=("nufit", "pmns"), phrases=("leptonic jarlskog invariant", "pmns cp violation", "nufit jarlskog"),
+       notes=("Eq. (2.6) prints 'J_CP^max = 0.0333 +- 0.0007 (+-0.0017)' 'at 1 sigma (3 sigma) for both orderings'; the 1 sigma figure is stored.",)),
+    _ckm_direct("v_ud_superallowed", "|V_ud| from superallowed 0+ -> 0+ nuclear beta decays", "|V_ud|", "0.97367", "0.00032", "|Vud| = 0.97367 +- 0.00032 (12.7)",
+                ("The review takes the average of the fifteen most precise superallowed determinations and notes the uncertainty is slightly more than twice that of the 2020 edition.",)),
+    _ckm_direct("v_ud_pion", "|V_ud| from the pi+ -> pi0 e+ nu branching ratio (PIBETA)", "|V_ud|", "0.9739", "0.0027", "Ref. [12] quotes |Vud| = 0.9739 +- 0.0027"),
+    _ckm_direct("v_us_f0", "|V_us| f_+(0) from the average of five semileptonic kaon decay modes", "|V_us| f_+(0)", "0.21656", "0.00035", "|Vus| f+(0) = 0.21656 +- 0.00035"),
+    _ckm_direct("v_us_kl3", "|V_us| from semileptonic kaon decays with the lattice f_+(0)", "|V_us|", "0.2233", "0.0005", "|Vus| = 0.2233 +- 0.0005",
+                ("It uses the Nf = 2+1+1 lattice average f+(0) = 0.9698 +- 0.0017.",)),
+    _ckm_direct("v_us_kmu2", "|V_us| from K -> mu nu with the lattice f_K/f_pi", "|V_us|", "0.2250", "0.0004", "|Vus| = 0.2250 +- 0.0004",
+                ("It uses fK/fpi = 1.1978 +- 0.0022; the review averages it with the semileptonic value with the error scaled by sqrt(chi^2) = 2.5.",)),
+    _ckm_direct("v_us_average", "|V_us| average of the semileptonic and leptonic kaon determinations", "|V_us|", "0.22431", "0.00085", "|Vus| = 0.22431 +- 0.00085 (12.8)"),
+    _ckm_direct("v_us_hyperon", "|V_us| from hyperon decays", "|V_us|", "0.2250", "0.0027", "They find |Vus| = 0.2250 +- 0.0027",
+                ("The review notes this does not include an estimate of the theoretical uncertainty from second-order SU(3) breaking.",)),
+    _ckm_direct("v_us_tau", "|V_us| from hadronic tau decays to strange particles", "|V_us|", "0.2208", "0.0014", "averaging the inclusive decay and the exclusive tau -> h nu (h = pi, K) measurements yields |Vus| = 0.2208 +- 0.0014"),
+    _ckm_direct("v_cb_inclusive", "|V_cb| from inclusive semileptonic B decays", "|V_cb|", "42.0 e-3", "0.5 e-3", "|Vcb| = (42.0 +- 0.5) x 10^-3"),
+    _ckm_direct("v_cb_exclusive", "|V_cb| from exclusive B -> D* semileptonic decays", "|V_cb|", "39.5 e-3", "0.5 e-3", "from exclusive decays |Vcb| = (39.5 +- 0.5) x 10^-3"),
+    _ckm_direct("v_cb_average", "|V_cb| combination of inclusive and exclusive determinations", "|V_cb|", "40.7 e-3", "1.3 e-3", "|Vcb| = (40.7 +- 1.3) x 10^-3 (12.11)",
+                ("The combination scales the uncertainty by sqrt(chi^2) = 3.7, reflecting the inclusive-exclusive disagreement.",)),
+    _ckm_direct("v_ub_average", "|V_ub| average of inclusive and exclusive determinations", "|V_ub|", "3.89 e-3", "0.16 e-3", "|Vub| = (3.89 +- 0.16) x 10^-3 (12.12)",
+                ("The inputs are printed as inclusive |Vub| = (4.06 +- 0.11 +- 0.13 +- 0.18) x 10^-3 and exclusive |Vub| = (3.75 +- 0.06 +- 0.19) x 10^-3; they are kept in this note, not stored, because their parts are printed separately.",
+                 "The average scales the uncertainty by sqrt(chi^2) = 1.1.")),
+    _ckm_direct("v_ub_b_tau_nu", "|V_ub| from B -> tau nu", "|V_ub|", "4.16 e-3", "0.35 e-3", "we find the remarkably consistent result, |Vub| = (4.16 +- 0.35) x 10^-3",
+                ("It uses B(B -> tau nu) = (1.12 +- 0.19) x 10^-4, fB = (190.0 +- 1.3) MeV and tau_B+ = (1.638 +- 0.004) ps, and is not included in the average.",)),
+)
+
+
+NUFIT_PMNS: tuple[Bound, ...] = (
+    _pmns("e", "1", "0.801", "0.845"), _pmns("e", "2", "0.513", "0.579"), _pmns("e", "3", "0.143", "0.155"),
+    _pmns("mu", "1", "0.234", "0.500"), _pmns("mu", "2", "0.471", "0.689"), _pmns("mu", "3", "0.637", "0.776"),
+    _pmns("tau", "1", "0.271", "0.525"), _pmns("tau", "2", "0.477", "0.694"), _pmns("tau", "3", "0.613", "0.756"),
+)
+
+
+QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18
+BOUNDS = BOUNDS + IUPAC_ATOMIC_WEIGHT_INTERVALS + HIGGS_WIDTH_BOUNDS + NULL_BOUNDS + GPA_BOUND + COULOMB_BOUNDS + NULL_B13_BOUNDS + NUFIT_PMNS
 
 
 def quantity(id: str) -> Quantity:

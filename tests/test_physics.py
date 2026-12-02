@@ -2149,6 +2149,20 @@ class GapsB18Tests(unittest.TestCase):
         laser, table = quantity("mueller2007.r_he6"), quantity("am2013.r_he6")
         self.assertNotEqual(laser.value, table.value)
 
+class NeutrinoCkmB18Tests(unittest.TestCase):
+    def test_values_as_printed(self) -> None:
+        d = quantity("nufit60.ic24.no.delta_cp")
+        self.assertEqual((d.value_text, d.uncertainty_text, d.lower_text), ("212", "26", "41"))
+        self.assertEqual(quantity("pdg2026.ckm_direct.v_ud_superallowed").value_text, "0.97367")
+        u = [b for b in BOUNDS if b.id == "nufit50.u_e3"][0]
+        self.assertEqual((u.lower_text, u.upper_text), ("0.143", "0.155"))
+
+    def test_disagreements_stay_visible(self) -> None:
+        incl, excl = quantity("pdg2026.ckm_direct.v_cb_inclusive"), quantity("pdg2026.ckm_direct.v_cb_exclusive")
+        self.assertGreater(incl.value - excl.value, incl.uncertainty + excl.uncertainty)
+        self.assertLess(quantity("nufit60.ic24.no.sin2_theta23").value, Fraction(1, 2))
+        self.assertGreater(quantity("nufit60.ic19.no.sin2_theta23").value, Fraction(1, 2))
+
 class Gw150914Tests(unittest.TestCase):
     def test_intervals_are_ninety_percent_and_well_formed(self) -> None:
         for item in QUANTITIES:

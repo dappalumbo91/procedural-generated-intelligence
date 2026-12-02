@@ -1217,9 +1217,24 @@ Complex scalars now lie in the radical tower Q(i), Q(sqrt(d), i), Q(sqrt(d), sqr
 
 The regular reduced Coulomb wave u_l(rho) = rho^{l+1} exp(-i rho) 1F1(l + 1 - i eta; 2 l + 2; 2 i rho) satisfies u'' + (1 - 2 eta / rho - l(l+1)/rho^2) u = 0 identically for l = 0, 1, 2, and 3, after the confluent equation is used to eliminate the second z-derivative. Gamma(1 + i eta) is kept as a named symbol whose modulus identity |Gamma(1 + i eta)|^2 = pi eta / sinh(pi eta) is even and agrees with the recurrence Gamma(z+1) = z Gamma(z). The exact Rutherford amplitude then has modulus squared eta^2 / (4 k^2 sin(theta/2)^4). A general L2 function outside the already admitted classes, completeness of L2, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay open.
 
+### Particle: NuFIT oscillation parameters, PMNS magnitudes, direct CKM determinations
+
+NuFIT 6.0 (JHEP 12 (2024) 216), Table 1, best fit ±1σ, IC24 with SK atmospheric data:
+
+- normal ordering (the best fit): sin²θ₁₂ `0.308 +0.012 −0.011`, sin²θ₂₃ `0.470 +0.017 −0.013`, sin²θ₁₃ `0.02215 +0.00056 −0.00058`, δ_CP `212 +26 −41`°, Δm²₂₁ `7.49 ± 0.19` ×10⁻⁵ eV², Δm²₃₁ `+2.513 +0.021 −0.019` ×10⁻³ eV²;
+- inverted ordering (Δχ² = 6.1): sin²θ₂₃ `0.550`, sin²θ₁₃ `0.02231`, δ_CP `274°`, Δm²₃₂ `−2.484 ± 0.020` ×10⁻³ eV².
+
+The IC19 variant without SK data puts sin²θ₂₃ at `0.561` and δ_CP at `177°` in normal ordering. Both octants stay on the board. J_CP^max is `0.0333 ± 0.0007`.
+
+NuFIT 6.0 does not print the PMNS magnitudes, so the NuFIT 5.0 3σ ranges (with SK-atm) are stored as intervals: |U_e1| `0.801 → 0.845`, |U_e2| `0.513 → 0.579`, |U_e3| `0.143 → 0.155`, and six more.
+
+The PDG 2026 CKM review's direct determinations sit beside its global fit: |V_ud| `0.97367 ± 0.00032` (superallowed) and `0.9739 ± 0.0027` (pion β decay); |V_us| `0.2233 ± 0.0005` (K_ℓ3), `0.2250 ± 0.0004` (K_μ2), average `0.22431 ± 0.00085`, hyperons `0.2250 ± 0.0027`, τ `0.2208 ± 0.0014`; |V_cb| `(42.0 ± 0.5)×10⁻³` inclusive and `(39.5 ± 0.5)×10⁻³` exclusive, combined `(40.7 ± 1.3)×10⁻³`; |V_ub| `(3.89 ± 0.16)×10⁻³` and `(4.16 ± 0.35)×10⁻³` from B→τν. The inclusive and exclusive |V_cb| disagree, and both stay.
+
+That adds 37 records.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.141.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.142.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, Coulomb continuum waves and the Rutherford amplitude, and a field theory with infinitely many modes stay outside.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.

@@ -1523,3 +1523,17 @@ The regular reduced Coulomb wave u_l(rho) = rho^{l+1} exp(-i rho) 1F1(l + 1 - i 
 Further sourced physics data is being admitted on a parallel stream.
 
 `python -m unittest discover -s tests -v` finished 455 tests, 0 failures, about 862.95 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-11-26 — Particle: NuFIT, PMNS, direct CKM pgi-0.142.0
+
+Added these records:
+
+- NuFIT 6.0 parameters, both orderings and both variants, plus J_CP^max (15);
+- NuFIT 5.0 PMNS magnitude 3 sigma ranges, as intervals (9);
+- PDG 2026 CKM review direct determinations (13).
+
+The NuFIT, PMNS, and direct-CKM gaps close.
+
+That is 37 records.
+
+`python -m unittest discover -s tests -v` finished 457 tests, 0 failures, about 938.85 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
