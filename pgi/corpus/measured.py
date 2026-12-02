@@ -6714,7 +6714,87 @@ KAYELABY_RHO_BP_B20: tuple[Quantity, ...] = (
 )
 
 
-QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19 + CMD3_2023_B19 + AUGER2020_B20 + SEARS1992_SCATTERING_B20 + HUBBELL1995_B20 + NIST_ISO_B20 + KAYELABY_RHO_BP_B20
+_KL_EXP_SOURCE = (
+    "Kaye & Laby, Tables of Physical and Chemical Constants, Section 2.3.5 Thermal expansion "
+    "(National Physical Laboratory, online edition, Version 1.1, updated 2 December 2010)."
+)
+_KL_EXP_WB = "https://web.archive.org/web/20170101233641/http://www.kayelaby.npl.co.uk/general_physics/2_3/2_3_5.html"
+_KL_EXP_DEF = "The page says 'In this section, expansivity data only are given', the expansivity being alpha = (1/L)(dL/dT), not the mean coefficient over a range."
+_KL_ANISO = "An asterisk marks an element the page calls 'Crystallographically anisotropic. Data are for isotropic polycrystalline bodies.'"
+
+
+def _lin(key: str, material: str, temp: str, value: str, row: str, star: bool = False, table: str = "Elements") -> Quantity:
+    return _q(
+        f"kayelaby_exp.{key}_{temp}k",
+        f"linear thermal expansivity of {material} at {temp} K (Kaye & Laby 2.3.5)",
+        f"alpha({material}, {temp} K)",
+        value,
+        "",
+        "1e-6 K^-1",
+        kind=_KL_KIND,
+        source=_KL_EXP_SOURCE,
+        edition=_KL_EDITION,
+        url=_KL_NPL,
+        retrieved_from=_KL_EXP_WB,
+        keys=("thermal expansion coefficient", "linear expansivity", "kaye and laby"),
+        phrases=(f"thermal expansion coefficient of {material}", f"linear expansivity of {material}", "thermal expansion coefficients"),
+        notes=(
+            f"The '{table}' table under 'Coefficients of linear expansion of solids' prints alpha/(10^-6 K^-1) at 100, 200, 293, 500, 800, 1100 and 1500 K; the {temp} K entry for {material} is {value}.",
+            f"The transcribed row is '{row}'.",
+            _KL_EXP_DEF,
+        ) + ((_KL_ANISO,) if star else ()) + (_KL_RETIRED,),
+    )
+
+
+def _vol(key: str, liquid: str, value: str, pair: str) -> Quantity:
+    return _q(
+        f"kayelaby_exp.{key}_volume_293k",
+        f"cubical (volume) expansivity of {liquid} at 293 K (Kaye & Laby 2.3.5)",
+        f"beta({liquid}, 293 K)",
+        value,
+        "",
+        "1e-5 K^-1",
+        kind=_KL_KIND,
+        source=_KL_EXP_SOURCE,
+        edition=_KL_EDITION,
+        url=_KL_NPL,
+        retrieved_from=_KL_EXP_WB,
+        keys=("thermal expansion coefficient", "volume expansivity", "kaye and laby"),
+        phrases=(f"thermal expansion coefficient of {liquid}", f"volume expansivity of {liquid}", "thermal expansion coefficients of liquids"),
+        notes=(
+            "The table 'Coefficients of cubical expansion of liquids' gives the cubical (volume) expansivity (1/V)(dV/dT) at T = 293 K (20 °C), in units of 10^-5 K^-1.",
+            f"The printed pair is '{pair}'.",
+            _KL_RETIRED,
+        ),
+    )
+
+
+KAYELABY_EXPANSION_B20: tuple[Quantity, ...] = (
+    _lin("aluminium", "aluminium", "293", "23.1", "Aluminium 12.2 20.3 23.1 26.4 34.0 – –"),
+    _lin("copper", "copper", "293", "16.5", "Copper 10.3 15.2 16.5 18.3 20.3 23.7 –"),
+    _lin("gold", "gold", "293", "14.2", "Gold 11.8 13.7 14.2 15.4 17.0 19.7 –"),
+    _lin("iron", "iron", "293", "11.8", "Iron 5.6 10.1 11.8 14.4 16.2 16.7 c 23.3 c"),
+    _lin("lead", "lead", "293", "28.9", "Lead 25.6 27.5 28.9 33.3 – – –"),
+    _lin("nickel", "nickel", "293", "13.4", "Nickel 6.6 11.3 13.4 15.3 16.8 17.8 20.3"),
+    _lin("platinum", "platinum", "293", "8.8", "Platinum 6.6 8.5 8.8 9.6 10.3 11.1 12.8"),
+    _lin("silver", "silver", "293", "18.9", "Silver 14.2 17.8 18.9 20.6 23.7 27.1 –"),
+    _lin("tin", "tin", "293", "22.0", "Tin* 16.5 19.6 22.0 27.2 – – –", star=True),
+    _lin("titanium", "titanium", "293", "8.6", "Titanium* 4.5 7.4 8.6 9.9 11.1 11.7 d 12.9", star=True),
+    _lin("tungsten", "tungsten", "293", "4.5", "Tungsten 2.6 4.1 4.5 4.6 5.0 5.3 5.5"),
+    _lin("molybdenum", "molybdenum", "293", "4.8", "Molybdenum 2.8 4.6 4.8 5.1 5.7 6.5 7.5"),
+    _lin("diamond", "diamond", "293", "1.0", "Carbon, diamond 0.05 0.4 1.0 2.3 3.7 4.7 5.6"),
+    _lin("silicon", "silicon", "293", "2.6", "Silicon −0.4 1.5 2.6 3.5 4.1 4.5 4.7"),
+    _lin("silicon", "silicon", "100", "-0.4", "Silicon −0.4 1.5 2.6 3.5 4.1 4.5 4.7"),
+    _lin("invar", "Invar (64 Fe + 36 Ni)", "293", "0.13", "Nickel–iron alloys* (64 Fe + 36 Ni, Invar) 1.4 0.53 0.13 5.1 17.1 –", table="Metal alloys"),
+    _vol("water", "water", "21", "Water** 21"),
+    _vol("mercury", "mercury", "18.2", "Mercury* 18.2"),
+    _vol("ethanol", "ethyl alcohol", "109", "Alcohol, ethyl 109"),
+    _vol("glycerol", "glycerol", "49", "Glycerol (glycerine) 49"),
+    _vol("benzene", "benzene", "121", "Benzene 121"),
+)
+
+
+QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19 + CMD3_2023_B19 + AUGER2020_B20 + SEARS1992_SCATTERING_B20 + HUBBELL1995_B20 + NIST_ISO_B20 + KAYELABY_RHO_BP_B20 + KAYELABY_EXPANSION_B20
 BOUNDS = BOUNDS + IUPAC_ATOMIC_WEIGHT_INTERVALS + HIGGS_WIDTH_BOUNDS + NULL_BOUNDS + GPA_BOUND + COULOMB_BOUNDS + NULL_B13_BOUNDS + NUFIT_PMNS + COMPASS15_BOUNDS + AUGER2020_BOUNDS_B20
 
 

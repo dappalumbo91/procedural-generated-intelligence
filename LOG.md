@@ -1743,3 +1743,16 @@ kayelaby.npl.co.uk is retired; the Internet Archive copy is the cited substitute
 That is 38 records.
 
 `python -m unittest discover -s tests -v` finished 490 tests, 0 failures, about 922.66 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — Condensed matter: thermal expansivities pgi-0.160.0
+
+Added these records:
+
+- Kaye & Laby 2.3.5 linear expansivities at 293 K of 14 elements and Invar, and of silicon at 100 K (16);
+- cubical expansivities of five liquids at 293 K (5).
+
+kayelaby.npl.co.uk is retired; the Internet Archive copy is the cited substitute.
+
+That is 21 records.
+
+`python -m unittest discover -s tests -v` finished 492 tests, 0 failures, about 900.92 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.

@@ -1371,9 +1371,15 @@ The same Kaye & Laby 3.1.2 table that supplied the melting points also prints de
 
 Two new condensed-matter gaps, densities and boiling points of the elements from a named table, open and close with this slice. That adds 38 records.
 
+### Condensed matter: thermal expansivities (Kaye & Laby)
+
+Kaye & Laby 2.3.5 prints expansivities α = (1/L)(dL/dT), not mean coefficients. The board now holds the 293 K linear expansivities, in 10⁻⁶ K⁻¹, of aluminium `23.1`, copper `16.5`, gold `14.2`, iron `11.8`, lead `28.9`, nickel `13.4`, platinum `8.8`, silver `18.9`, tin `22.0`, titanium `8.6`, tungsten `4.5`, molybdenum `4.8`, diamond `1.0`, silicon `2.6`, and Invar `0.13`, plus silicon at 100 K, `−0.4`. It also holds the 293 K cubical expansivities of liquids, in 10⁻⁵ K⁻¹: water `21`, mercury `18.2`, ethyl alcohol `109`, glycerol `49`, and benzene `121`. No uncertainty is printed.
+
+A new condensed-matter gap, thermal expansion coefficients of solids and liquids, opens and closes with this slice. That adds 21 records.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.159.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.160.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.

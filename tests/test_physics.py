@@ -2380,6 +2380,20 @@ class KayelabyRhoBpB20Tests(unittest.TestCase):
         self.assertNotIn("kayelaby_rho.nitrogen", ids)
         self.assertNotIn("kayelaby_rho.helium", ids)
 
+class KayelabyExpansionB20Tests(unittest.TestCase):
+    def test_values_as_printed(self) -> None:
+        al = quantity("kayelaby_exp.aluminium_293k")
+        self.assertEqual((al.value_text, al.unit, al.uncertainty_kind), ("23.1", "1e-6 K^-1", "no uncertainty printed"))
+        self.assertEqual(quantity("kayelaby_exp.silicon_100k").value, Fraction(-4, 10))
+        self.assertEqual(quantity("kayelaby_exp.invar_293k").value_text, "0.13")
+        w = quantity("kayelaby_exp.water_volume_293k")
+        self.assertEqual((w.value_text, w.unit), ("21", "1e-5 K^-1"))
+        self.assertTrue(any("anisotropic" in n for n in quantity("kayelaby_exp.tin_293k").notes))
+        self.assertFalse(any("anisotropic" in n for n in quantity("kayelaby_exp.copper_293k").notes))
+
+    def test_disagreements_stay_visible(self) -> None:
+        self.assertNotEqual(quantity("kayelaby_exp.silicon_100k").value, quantity("kayelaby_exp.silicon_293k").value)
+
 class Gw150914Tests(unittest.TestCase):
     def test_intervals_are_ninety_percent_and_well_formed(self) -> None:
         for item in QUANTITIES:
