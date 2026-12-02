@@ -1574,3 +1574,11 @@ A real rational Hermitian matrix whose characteristic polynomial is an irreducib
 Further sourced physics data is being admitted on a parallel stream.
 
 `python -m unittest discover -s tests -v` finished 461 tests, 0 failures, about 886.31 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — Tetra-quadratic scalars and spectra pgi-0.146.0
+
+Complex scalars in the packed radical tower now go up to four independent square-free radicands. The real basis of Q(√d, √e, √f, √g, i) is the sixteen products of 1, √d, √e, √f, and √g. An inverse is kept only when both products are 1. The inverse of √2 + √3 + √5 + √7 multiplies back to 1, and the off-diagonal Hermitian matrix with those entries has eigenvalues ±(√2 + √3 + √5 + √7) and rebuilds exactly. Five or more independent square-free radicands stay open in this packed tower. A factor of degree four or more that does not denest, a higher-degree factor that does not fill the matrix order, a mixed tower-and-higher-degree characteristic polynomial, and a norm that is not a square in Q(alpha) stay open. A general L2 function outside the already admitted classes, completeness of L2, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay open.
+
+Further sourced physics data is being admitted on a parallel stream.
+
+`python -m unittest discover -s tests -v` finished 462 tests, 0 failures, about 921.08 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.

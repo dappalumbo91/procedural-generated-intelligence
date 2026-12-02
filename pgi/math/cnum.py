@@ -1,15 +1,16 @@
-"""Exact complex numbers in Q(i) and in a radical tower of height at most 3.
+"""Exact complex numbers in Q(i) and in a radical tower of height at most 4.
 
 An element is an exact point of Q(i), of Q(√d, i) for a square-free d, of
-the biquadratic field Q(√d, √e, i), or of the tri-quadratic tower
-Q(√d, √e, √f, i), for pairwise coprime square-free integers 1 < d < e < f.
-The real basis is the eight products of 1, √d, √e, and √f, and the same
-with a factor of i. Arithmetic is the field laws. An inverse is kept
+the biquadratic field Q(√d, √e, i), of the tri-quadratic tower
+Q(√d, √e, √f, i), or of the tetra-quadratic tower Q(√d, √e, √f, √g, i),
+for pairwise coprime square-free integers 1 < d < e < f < g. The real
+basis is the products of 1, √d, √e, √f, and √g, and the same with a
+factor of i. Arithmetic is the field laws. An inverse is kept
 only when both products are 1. The identity i * i = -1 is a standing
 check. A square root is kept for a nonnegative rational, written
 k √m / q after splitting off square factors, or for a nonnegative field
 element that denests in a tower of this kind (including a square already
-in the field). Four or more independent square-free radicands, or a
+in the field). Five or more independent square-free radicands, or a
 compositum that is not a pairwise-coprime radical tower, stay open.
 
 These are the scalars for finite-dimensional inner product spaces.
@@ -28,6 +29,9 @@ from pgi.math.rational import Ratio, rat_normalize
 _ZERO = Ratio(0, 1)
 _ONE = Ratio(1, 1)
 _NEG_ONE = Ratio(-1, 1)
+
+SLOT_COUNT = 16
+TOWER_RANK_LIMIT = 4
 
 
 def _q(num: int, den: int = 1) -> Ratio:
@@ -90,13 +94,15 @@ def split_square(n: int) -> tuple[int, int]:
 
 @dataclass(frozen=True)
 class CNum:
-    """A number in Q(i), Q(√d, i), Q(√d, √e, i), or Q(√d, √e, √f, i).
+    """A number in Q(i) or a radical tower of height at most 4.
 
     The quadratic case is (re0 + re1 √d) + (im0 + im1 √d) i.
     When e > 1, the biquadratic basis is 1, √d, √e, √(de), with
     coefficients re2, re3 and im2, im3. When f > 1, the remaining
     four real basis elements are √f, √(d f), √(e f), √(d e f), with
-    coefficients re4..re7 and im4..im7.
+    coefficients re4..re7 and im4..im7. When g > 1, the last eight
+    real basis elements are those of the tri-quadratic basis times √g,
+    with coefficients re8..re15 and im8..im15.
     """
 
     d: int
@@ -118,6 +124,23 @@ class CNum:
     im5: Ratio = _ZERO
     im6: Ratio = _ZERO
     im7: Ratio = _ZERO
+    g: int = 0
+    re8: Ratio = _ZERO
+    re9: Ratio = _ZERO
+    re10: Ratio = _ZERO
+    re11: Ratio = _ZERO
+    re12: Ratio = _ZERO
+    re13: Ratio = _ZERO
+    re14: Ratio = _ZERO
+    re15: Ratio = _ZERO
+    im8: Ratio = _ZERO
+    im9: Ratio = _ZERO
+    im10: Ratio = _ZERO
+    im11: Ratio = _ZERO
+    im12: Ratio = _ZERO
+    im13: Ratio = _ZERO
+    im14: Ratio = _ZERO
+    im15: Ratio = _ZERO
 
     def __post_init__(self) -> None:
         if not _cnum_ok(self):
@@ -141,7 +164,7 @@ def _pairwise_coprime(*values: int) -> bool:
 
 
 def _cnum_ok(value: CNum) -> bool:
-    if value.d < 0 or value.e < 0 or value.f < 0:
+    if value.d < 0 or value.e < 0 or value.f < 0 or value.g < 0:
         return False
     if value.d > 1 and not _square_free_ok(value.d):
         return False
@@ -149,47 +172,57 @@ def _cnum_ok(value: CNum) -> bool:
         return False
     if value.f > 1 and not _square_free_ok(value.f):
         return False
+    if value.g > 1 and not _square_free_ok(value.g):
+        return False
     if value.e > 1 and (value.d <= 1 or value.e == value.d or value.d >= value.e):
         return False
     if value.f > 1 and (value.e <= 1 or value.f <= value.e):
         return False
-    if not _pairwise_coprime(value.d, value.e, value.f):
+    if value.g > 1 and (value.f <= 1 or value.g <= value.f):
         return False
-    coeffs = (
-        value.re0, value.re1, value.im0, value.im1,
-        value.re2, value.re3, value.im2, value.im3,
-        value.re4, value.re5, value.re6, value.re7,
-        value.im4, value.im5, value.im6, value.im7,
-    )
-    for coeff in coeffs:
+    if not _pairwise_coprime(value.d, value.e, value.f, value.g):
+        return False
+    re, im = _coeff_lists(value)
+    for coeff in re + im:
         if coeff.den <= 0 or gcd(abs(coeff.num), coeff.den) != 1:
             return False
     if value.d == 0 and (not _qeq(value.re1, _ZERO) or not _qeq(value.im1, _ZERO)):
         return False
     if value.e == 0 and (not _qeq(value.re2, _ZERO) or not _qeq(value.re3, _ZERO) or not _qeq(value.im2, _ZERO) or not _qeq(value.im3, _ZERO)):
         return False
-    if value.f == 0 and (
-        not _qeq(value.re4, _ZERO) or not _qeq(value.re5, _ZERO) or not _qeq(value.re6, _ZERO) or not _qeq(value.re7, _ZERO)
-        or not _qeq(value.im4, _ZERO) or not _qeq(value.im5, _ZERO) or not _qeq(value.im6, _ZERO) or not _qeq(value.im7, _ZERO)
-    ):
-        return False
-    if value.d == 1 or value.e == 1 or value.f == 1:
+    if value.f == 0:
+        for slot in (4, 5, 6, 7):
+            if not _qeq(re[slot], _ZERO) or not _qeq(im[slot], _ZERO):
+                return False
+    if value.g == 0:
+        for slot in range(8, SLOT_COUNT):
+            if not _qeq(re[slot], _ZERO) or not _qeq(im[slot], _ZERO):
+                return False
+    if value.d == 1 or value.e == 1 or value.f == 1 or value.g == 1:
         return False
     return True
 
 
-def _slot_active(d: int, e: int, f: int, slot: int) -> bool:
+def _coeff_lists(value: CNum) -> tuple[list[Ratio], list[Ratio]]:
+    re = [getattr(value, f"re{slot}") for slot in range(SLOT_COUNT)]
+    im = [getattr(value, f"im{slot}") for slot in range(SLOT_COUNT)]
+    return re, im
+
+
+def _slot_active(d: int, e: int, f: int, g: int, slot: int) -> bool:
     if (slot & 1) and d <= 1:
         return False
     if (slot & 2) and e <= 1:
         return False
     if (slot & 4) and f <= 1:
         return False
+    if (slot & 8) and g <= 1:
+        return False
     return True
 
 
-def _basis_product(d: int, e: int, f: int, slot: int) -> int:
-    if not _slot_active(d, e, f, slot):
+def _basis_product(d: int, e: int, f: int, g: int, slot: int) -> int:
+    if not _slot_active(d, e, f, g, slot):
         return 0
     acc = 1
     if slot & 1:
@@ -198,15 +231,17 @@ def _basis_product(d: int, e: int, f: int, slot: int) -> int:
         acc *= e
     if slot & 4:
         acc *= f
+    if slot & 8:
+        acc *= g
     return acc
 
 
-def _slot_map(d: int, e: int, f: int) -> dict[int, int]:
+def _slot_map(d: int, e: int, f: int, g: int = 0) -> dict[int, int]:
     mapping: dict[int, int] = {}
-    for slot in range(8):
-        if not _slot_active(d, e, f, slot):
+    for slot in range(SLOT_COUNT):
+        if not _slot_active(d, e, f, g, slot):
             continue
-        product = _basis_product(d, e, f, slot)
+        product = _basis_product(d, e, f, g, slot)
         if product in mapping:
             raise KernelError("a radical basis assigned one product twice")
         mapping[product] = slot
@@ -222,9 +257,9 @@ def _swap_slot_bits(slot: int, bit_a: int, bit_b: int) -> int:
 
 
 def _swap_axis(re: list[Ratio], im: list[Ratio], bit_a: int, bit_b: int) -> tuple[list[Ratio], list[Ratio]]:
-    new_re = [_ZERO] * 8
-    new_im = [_ZERO] * 8
-    for slot in range(8):
+    new_re = [_ZERO] * SLOT_COUNT
+    new_im = [_ZERO] * SLOT_COUNT
+    for slot in range(SLOT_COUNT):
         dest = _swap_slot_bits(slot, bit_a, bit_b)
         new_re[dest] = re[slot]
         new_im[dest] = im[slot]
@@ -240,15 +275,15 @@ def _split_axis(re: list[Ratio], im: list[Ratio], bit: int, value: int) -> tuple
         re = list(re)
         im = list(im)
         scale = _q(k)
-        for slot in range(8):
+        for slot in range(SLOT_COUNT):
             if slot & (1 << bit):
                 re[slot] = _qmul(re[slot], scale)
                 im[slot] = _qmul(im[slot], scale)
         value = m
     if value == 1:
-        new_re = [_ZERO] * 8
-        new_im = [_ZERO] * 8
-        for slot in range(8):
+        new_re = [_ZERO] * SLOT_COUNT
+        new_im = [_ZERO] * SLOT_COUNT
+        for slot in range(SLOT_COUNT):
             dest = slot & ~(1 << bit)
             new_re[dest] = _qadd(new_re[dest], re[slot])
             new_im[dest] = _qadd(new_im[dest], im[slot])
@@ -256,20 +291,19 @@ def _split_axis(re: list[Ratio], im: list[Ratio], bit: int, value: int) -> tuple
     return re, im, value
 
 
-def _sort_axes(d: int, e: int, f: int, re: list[Ratio], im: list[Ratio]) -> tuple[int, int, int, list[Ratio], list[Ratio]]:
+def _sort_axes(
+    d: int, e: int, f: int, g: int, re: list[Ratio], im: list[Ratio]
+) -> tuple[int, int, int, int, list[Ratio], list[Ratio]]:
     def key(value: int) -> int:
         return value if value > 1 else 10 ** 18
 
-    if key(d) > key(e):
-        d, e = e, d
-        re, im = _swap_axis(re, im, 0, 1)
-    if key(e) > key(f):
-        e, f = f, e
-        re, im = _swap_axis(re, im, 1, 2)
-    if key(d) > key(e):
-        d, e = e, d
-        re, im = _swap_axis(re, im, 0, 1)
-    return d, e, f, re, im
+    axes = [d, e, f, g]
+    # Adjacent transpositions are enough to sort four axes.
+    for bit_a, bit_b in ((0, 1), (1, 2), (2, 3), (0, 1), (1, 2), (0, 1)):
+        if key(axes[bit_a]) > key(axes[bit_b]):
+            axes[bit_a], axes[bit_b] = axes[bit_b], axes[bit_a]
+            re, im = _swap_axis(re, im, bit_a, bit_b)
+    return axes[0], axes[1], axes[2], axes[3], re, im
 
 
 def _primes_of(n: int) -> frozenset[int]:
@@ -298,7 +332,7 @@ def _product_of(primes: Iterable[int]) -> int:
 
 
 def _radical_basis(rads: set[int]) -> tuple[int, ...]:
-    """F2-span basis of square-free radicands, of rank at most 3."""
+    """F2-span basis of square-free radicands, of rank at most TOWER_RANK_LIMIT."""
     present = {rad for rad in rads if rad > 1}
     if not present:
         return ()
@@ -322,41 +356,42 @@ def _radical_basis(rads: set[int]) -> tuple[int, ...]:
             if j != pivot and prime in row:
                 mat[j] = mat[j] ^ mat[pivot]
         reduced.append(set(mat[pivot]))
-    if len(reduced) > 3:
-        raise NotExact("four independent square-free radicands stay open")
+    if len(reduced) > TOWER_RANK_LIMIT:
+        raise NotExact("five or more independent square-free radicands stay open")
     basis = tuple(sorted(_product_of(row) for row in reduced if row))
     if len(basis) >= 2 and not _pairwise_coprime(*basis):
-        # The even subfield Q(√6, √10, √15) is not a coprime biquadratic, but
-        # it sits inside the coprime tower on the primes that appear.
+        # An even subfield may sit inside the coprime tower on the primes that appear.
         primes = sorted(set().union(*(_primes_of(rad) for rad in present)))
-        if len(primes) > 3:
-            raise NotExact("four independent square-free radicands stay open")
+        if len(primes) > TOWER_RANK_LIMIT:
+            raise NotExact("five or more independent square-free radicands stay open")
         return tuple(primes)
     return basis
 
 
-def _pad_basis(basis: tuple[int, ...]) -> tuple[int, int, int]:
-    padded = list(basis) + [0, 0, 0]
-    return padded[0], padded[1], padded[2]
+def _pad_basis(basis: tuple[int, ...]) -> tuple[int, int, int, int]:
+    padded = list(basis) + [0, 0, 0, 0]
+    return padded[0], padded[1], padded[2], padded[3]
 
 
-def _from_slots(d: int, e: int, f: int, re: list[Ratio], im: list[Ratio], keep: bool) -> CNum:
-    if d < 0 or e < 0 or f < 0:
+def _from_slots(d: int, e: int, f: int, g: int, re: list[Ratio], im: list[Ratio], keep: bool) -> CNum:
+    if d < 0 or e < 0 or f < 0 or g < 0:
         raise NotExact("a negative radicand stays open")
-    re = list(re)
-    im = list(im)
+    re = list(re) + [_ZERO] * (SLOT_COUNT - len(re))
+    im = list(im) + [_ZERO] * (SLOT_COUNT - len(im))
+    re, im = re[:SLOT_COUNT], im[:SLOT_COUNT]
     re, im, d = _split_axis(re, im, 0, d)
     re, im, e = _split_axis(re, im, 1, e)
     re, im, f = _split_axis(re, im, 2, f)
-    d, e, f, re, im = _sort_axes(d, e, f, re, im)
+    re, im, g = _split_axis(re, im, 3, g)
+    d, e, f, g, re, im = _sort_axes(d, e, f, g, re, im)
     if not keep:
         terms: dict[int, tuple[Ratio, Ratio]] = {}
-        for slot in range(8):
+        for slot in range(SLOT_COUNT):
             if _qeq(re[slot], _ZERO) and _qeq(im[slot], _ZERO):
                 continue
-            if not _slot_active(d, e, f, slot):
+            if not _slot_active(d, e, f, g, slot):
                 raise KernelError("a coefficient sat on an inactive radical slot")
-            product = _basis_product(d, e, f, slot)
+            product = _basis_product(d, e, f, g, slot)
             if product > 1:
                 k, m = split_square(product)
                 if k != 1:
@@ -366,10 +401,10 @@ def _from_slots(d: int, e: int, f: int, re: list[Ratio], im: list[Ratio], keep: 
             prev = terms.get(product, (_ZERO, _ZERO))
             terms[product] = (_qadd(prev[0], re[slot]), _qadd(prev[1], im[slot]))
         used = {prod for prod, coeff in terms.items() if not _qeq(coeff[0], _ZERO) or not _qeq(coeff[1], _ZERO)}
-        nd, ne, nf = _pad_basis(_radical_basis(used))
-        slot_of = _slot_map(nd, ne, nf)
-        new_re = [_ZERO] * 8
-        new_im = [_ZERO] * 8
+        nd, ne, nf, ng = _pad_basis(_radical_basis(used))
+        slot_of = _slot_map(nd, ne, nf, ng)
+        new_re = [_ZERO] * SLOT_COUNT
+        new_im = [_ZERO] * SLOT_COUNT
         for product, (re_c, im_c) in terms.items():
             if _qeq(re_c, _ZERO) and _qeq(im_c, _ZERO):
                 continue
@@ -378,14 +413,24 @@ def _from_slots(d: int, e: int, f: int, re: list[Ratio], im: list[Ratio], keep: 
             slot = slot_of[product]
             new_re[slot] = re_c
             new_im[slot] = im_c
-        d, e, f, re, im = nd, ne, nf, new_re, new_im
-    elif not _pairwise_coprime(d, e, f) or (e > 1 and d <= 1) or (f > 1 and e <= 1) or (e > 1 and d >= e) or (f > 1 and e >= f):
+        d, e, f, g, re, im = nd, ne, nf, ng, new_re, new_im
+    elif (
+        not _pairwise_coprime(d, e, f, g)
+        or (e > 1 and d <= 1)
+        or (f > 1 and e <= 1)
+        or (g > 1 and f <= 1)
+        or (e > 1 and d >= e)
+        or (f > 1 and e >= f)
+        or (g > 1 and f >= g)
+    ):
         raise NotExact("these numbers lie in different quadratic fields")
     value = CNum(
         d, re[0], re[1], im[0], im[1],
         e, re[2], re[3], im[2], im[3],
         f, re[4], re[5], re[6], re[7],
         im[4], im[5], im[6], im[7],
+        g, re[8], re[9], re[10], re[11], re[12], re[13], re[14], re[15],
+        im[8], im[9], im[10], im[11], im[12], im[13], im[14], im[15],
     )
     if not _cnum_ok(value):
         raise KernelError("a complex number left the allowed tower")
@@ -412,11 +457,28 @@ def _reduce_cnum(
     im5: Ratio = _ZERO,
     im6: Ratio = _ZERO,
     im7: Ratio = _ZERO,
+    g: int = 0,
+    re8: Ratio = _ZERO,
+    re9: Ratio = _ZERO,
+    re10: Ratio = _ZERO,
+    re11: Ratio = _ZERO,
+    re12: Ratio = _ZERO,
+    re13: Ratio = _ZERO,
+    re14: Ratio = _ZERO,
+    re15: Ratio = _ZERO,
+    im8: Ratio = _ZERO,
+    im9: Ratio = _ZERO,
+    im10: Ratio = _ZERO,
+    im11: Ratio = _ZERO,
+    im12: Ratio = _ZERO,
+    im13: Ratio = _ZERO,
+    im14: Ratio = _ZERO,
+    im15: Ratio = _ZERO,
     keep: bool = False,
 ) -> CNum:
-    re = [re0, re1, re2, re3, re4, re5, re6, re7]
-    im = [im0, im1, im2, im3, im4, im5, im6, im7]
-    return _from_slots(d, e, f, re, im, keep)
+    re = [re0, re1, re2, re3, re4, re5, re6, re7, re8, re9, re10, re11, re12, re13, re14, re15]
+    im = [im0, im1, im2, im3, im4, im5, im6, im7, im8, im9, im10, im11, im12, im13, im14, im15]
+    return _from_slots(d, e, f, g, re, im, keep)
 
 
 def c_zero() -> CNum:
@@ -466,9 +528,26 @@ def c_eq(left: CNum, right: CNum) -> bool:
         and _qeq(a.im5, b.im5)
         and _qeq(a.im6, b.im6)
         and _qeq(a.im7, b.im7)
+        and _qeq(a.re8, b.re8)
+        and _qeq(a.re9, b.re9)
+        and _qeq(a.re10, b.re10)
+        and _qeq(a.re11, b.re11)
+        and _qeq(a.re12, b.re12)
+        and _qeq(a.re13, b.re13)
+        and _qeq(a.re14, b.re14)
+        and _qeq(a.re15, b.re15)
+        and _qeq(a.im8, b.im8)
+        and _qeq(a.im9, b.im9)
+        and _qeq(a.im10, b.im10)
+        and _qeq(a.im11, b.im11)
+        and _qeq(a.im12, b.im12)
+        and _qeq(a.im13, b.im13)
+        and _qeq(a.im14, b.im14)
+        and _qeq(a.im15, b.im15)
         and a.d == b.d
         and a.e == b.e
         and a.f == b.f
+        and a.g == b.g
     )
 
 
@@ -481,14 +560,12 @@ def c_is_one(value: CNum) -> bool:
 
 
 def c_is_real(value: CNum) -> bool:
-    return (
-        _qeq(value.im0, _ZERO) and _qeq(value.im1, _ZERO) and _qeq(value.im2, _ZERO) and _qeq(value.im3, _ZERO)
-        and _qeq(value.im4, _ZERO) and _qeq(value.im5, _ZERO) and _qeq(value.im6, _ZERO) and _qeq(value.im7, _ZERO)
-    )
+    _, im = _coeff_lists(value)
+    return all(_qeq(coeff, _ZERO) for coeff in im)
 
 
 def c_is_rational(value: CNum) -> bool:
-    return value.d == 0 and value.e == 0 and value.f == 0 and c_is_real(value)
+    return value.d == 0 and value.e == 0 and value.f == 0 and value.g == 0 and c_is_real(value)
 
 
 def c_as_ratio(value: CNum) -> Ratio | None:
@@ -505,37 +582,36 @@ def _radicands(value: CNum) -> tuple[int, ...]:
         found.append(value.e)
     if value.f > 1:
         found.append(value.f)
+    if value.g > 1:
+        found.append(value.g)
     return tuple(found)
 
 
-def _compositum(rads: set[int]) -> tuple[int, int, int]:
-    """A pairwise-coprime triple (d, e, f) generating the same radical tower."""
+def _compositum(rads: set[int]) -> tuple[int, int, int, int]:
+    """A pairwise-coprime quadruple (d, e, f, g) generating the same radical tower."""
     return _pad_basis(_radical_basis(rads))
 
 
-def _in_field(rad: int, d: int, e: int, f: int) -> bool:
+def _in_field(rad: int, d: int, e: int, f: int, g: int = 0) -> bool:
     if rad <= 1:
         return True
-    products = {_basis_product(d, e, f, slot) for slot in range(8)}
+    products = {_basis_product(d, e, f, g, slot) for slot in range(SLOT_COUNT)}
     return rad in products
 
 
-def _lift_to(value: CNum, d: int, e: int, f: int = 0) -> CNum:
+def _lift_to(value: CNum, d: int, e: int, f: int = 0, g: int = 0) -> CNum:
     for rad in _radicands(value):
-        if not _in_field(rad, d, e, f):
+        if not _in_field(rad, d, e, f, g):
             raise NotExact("these numbers lie in different quadratic fields")
-    if value.d == d and value.e == e and value.f == f:
+    if value.d == d and value.e == e and value.f == f and value.g == g:
         return value
-    re = [_ZERO] * 8
-    im = [_ZERO] * 8
-    slot_of = _slot_map(d, e, f)
-    src = (
-        (value.re0, value.re1, value.re2, value.re3, value.re4, value.re5, value.re6, value.re7),
-        (value.im0, value.im1, value.im2, value.im3, value.im4, value.im5, value.im6, value.im7),
-    )
-    for slot in range(8):
-        product = _basis_product(value.d, value.e, value.f, slot)
-        re_c, im_c = src[0][slot], src[1][slot]
+    re = [_ZERO] * SLOT_COUNT
+    im = [_ZERO] * SLOT_COUNT
+    slot_of = _slot_map(d, e, f, g)
+    src_re, src_im = _coeff_lists(value)
+    for slot in range(SLOT_COUNT):
+        product = _basis_product(value.d, value.e, value.f, value.g, slot)
+        re_c, im_c = src_re[slot], src_im[slot]
         if _qeq(re_c, _ZERO) and _qeq(im_c, _ZERO):
             continue
         if product not in slot_of:
@@ -543,16 +619,16 @@ def _lift_to(value: CNum, d: int, e: int, f: int = 0) -> CNum:
         dest = slot_of[product]
         re[dest] = re_c
         im[dest] = im_c
-    return _from_slots(d, e, f, re, im, keep=True)
+    return _from_slots(d, e, f, g, re, im, keep=True)
 
 
 def c_align(left: CNum, right: CNum) -> tuple[CNum, CNum]:
-    if left.d == right.d and left.e == right.e and left.f == right.f:
+    if left.d == right.d and left.e == right.e and left.f == right.f and left.g == right.g:
         return left, right
-    d, e, f = _compositum(set(_radicands(left)) | set(_radicands(right)))
+    d, e, f, g = _compositum(set(_radicands(left)) | set(_radicands(right)))
     if d == 0:
         return left, right
-    return _lift_to(left, d, e, f), _lift_to(right, d, e, f)
+    return _lift_to(left, d, e, f, g), _lift_to(right, d, e, f, g)
 
 
 def c_add(left: CNum, right: CNum) -> CNum:
@@ -577,6 +653,23 @@ def c_add(left: CNum, right: CNum) -> CNum:
         _qadd(a.im5, b.im5),
         _qadd(a.im6, b.im6),
         _qadd(a.im7, b.im7),
+        a.g,
+        _qadd(a.re8, b.re8),
+        _qadd(a.re9, b.re9),
+        _qadd(a.re10, b.re10),
+        _qadd(a.re11, b.re11),
+        _qadd(a.re12, b.re12),
+        _qadd(a.re13, b.re13),
+        _qadd(a.re14, b.re14),
+        _qadd(a.re15, b.re15),
+        _qadd(a.im8, b.im8),
+        _qadd(a.im9, b.im9),
+        _qadd(a.im10, b.im10),
+        _qadd(a.im11, b.im11),
+        _qadd(a.im12, b.im12),
+        _qadd(a.im13, b.im13),
+        _qadd(a.im14, b.im14),
+        _qadd(a.im15, b.im15),
     )
 
 
@@ -601,6 +694,23 @@ def c_neg(value: CNum) -> CNum:
         _qneg(value.im5),
         _qneg(value.im6),
         _qneg(value.im7),
+        value.g,
+        _qneg(value.re8),
+        _qneg(value.re9),
+        _qneg(value.re10),
+        _qneg(value.re11),
+        _qneg(value.re12),
+        _qneg(value.re13),
+        _qneg(value.re14),
+        _qneg(value.re15),
+        _qneg(value.im8),
+        _qneg(value.im9),
+        _qneg(value.im10),
+        _qneg(value.im11),
+        _qneg(value.im12),
+        _qneg(value.im13),
+        _qneg(value.im14),
+        _qneg(value.im15),
     )
 
 
@@ -648,7 +758,7 @@ def _join_tower(lo: CNum, hi: CNum, f: int) -> CNum:
     if f <= 1 or c_is_zero(hi):
         return lo
     a, b = c_align(lo, hi)
-    if a.f != 0 or b.f != 0:
+    if a.f != 0 or b.f != 0 or a.g != 0 or b.g != 0:
         raise KernelError("a tower factor left the biquadratic base")
     return _reduce_cnum(
         a.d, a.re0, a.re1, a.im0, a.im1,
@@ -657,8 +767,48 @@ def _join_tower(lo: CNum, hi: CNum, f: int) -> CNum:
     )
 
 
+def _lo_g(value: CNum) -> CNum:
+    return _reduce_cnum(
+        value.d, value.re0, value.re1, value.im0, value.im1,
+        value.e, value.re2, value.re3, value.im2, value.im3,
+        value.f, value.re4, value.re5, value.re6, value.re7,
+        value.im4, value.im5, value.im6, value.im7,
+    )
+
+
+def _hi_g(value: CNum) -> CNum:
+    return _reduce_cnum(
+        value.d, value.re8, value.re9, value.im8, value.im9,
+        value.e, value.re10, value.re11, value.im10, value.im11,
+        value.f, value.re12, value.re13, value.re14, value.re15,
+        value.im12, value.im13, value.im14, value.im15,
+    )
+
+
+def _join_g(lo: CNum, hi: CNum, g: int) -> CNum:
+    if g <= 1 or c_is_zero(hi):
+        return lo
+    a, b = c_align(lo, hi)
+    if a.g != 0 or b.g != 0:
+        raise KernelError("a tower factor left the tri-quadratic base")
+    return _reduce_cnum(
+        a.d, a.re0, a.re1, a.im0, a.im1,
+        a.e, a.re2, a.re3, a.im2, a.im3,
+        a.f, a.re4, a.re5, a.re6, a.re7,
+        a.im4, a.im5, a.im6, a.im7,
+        g, b.re0, b.re1, b.re2, b.re3, b.re4, b.re5, b.re6, b.re7,
+        b.im0, b.im1, b.im2, b.im3, b.im4, b.im5, b.im6, b.im7,
+    )
+
+
 def c_mul(left: CNum, right: CNum) -> CNum:
     a, b = c_align(left, right)
+    if a.g > 1:
+        p, q = _lo_g(a), _hi_g(a)
+        r, s = _lo_g(b), _hi_g(b)
+        lo = c_add(c_mul(p, r), c_mul(c_mul(q, s), c_from_int(a.g)))
+        hi = c_add(c_mul(p, s), c_mul(q, r))
+        return _join_g(lo, hi, a.g)
     if a.f > 1:
         # (p + q √f)(r + s √f) = pr + qs f + (ps + qr) √f, in the base field.
         p, q = _lo(a), _hi(a)
@@ -706,6 +856,23 @@ def c_conj(value: CNum) -> CNum:
         _qneg(value.im5),
         _qneg(value.im6),
         _qneg(value.im7),
+        value.g,
+        value.re8,
+        value.re9,
+        value.re10,
+        value.re11,
+        value.re12,
+        value.re13,
+        value.re14,
+        value.re15,
+        _qneg(value.im8),
+        _qneg(value.im9),
+        _qneg(value.im10),
+        _qneg(value.im11),
+        _qneg(value.im12),
+        _qneg(value.im13),
+        _qneg(value.im14),
+        _qneg(value.im15),
     )
 
 
@@ -760,6 +927,14 @@ def _flip_e(value: CNum) -> CNum:
 def c_inv(value: CNum) -> CNum:
     if c_is_zero(value):
         raise NotExact("division by zero")
+    if value.g > 1:
+        p, q = _lo_g(value), _hi_g(value)
+        den = c_sub(c_mul(p, p), c_mul(c_mul(q, q), c_from_int(value.g)))
+        scale = c_inv(den)
+        result = _join_g(c_mul(p, scale), c_neg(c_mul(q, scale)), value.g)
+        if not c_eq(c_mul(value, result), c_one()) or not c_eq(c_mul(result, value), c_one()):
+            raise KernelError("this inverse did not multiply back to 1")
+        return result
     if value.f > 1:
         # 1/(p + q √f) = (p - q √f) / (p^2 - q^2 f), then check both products.
         p, q = _lo(value), _hi(value)
@@ -809,6 +984,8 @@ def c_sqrt_ratio(value: Ratio) -> CNum:
 
 def _split_largest(value: CNum) -> tuple[CNum, CNum, int]:
     """Write a real number as a + b √r with r the largest radicand and a, b in the base."""
+    if value.g > 1:
+        return _lo_g(value), _hi_g(value), value.g
     if value.f > 1:
         return _lo(value), _hi(value), value.f
     if value.e > 1:
@@ -927,21 +1104,12 @@ def _join_terms(parts: list[str]) -> str:
 
 
 def _show_real(value: CNum, imag: bool) -> str:
-    if imag:
-        coeffs = (value.im0, value.im1, value.im2, value.im3, value.im4, value.im5, value.im6, value.im7)
-    else:
-        coeffs = (value.re0, value.re1, value.re2, value.re3, value.re4, value.re5, value.re6, value.re7)
-    d, e, f = value.d, value.e, value.f
-    rads = [
-        "",
-        f"sqrt({d})" if d > 1 else "",
-        f"sqrt({e})" if e > 1 else "",
-        f"sqrt({d * e})" if d > 1 and e > 1 else "",
-        f"sqrt({f})" if f > 1 else "",
-        f"sqrt({d * f})" if d > 1 and f > 1 else "",
-        f"sqrt({e * f})" if e > 1 and f > 1 else "",
-        f"sqrt({d * e * f})" if d > 1 and e > 1 and f > 1 else "",
-    ]
+    re, im = _coeff_lists(value)
+    coeffs = im if imag else re
+    rads = []
+    for slot in range(SLOT_COUNT):
+        product = _basis_product(value.d, value.e, value.f, value.g, slot)
+        rads.append(f"sqrt({product})" if product > 1 else "")
     return _join_terms([_show_term(coeff, rad) for coeff, rad in zip(coeffs, rads)])
 
 
@@ -974,12 +1142,15 @@ def show_cnum(value: CNum) -> str:
     return re + " + " + im_term
 
 
-# Standing check at import: i^2 = -1, a sample inverse, a 3-radicand
+# Standing check at import: i^2 = -1, a 3-radicand inverse, a 4-radicand
 # inverse, and a denesting square root.
 _I_CHECK = c_i()
 _TOWER = c_add(c_add(c_sqrt_ratio(_q(2)), c_sqrt_ratio(_q(3))), c_sqrt_ratio(_q(5)))
 if not c_eq(c_mul(_TOWER, c_inv(_TOWER)), c_one()):
     raise KernelError("a 3-radicand inverse did not multiply back to 1")
+_TOWER4 = c_add(_TOWER, c_sqrt_ratio(_q(7)))
+if not c_eq(c_mul(_TOWER4, c_inv(_TOWER4)), c_one()):
+    raise KernelError("a 4-radicand inverse did not multiply back to 1")
 _DENEST = c_add(c_from_int(4), c_mul(c_from_int(2), c_sqrt_ratio(_q(3))))
 if not c_eq(c_sqrt(_DENEST), c_add(c_one(), c_sqrt_ratio(_q(3)))):
     raise KernelError("sqrt(4 + 2 sqrt(3)) did not denest to 1 + sqrt(3)")
