@@ -78,7 +78,7 @@ Learned modules, if they are added later, supply intuition and candidate links. 
 
 ## Where the work stands
 
-Rule version `pgi-0.156.0`.
+Rule version `pgi-0.157.0`.
 
 In the kernel now:
 
@@ -226,6 +226,7 @@ The records live in `pgi/corpus/records.py`. Each one has a source. Experimental
 | `cmd3_2023.*` | CMD-3 π⁺π⁻ contribution to a_μ^{had,LO} | Ignatov et al., arXiv:2302.08834v3. Eq. (18), 0.6 < √s < 0.88 GeV, in units of 10^{-10}: RHO2013 `(380.06 ± 0.61 ± 3.64)`, RHO2018 `(379.30 ± 0.33 ± 2.62)`, average `(379.35 ± 0.30 ± 2.95)`. Table 4 evaluations from other e⁺e⁻ data in the same window are stored beside it, including KLOE `360.6 ± 2.1` and BABAR `370.1 ± 2.7`. |
 | `auger2020.*` | Ultra-high-energy cosmic-ray flux | Aab et al. (Pierre Auger Collaboration), Phys. Rev. D 102, 062005 (2020), arXiv:2008.06486v2. Table VI: J(E) ± σ_stat in km⁻² yr⁻¹ sr⁻¹ eV⁻¹ for log10(E/eV) = 18.45 to 20.15, e.g. `(1.9383 +0.0067 −0.0067)×10⁻¹⁸` at 18.45; 90% CL upper limits `< 9.5×10⁻²⁵` and `< 7.5×10⁻²⁵` at 20.25 and 20.35. Table III fit: γ1 `3.29 ± 0.02 ± 0.10`, γ2 `2.51 ± 0.03 ± 0.05`, γ3 `3.05 ± 0.05 ± 0.10`, γ4 `5.1 ± 0.3 ± 0.1`, E12 (ankle) `(5.0 ± 0.1 ± 0.8)×10¹⁸ eV`, E34 (suppression) `(46 ± 3 ± 6)×10¹⁸ eV`. |
 | `sears1992.bcoh_*`, `sears1992.sscat_*` | Neutron scattering lengths | V. F. Sears, Neutron News 3 (1992), via the NIST NCNR table. Bound coherent scattering lengths in fm for 22 elements and isotopes, e.g. ¹H `-3.7406`, ²H `6.671`, V `-0.3824`, ⁶²Ni `-8.7`; total bound scattering cross sections in barn for H, ²H, C, V, Ni, Pb, e.g. H `82.02`. No uncertainty is printed on these rows. |
+| `hubbell1995.*` | X-ray mass attenuation | J. H. Hubbell and S. M. Seltzer, NISTIR 5632, NIST SRD 126. μ/ρ and μ_en/ρ in cm²/g for Pb, Al, Cu, graphite, and liquid water at 0.01, 0.1, 1, and 10 MeV, e.g. Pb μ/ρ at 0.1 MeV `5.549E+00`, water μ/ρ at 1 MeV `7.072E-02`. No uncertainty is printed. |
 | `gw150914.*` | Measured anchors | GWTC-1, Phys. Rev. X 9, 031040 (2019), Table III, via the GWOSC event API: source-frame `m_1 = 35.6 +4.7 −3.1`, `m_2 = 30.6 +3.0 −4.4`, chirp mass `28.6 +1.7 −1.5`, final mass `63.1 +3.4 −3.0` solar masses, final spin, radiated energy `3.1 ± 0.4` solar-mass c², `χ_eff`, `d_L = 440 +150 −170` Mpc, and `z`. Medians with 90% credible intervals. |
 | `bound.gw170817_speed_of_gravity` | Experimental bound | Abbott et al., ApJL 848, L13 (2017), Eq. (2): `−3 × 10^-15 ≤ (v_GW − v_EM)/v_EM ≤ +7 × 10^-16`, from the 1.74 s delay of GRB 170817A, D = 26 Mpc, and an emission lag between 0 and 10 s. |
 | `open.cosmological_constant` | Open problem | Weinberg, Rev. Mod. Phys. 61, 1 (1989), is the named statement of the mismatch between cutoff-dependent vacuum-energy estimates and the observed cosmological constant. No ratio is stored. A later number has to name its cutoff and its source. |

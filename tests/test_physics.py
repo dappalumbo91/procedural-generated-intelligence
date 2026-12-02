@@ -2330,6 +2330,19 @@ class Sears1992ScatteringB20Tests(unittest.TestCase):
         self.assertNotEqual(quantity("sears1992.bcoh_h").value, quantity("sears1992.bcoh_h1").value)
         self.assertNotEqual(quantity("sears1992.bcoh_ni").value, quantity("sears1992.bcoh_ni58").value)
 
+class Hubbell1995B20Tests(unittest.TestCase):
+    def test_values_as_printed(self) -> None:
+        pb = quantity("hubbell1995.lead_mu_rho_0_1mev")
+        self.assertEqual((pb.value_text, pb.unit, pb.uncertainty_kind), ("5.549E+00", "cm^2/g", "no uncertainty printed"))
+        self.assertEqual(pb.value, Fraction(5549, 1000))
+        self.assertEqual(quantity("hubbell1995.water_mu_en_rho_1mev").value, Fraction(3103, 100000))
+        self.assertEqual(quantity("hubbell1995.copper_mu_rho_0_01mev").value, Fraction(2159, 10))
+        n = sum(1 for item in QUANTITIES if item.id.startswith("hubbell1995."))
+        self.assertEqual(n, 40)
+
+    def test_attenuation_and_absorption_kept_apart(self) -> None:
+        self.assertNotEqual(quantity("hubbell1995.lead_mu_rho_1mev").value, quantity("hubbell1995.lead_mu_en_rho_1mev").value)
+
 class Gw150914Tests(unittest.TestCase):
     def test_intervals_are_ninety_percent_and_well_formed(self) -> None:
         for item in QUANTITIES:

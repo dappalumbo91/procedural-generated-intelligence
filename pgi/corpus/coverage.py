@@ -44,7 +44,7 @@ _CODATA = {
 
 _PREFIX: dict[str, str] = {}
 for _domain, _names in {
-    "atomic": ("asd512", "rk2002", "blondel2001", "volz1996", "gutterres2002", "young1994", "rafac1999", "patterson2015", "amini2003", "ekstrom1995", "cccbdb_pol", "parthey2010", "huber1998", "knollmann2019"),
+    "atomic": ("asd512", "rk2002", "blondel2001", "volz1996", "gutterres2002", "young1994", "rafac1999", "patterson2015", "amini2003", "ekstrom1995", "cccbdb_pol", "parthey2010", "huber1998", "knollmann2019", "hubbell1995"),
     "molecular and chemistry": ("cccbdb", "hh1979", "holsch2019", "codata_key", "crc91", "iupac_pka", "janaf1998", "gurvich1991", "iupac2021", "iapws2024", "shimanouchi1972", "cccbdb_dip", "kayelaby_e0", "kayelaby_ksp", "webbook_comb"),
     "nuclear": ("ame2020", "ddep", "ensdf", "am2013", "sears1992", "livechart", "mueller2007", "sanchez2006"),
     "particle": ("atlas2024", "cdf2022", "cms2026", "flag2024", "mulan2013", "ucntau2021", "ucntau2025", "nist_beam2013", "lep2005", "atlas2022", "cms2022", "atlas2023", "atlas2020", "cms2019", "nufit60", "nufit50", "hermes2007", "compass2007", "compass2015", "punjabi2005", "gayou2002", "puckett2017", "miniboone2010", "cmd3_2023"),
@@ -155,6 +155,7 @@ HELD: dict[str, tuple[tuple[str, tuple[str, ...]], ...]] = {
         ("Verdet constants of fused silica and water", ("sivaramakrishnan1956.", "turvey1993.")),
     ),
     "atomic": (
+        ("Hubbell-Seltzer (NIST SRD 126) mu/rho and mu_en/rho for Pb, Al, Cu, graphite, and water at 0.01, 0.1, 1, and 10 MeV", ("hubbell1995.",)),
         ("NIST first ionization energies Rb-Cs", ("asd512.ie.rb", "asd512.ie.sr", "asd512.ie.y", "asd512.ie.zr", "asd512.ie.nb", "asd512.ie.mo", "asd512.ie.tc", "asd512.ie.ru", "asd512.ie.rh", "asd512.ie.pd", "asd512.ie.ag", "asd512.ie.cd", "asd512.ie.in", "asd512.ie.sn", "asd512.ie.sb", "asd512.ie.te", "asd512.ie.i", "asd512.ie.xe", "asd512.ie.cs",)),
         ("isotope shifts (H-D 1S-2S, Ca+ 729 nm)", ("parthey2010.", "huber1998.", "knollmann2019.",)),
         ("static polarizabilities (Cs, Na, He)", ("amini2003.", "ekstrom1995.", "cccbdb_pol.",)),
@@ -345,6 +346,7 @@ GAPS: dict[str, tuple[Gap, ...]] = {
         Gap("the rest of the CIPM frequency list", ("ca40+", "hg199", "in115+")),
     ),
     "atomic": (
+        Gap("X-ray and gamma-ray mass attenuation coefficients", ("mass attenuation coefficient",)),
         Gap("excited-state lifetimes and oscillator strengths", ("oscillator strength", "excited-state lifetime")),
         Gap("static polarizabilities", ("polarizability",)),
         Gap("ionization energies above krypton", ("ionization energy of rubidium", "ionization energy of cesium")),

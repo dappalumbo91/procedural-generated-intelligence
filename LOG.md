@@ -1707,3 +1707,14 @@ Neutron News is not openly available; the NIST NCNR table is the cited substitut
 That is 28 records.
 
 `python -m unittest discover -s tests -v` finished 484 tests, 0 failures, about 889.06 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — Atomic: X-ray mass attenuation coefficients pgi-0.157.0
+
+Added these records:
+
+- μ/ρ for Pb, Al, Cu, graphite, and water at 0.01, 0.1, 1, and 10 MeV (20);
+- μ_en/ρ at the same energies (20).
+
+That is 40 records.
+
+`python -m unittest discover -s tests -v` finished 486 tests, 0 failures, about 889.71 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.

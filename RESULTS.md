@@ -1353,9 +1353,15 @@ The NIST NCNR transcription of V. F. Sears, Neutron News 3 (1992), the page the 
 
 A new nuclear gap, bound coherent neutron scattering lengths, opens and closes with this slice. That adds 28 records.
 
+### Atomic: X-ray mass attenuation coefficients (Hubbell & Seltzer)
+
+The NIST SRD 126 tables (Hubbell and Seltzer, NISTIR 5632) print, for each material, energy in MeV, μ/ρ, and μ_en/ρ in cm²/g. The board now holds both coefficients at 0.01, 0.1, 1, and 10 MeV for lead, aluminium, copper, graphite, and liquid water, as printed, e.g. lead μ/ρ `1.306E+02`, `5.549E+00`, `7.102E-02`, `4.972E-02` and water μ/ρ `5.329E+00`, `1.707E-01`, `7.072E-02`, `2.219E-02`. The tables print no uncertainty, so none is stored.
+
+A new atomic gap, X-ray and gamma-ray mass attenuation coefficients, opens and closes with this slice. That adds 40 records.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.156.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.157.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.

@@ -6468,7 +6468,61 @@ SEARS1992_SCATTERING_B20: tuple[Quantity, ...] = (
 )
 
 
-QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19 + CMD3_2023_B19 + AUGER2020_B20 + SEARS1992_SCATTERING_B20
+_XMU_SOURCE = (
+    "J. H. Hubbell and S. M. Seltzer, Tables of X-Ray Mass Attenuation Coefficients and Mass Energy-Absorption Coefficients "
+    "from 1 keV to 20 MeV for Elements Z = 1 to 92 and 48 Additional Substances of Dosimetric Interest, NISTIR 5632 (1995); "
+    "NIST Standard Reference Database 126."
+)
+_XMU_EDITION = "NIST SRD 126 (NISTIR 5632), online HTML tables"
+_XMU_HOME = "https://physics.nist.gov/PhysRefData/XrayMassCoef/"
+_XMU_KEYS = ("mass attenuation coefficient", "x-ray attenuation")
+_XMU_HEAD = "Each table has three columns: Energy (MeV), mu/rho (cm^2/g), and mu_en/rho (cm^2/g)."
+_XMU_NONE = "The tables print no uncertainty, so none is stored."
+_XMU_EN = {"1.00000E-02": ("0_01mev", "0.01 MeV"), "1.00000E-01": ("0_1mev", "0.1 MeV"), "1.00000E+00": ("1mev", "1 MeV"), "1.00000E+01": ("10mev", "10 MeV")}
+
+
+def _xmu(mat: str, title: str, page: str, energy: str, mu: str, muen: str) -> tuple[Quantity, Quantity]:
+    tag, label = _XMU_EN[energy]
+    url = f"https://physics.nist.gov/PhysRefData/XrayMassCoef/{page}"
+    row = f"Table row for {title}: {energy} {mu} {muen}."
+    common = dict(source=_XMU_SOURCE, edition=_XMU_EDITION, url=_XMU_HOME, retrieved_from=url, kind="no uncertainty printed")
+    return (
+        _q(f"hubbell1995.{mat}_mu_rho_{tag}", f"X-ray mass attenuation coefficient of {title.lower()} at {label}", f"mu/rho({title}, {label})", mu, "", "cm^2/g",
+           keys=_XMU_KEYS + (f"mass attenuation coefficient of {title.lower()}",),
+           phrases=(f"mass attenuation coefficient of {title.lower()}", f"x-ray attenuation in {title.lower()}", "mass attenuation coefficients"),
+           notes=(row, _XMU_HEAD, f"The mu/rho entry at {energy} MeV is {mu} cm^2/g.", _XMU_NONE), **common),
+        _q(f"hubbell1995.{mat}_mu_en_rho_{tag}", f"mass energy-absorption coefficient of {title.lower()} at {label}", f"mu_en/rho({title}, {label})", muen, "", "cm^2/g",
+           keys=_XMU_KEYS + ("mass energy-absorption coefficient", f"mass energy-absorption coefficient of {title.lower()}"),
+           phrases=(f"mass energy-absorption coefficient of {title.lower()}", "mass energy-absorption coefficients"),
+           notes=(row, _XMU_HEAD, f"The mu_en/rho entry at {energy} MeV is {muen} cm^2/g.", _XMU_NONE), **common),
+    )
+
+
+HUBBELL1995_B20: tuple[Quantity, ...] = sum((
+    _xmu("lead", "Lead", "ElemTab/z82.html", "1.00000E-02", "1.306E+02", "1.247E+02"),
+    _xmu("lead", "Lead", "ElemTab/z82.html", "1.00000E-01", "5.549E+00", "1.976E+00"),
+    _xmu("lead", "Lead", "ElemTab/z82.html", "1.00000E+00", "7.102E-02", "3.654E-02"),
+    _xmu("lead", "Lead", "ElemTab/z82.html", "1.00000E+01", "4.972E-02", "3.181E-02"),
+    _xmu("aluminium", "Aluminum", "ElemTab/z13.html", "1.00000E-02", "2.623E+01", "2.543E+01"),
+    _xmu("aluminium", "Aluminum", "ElemTab/z13.html", "1.00000E-01", "1.704E-01", "3.794E-02"),
+    _xmu("aluminium", "Aluminum", "ElemTab/z13.html", "1.00000E+00", "6.146E-02", "2.686E-02"),
+    _xmu("aluminium", "Aluminum", "ElemTab/z13.html", "1.00000E+01", "2.318E-02", "1.650E-02"),
+    _xmu("copper", "Copper", "ElemTab/z29.html", "1.00000E-02", "2.159E+02", "1.484E+02"),
+    _xmu("copper", "Copper", "ElemTab/z29.html", "1.00000E-01", "4.584E-01", "2.949E-01"),
+    _xmu("copper", "Copper", "ElemTab/z29.html", "1.00000E+00", "5.901E-02", "2.562E-02"),
+    _xmu("copper", "Copper", "ElemTab/z29.html", "1.00000E+01", "3.103E-02", "2.174E-02"),
+    _xmu("graphite", "Carbon, Graphite", "ElemTab/z06.html", "1.00000E-02", "2.373E+00", "2.078E+00"),
+    _xmu("graphite", "Carbon, Graphite", "ElemTab/z06.html", "1.00000E-01", "1.514E-01", "2.147E-02"),
+    _xmu("graphite", "Carbon, Graphite", "ElemTab/z06.html", "1.00000E+00", "6.361E-02", "2.792E-02"),
+    _xmu("graphite", "Carbon, Graphite", "ElemTab/z06.html", "1.00000E+01", "1.959E-02", "1.380E-02"),
+    _xmu("water", "Water, Liquid", "ComTab/water.html", "1.00000E-02", "5.329E+00", "4.944E+00"),
+    _xmu("water", "Water, Liquid", "ComTab/water.html", "1.00000E-01", "1.707E-01", "2.546E-02"),
+    _xmu("water", "Water, Liquid", "ComTab/water.html", "1.00000E+00", "7.072E-02", "3.103E-02"),
+    _xmu("water", "Water, Liquid", "ComTab/water.html", "1.00000E+01", "2.219E-02", "1.566E-02"),
+), ())
+
+
+QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19 + CMD3_2023_B19 + AUGER2020_B20 + SEARS1992_SCATTERING_B20 + HUBBELL1995_B20
 BOUNDS = BOUNDS + IUPAC_ATOMIC_WEIGHT_INTERVALS + HIGGS_WIDTH_BOUNDS + NULL_BOUNDS + GPA_BOUND + COULOMB_BOUNDS + NULL_B13_BOUNDS + NUFIT_PMNS + COMPASS15_BOUNDS + AUGER2020_BOUNDS_B20
 
 
