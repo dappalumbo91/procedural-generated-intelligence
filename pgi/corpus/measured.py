@@ -6387,7 +6387,88 @@ AUGER2020_BOUNDS_B20: tuple[Bound, ...] = (
 )
 
 
-QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19 + CMD3_2023_B19 + AUGER2020_B20
+_NLEN_B20_SOURCE = ("V. F. Sears, Neutron scattering lengths and cross sections, Neutron News 3 (3), 29-37 (1992), as tabulated by the NIST Center for Neutron Research")
+_NLEN_B20_HEAD = "The NCNR table columns are Isotope, conc, Coh b, Inc b, Coh xs, Inc xs, Scatt xs, Abs xs; the page notes '1fm=1E-15 m, 1barn=1E-24 cm^2, scattering lengths and cross sections in' fm and barn."
+_NLEN_B20_NONE = "This row prints no uncertainty in parentheses, so none is stored."
+_NLEN_B20_SUB = "Neutron News is not openly available; the values are read from the NCNR transcription, the same page the board already cites for Sears 1992 absorption cross sections."
+
+
+def _bcoh(key: str, label: str, value: str, row: str, element: str) -> Quantity:
+    return _q(f"sears1992.bcoh_{key}", f"bound coherent neutron scattering length of {element}", f"b_c({label})", value, "", "fm",
+              kind="no uncertainty printed", source=_NLEN_B20_SOURCE, edition="Neutron News 3 (1992), via NIST NCNR",
+              url=_NLEN_URL, retrieved_from=_NLEN_URL,
+              keys=("neutron scattering length", f"neutron scattering length of {element}"),
+              phrases=(f"neutron scattering length of {element}", f"coherent scattering length of {element}", f"{label} scattering length", "neutron scattering lengths"),
+              notes=(f"The NCNR row reads '{row}'; the third column (Coh b) is the bound coherent scattering length in fm.", _NLEN_B20_HEAD, _NLEN_B20_NONE, _NLEN_B20_SUB))
+
+
+def _sscat(key: str, label: str, value: str, row: str, element: str) -> Quantity:
+    return _q(f"sears1992.sscat_{key}", f"total bound neutron scattering cross section of {element}", f"sigma_s({label})", value, "", "b",
+              kind="no uncertainty printed", source=_NLEN_B20_SOURCE, edition="Neutron News 3 (1992), via NIST NCNR",
+              url=_NLEN_URL, retrieved_from=_NLEN_URL,
+              keys=("neutron scattering length", "neutron scattering cross section", f"neutron scattering cross section of {element}"),
+              phrases=(f"neutron scattering cross section of {element}", f"{label} scattering cross section", "neutron scattering cross sections"),
+              notes=(f"The NCNR row reads '{row}'; the seventh column (Scatt xs) is the total bound scattering cross section in barn.", _NLEN_B20_HEAD, _NLEN_B20_NONE, _NLEN_B20_SUB))
+
+
+_R = {
+    "H": "H --- -3.7390 --- 1.7568 80.26 82.02 0.3326",
+    "1H": "1H 99.985 -3.7406 25.274 1.7583 80.27 82.03 0.3326",
+    "2H": "2H 0.015 6.671 4.04 5.592 2.05 7.64 0.000519",
+    "Be": "Be 100 7.79 0.12 7.63 0.0018 7.63 0.0076",
+    "C": "C --- 6.6460 --- 5.551 0.001 5.551 0.0035",
+    "N": "N --- 9.36 --- 11.01 0.5 11.51 1.9",
+    "O": "O --- 5.803 --- 4.232 0.0008 4.232 0.00019",
+    "Al": "Al 100 3.449 0.256 1.495 0.0082 1.503 0.231",
+    "Si": "Si --- 4.1491 --- 2.163 0.004 2.167 0.171",
+    "Ti": "Ti --- -3.438 --- 1.485 2.87 4.35 6.09",
+    "V": "V --- -0.3824 --- 0.0184 5.08 5.1 5.08",
+    "Cr": "Cr --- 3.635 --- 1.66 1.83 3.49 3.05",
+    "Mn": "Mn 100 -3.73 1.79 1.75 0.4 2.15 13.3",
+    "Fe": "Fe --- 9.45 --- 11.22 0.4 11.62 2.56",
+    "Ni": "Ni --- 10.3 --- 13.3 5.2 18.5 4.49",
+    "58Ni": "58Ni 68.27 14.4 0 26.1 0 26.1 4.6",
+    "62Ni": "62Ni 3.59 -8.7 0 9.5 0 9.5 14.5",
+    "Cu": "Cu --- 7.718 --- 7.485 0.55 8.03 3.78",
+    "Zr": "Zr --- 7.16 --- 6.44 0.02 6.46 0.185",
+    "Nb": "Nb 100 7.054 -0.139 6.253 0.0024 6.255 1.15",
+    "Pb": "Pb --- 9.405 --- 11.115 0.003 11.118 0.171",
+    "Bi": "Bi 100 8.532 --- 9.148 0.0084 9.156 0.0338",
+}
+
+SEARS1992_SCATTERING_B20: tuple[Quantity, ...] = (
+    _bcoh("h", "H", "-3.7390", _R["H"], "hydrogen"),
+    _bcoh("h1", "1H", "-3.7406", _R["1H"], "hydrogen-1"),
+    _bcoh("h2", "2H", "6.671", _R["2H"], "deuterium"),
+    _bcoh("be", "Be", "7.79", _R["Be"], "beryllium"),
+    _bcoh("c", "C", "6.6460", _R["C"], "carbon"),
+    _bcoh("n", "N", "9.36", _R["N"], "nitrogen"),
+    _bcoh("o", "O", "5.803", _R["O"], "oxygen"),
+    _bcoh("al", "Al", "3.449", _R["Al"], "aluminium"),
+    _bcoh("si", "Si", "4.1491", _R["Si"], "silicon"),
+    _bcoh("ti", "Ti", "-3.438", _R["Ti"], "titanium"),
+    _bcoh("v", "V", "-0.3824", _R["V"], "vanadium"),
+    _bcoh("cr", "Cr", "3.635", _R["Cr"], "chromium"),
+    _bcoh("mn", "Mn", "-3.73", _R["Mn"], "manganese"),
+    _bcoh("fe", "Fe", "9.45", _R["Fe"], "iron"),
+    _bcoh("ni", "Ni", "10.3", _R["Ni"], "nickel"),
+    _bcoh("ni58", "58Ni", "14.4", _R["58Ni"], "nickel-58"),
+    _bcoh("ni62", "62Ni", "-8.7", _R["62Ni"], "nickel-62"),
+    _bcoh("cu", "Cu", "7.718", _R["Cu"], "copper"),
+    _bcoh("zr", "Zr", "7.16", _R["Zr"], "zirconium"),
+    _bcoh("nb", "Nb", "7.054", _R["Nb"], "niobium"),
+    _bcoh("pb", "Pb", "9.405", _R["Pb"], "lead"),
+    _bcoh("bi", "Bi", "8.532", _R["Bi"], "bismuth"),
+    _sscat("h", "H", "82.02", _R["H"], "hydrogen"),
+    _sscat("h2", "2H", "7.64", _R["2H"], "deuterium"),
+    _sscat("c", "C", "5.551", _R["C"], "carbon"),
+    _sscat("v", "V", "5.1", _R["V"], "vanadium"),
+    _sscat("ni", "Ni", "18.5", _R["Ni"], "nickel"),
+    _sscat("pb", "Pb", "11.118", _R["Pb"], "lead"),
+)
+
+
+QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19 + CMD3_2023_B19 + AUGER2020_B20 + SEARS1992_SCATTERING_B20
 BOUNDS = BOUNDS + IUPAC_ATOMIC_WEIGHT_INTERVALS + HIGGS_WIDTH_BOUNDS + NULL_BOUNDS + GPA_BOUND + COULOMB_BOUNDS + NULL_B13_BOUNDS + NUFIT_PMNS + COMPASS15_BOUNDS + AUGER2020_BOUNDS_B20
 
 

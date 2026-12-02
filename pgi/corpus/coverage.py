@@ -175,6 +175,7 @@ HELD: dict[str, tuple[tuple[str, tuple[str, ...]], ...]] = {
         ("water ionization constant", ("iapws2024.",)),
     ),
     "nuclear": (
+        ("Sears 1992 bound coherent neutron scattering lengths and total scattering cross sections (NCNR table)", ("sears1992.bcoh_", "sears1992.sscat_",)),
         ("laser-spectroscopy charge radii of He and Li halo isotopes (Mueller 2007, Sanchez 2006)", ("mueller2007.", "sanchez2006.",)),
         ("thermal neutron absorption cross sections (Sears 1992, NIST NCNR)", ("sears1992.",)),
         ("ground-state spins (ENSDF) and quadrupole moments (LiveChart)", ("ensdf.spin_", "livechart.q_",)),
@@ -357,6 +358,7 @@ GAPS: dict[str, tuple[Gap, ...]] = {
         Gap("enthalpies of combustion", ("enthalpy of combustion",)),
     ),
     "nuclear": (
+        Gap("bound coherent neutron scattering lengths", ("neutron scattering length",)),
         Gap("half-lives of short-lived and medical isotopes (e.g. Tc-99m, F-18)", ("tc-99m", "f-18")),
         Gap("the rest of the Angeli-Marinova table and newer laser-spectroscopy radii", ("laser spectroscopy radius",)),
         Gap("thermal neutron cross sections", ("thermal neutron cross section",)),

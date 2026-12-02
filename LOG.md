@@ -1694,3 +1694,16 @@ The cosmic-ray gap is added to the catalogue now that a printed flux table is in
 That is 26 records and 2 bounds.
 
 `python -m unittest discover -s tests -v` finished 482 tests, 0 failures, about 926.08 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — Nuclear: neutron scattering lengths (Sears 1992) pgi-0.156.0
+
+Added these records:
+
+- bound coherent scattering lengths b_c in fm (22);
+- total bound scattering cross sections in barn (6).
+
+Neutron News is not openly available; the NIST NCNR table is the cited substitute, as for the existing absorption cross sections.
+
+That is 28 records.
+
+`python -m unittest discover -s tests -v` finished 484 tests, 0 failures, about 889.06 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.

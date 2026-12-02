@@ -2311,6 +2311,25 @@ class Auger2020B20Tests(unittest.TestCase):
         ids = {q.id for q in QUANTITIES}
         self.assertNotIn("auger2020.j_20_25", ids)
 
+class Sears1992ScatteringB20Tests(unittest.TestCase):
+    def test_values_as_printed(self) -> None:
+        self.assertEqual(quantity("sears1992.bcoh_h1").value_text, "-3.7406")
+        self.assertEqual(quantity("sears1992.bcoh_h1").value, Fraction(-37406, 10000))
+        self.assertEqual(quantity("sears1992.bcoh_v").value_text, "-0.3824")
+        self.assertEqual(quantity("sears1992.bcoh_ni62").value_text, "-8.7")
+        self.assertEqual(quantity("sears1992.bcoh_c").unit, "fm")
+        self.assertEqual(quantity("sears1992.sscat_h").value_text, "82.02")
+        self.assertEqual(quantity("sears1992.sscat_v").unit, "b")
+        for item in QUANTITIES:
+            if item.id.startswith(("sears1992.bcoh_", "sears1992.sscat_")):
+                self.assertEqual(item.uncertainty_kind, "no uncertainty printed")
+                self.assertEqual(item.uncertainty_text, "")
+
+    def test_disagreements_stay_visible(self) -> None:
+        # The element row and its isotope rows are kept apart, as printed.
+        self.assertNotEqual(quantity("sears1992.bcoh_h").value, quantity("sears1992.bcoh_h1").value)
+        self.assertNotEqual(quantity("sears1992.bcoh_ni").value, quantity("sears1992.bcoh_ni58").value)
+
 class Gw150914Tests(unittest.TestCase):
     def test_intervals_are_ninety_percent_and_well_formed(self) -> None:
         for item in QUANTITIES:

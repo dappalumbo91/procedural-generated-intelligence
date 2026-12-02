@@ -1347,9 +1347,15 @@ Table III's best-fit parameters keep their statistical and systematic parts sepa
 
 A new astrophysics gap, ultra-high-energy cosmic-ray flux from a printed table, opens and closes with this slice. That adds 26 records and 2 bounds.
 
+### Nuclear: neutron scattering lengths (Sears 1992)
+
+The NIST NCNR transcription of V. F. Sears, Neutron News 3 (1992), the page the board already cites for absorption cross sections, prints bound coherent scattering lengths in fm. Twenty-two are stored, including H `-3.7390`, ¹H `-3.7406`, ²H `6.671`, C `6.6460`, O `5.803`, Si `4.1491`, Ti `-3.438`, V `-0.3824`, Fe `9.45`, Ni `10.3`, ⁵⁸Ni `14.4`, ⁶²Ni `-8.7`, Cu `7.718`, and Pb `9.405`. Total bound scattering cross sections are stored for H `82.02`, ²H `7.64`, C `5.551`, V `5.1`, Ni `18.5`, and Pb `11.118` barn. These rows print no uncertainty, so none is stored. Element rows and isotope rows are kept apart, as printed.
+
+A new nuclear gap, bound coherent neutron scattering lengths, opens and closes with this slice. That adds 28 records.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.155.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.156.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.
