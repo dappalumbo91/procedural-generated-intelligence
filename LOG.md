@@ -1537,3 +1537,17 @@ The NuFIT, PMNS, and direct-CKM gaps close.
 That is 37 records.
 
 `python -m unittest discover -s tests -v` finished 457 tests, 0 failures, about 938.85 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-11-26 — Astrophysics and mechanics: S-factors, 12C(a,g), PREM pgi-0.143.0
+
+Added these records:
+
+- Solar Fusion III recommended S-factors (5) and Table I S(0) values (6);
+- deBoer 2017 12C(alpha,gamma)16O S(300 keV): total, E1, E2 (3);
+- PREM radii, densities, velocities, Q_mu, and its two constraints (17).
+
+The S-factor, 12C(alpha,gamma), and PREM gaps close.
+
+That is 31 records.
+
+`python -m unittest discover -s tests -v` finished 458 tests, 0 failures, about 963.50 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.

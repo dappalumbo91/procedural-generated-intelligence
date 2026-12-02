@@ -1232,9 +1232,27 @@ The PDG 2026 CKM review's direct determinations sit beside its global fit: |V_ud
 
 That adds 37 records.
 
+### Astrophysics and mechanics: solar fusion S-factors, ¹²C(α,γ)¹⁶O, PREM
+
+Solar Fusion III (Rev. Mod. Phys. 97, 035002 (2025)) recommends:
+
+- S₁₁(0) `4.09(1 ± 0.015)×10⁻²⁵` MeV b;
+- S₃₄(0) `0.561 ± 0.018 (exp) ± 0.022 (theor)` keV b;
+- S_hep(0) `(8.6 ± 2.6)×10⁻²⁰` keV b;
+- S₁₇(0) `20.5(7)` eV b;
+- S₁,₁₄(0) `1.68 ± 0.14` keV b.
+
+Its Table I S(0) values for ²H(p,γ), ³He(³He,2p), ¹²C(p,γ), ¹³C(p,γ), ¹⁶O(p,γ), and ¹⁷O(p,γ) are stored without uncertainties, as printed there.
+
+deBoer et al. (2017) give the ¹²C(α,γ)¹⁶O S-factor at 300 keV as `140 ± 21 (MC) +18 −11 (model)` keV b, with best-fit E1 `86.3` and E2 `45.3` keV b.
+
+PREM (Dziewonski & Anderson 1981), Table I: a = `6371` km, inner-core boundary `1221.5` km, core-mantle boundary `3480.0` km, 670 km discontinuity at `5701.0`, 400 km at `5971.0`, Moho at `6346.6` km; central density `13.0885` g cm⁻³, central V_P `11.2622` and V_S `3.6678` km s⁻¹; crust `2.900` and `2.600`, ocean `1.020` g cm⁻³. The mass `5.974×10²⁴` kg and I/MR² `0.3308` are stored as the constraints the paper used, not as outputs.
+
+That adds 31 records.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.142.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.143.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, Coulomb continuum waves and the Rutherford amplitude, and a field theory with infinitely many modes stay outside.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.

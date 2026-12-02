@@ -5251,7 +5251,91 @@ NUFIT_PMNS: tuple[Bound, ...] = (
 )
 
 
-QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18
+_SF3_SOURCE = "B. Acharya, M. Aliotta, A. B. Balantekin, et al., Solar fusion III: new data and theory for hydrogen-burning stars, Rev. Mod. Phys. 97, 035002 (2025), doi:10.1103/8lm7-gs18, arXiv:2405.06470"
+_SF3_URL = "https://doi.org/10.1103/8lm7-gs18"
+_SF3_PDF = "https://arxiv.org/pdf/2405.06470v3"
+
+
+def _sf3(key: str, reaction: str, symbol: str, value: str, unc: str, unit: str, kind: str, where: str, printed: str, extra: tuple[str, ...] = (), syst: str = "") -> Quantity:
+    return _q(f"sf3_2025.{key}", f"astrophysical S-factor of {reaction} at zero energy (Solar Fusion III recommended)", symbol, value, unc, unit, kind=kind, systematic_text=syst,
+              source=_SF3_SOURCE, edition="Rev. Mod. Phys. 97 (2025); arXiv:2405.06470v3", url=_SF3_URL, retrieved_from=_SF3_PDF,
+              keys=("astrophysical s-factor", "solar fusion"), phrases=("astrophysical s-factor", "solar fusion cross sections", f"s-factor of {reaction}", "pp chain", "nuclear astrophysics rates"),
+              notes=(f"{where} prints {printed}.",) + extra)
+
+
+_SF3_TABLE_I = "Table I gives S(0) without uncertainties and points to the reaction's section for them; no uncertainty is stored for this row."
+
+_DEBOER_SOURCE = ("R. J. deBoer, J. Goerres, M. Wiescher, R. E. Azuma, A. Best, C. R. Brune, C. E. Fields, S. Jones, et al., The 12C(alpha,gamma)16O reaction and its implications for stellar helium burning, "
+                  "Rev. Mod. Phys. 89, 035007 (2017), doi:10.1103/RevModPhys.89.035007, arXiv:1709.03144, Table IV ('this work')")
+
+
+def _deboer(key: str, name: str, value: str, unc: str, printed: str, kind: str, syst: str = "", syst_low: str = "", extra: tuple[str, ...] = ()) -> Quantity:
+    return _q(f"deboer2017.{key}", name, "S(300 keV)", value, unc, "keV b", kind=kind, systematic_text=syst, systematic_lower_text=syst_low,
+              source=_DEBOER_SOURCE, edition="Rev. Mod. Phys. 89 (2017); arXiv:1709.03144v1", url="https://doi.org/10.1103/RevModPhys.89.035007", retrieved_from="https://arxiv.org/pdf/1709.03144v1",
+              keys=("12c(alpha,gamma)", "astrophysical s-factor"), phrases=("12c(alpha,gamma)16o", "carbon-12 alpha capture", "helium burning rate", "nuclear astrophysics rates"),
+              notes=(f"Table IV, row 'this work', prints {printed} at E_cm = 300 keV.",) + extra)
+
+
+_PREM_SOURCE = "A. M. Dziewonski and D. L. Anderson, Preliminary reference Earth model, Phys. Earth Planet. Inter. 25, 297-356 (1981), doi:10.1016/0031-9201(81)90046-7"
+_PREM_URL = "https://doi.org/10.1016/0031-9201(81)90046-7"
+_PREM_PDF = "https://lweb.cfa.harvard.edu/~lzeng/papers/PREM.pdf"
+_PREM_NOTE = "Read from a scan of the journal pages (Harvard CfA copy), checked against the page image. PREM prints model parameters with no uncertainties."
+
+
+def _prem(key: str, name: str, symbol: str, value: str, unit: str, where: str, extra: tuple[str, ...] = ()) -> Quantity:
+    return _q(f"prem1981.{key}", f"{name} (PREM)", symbol, value, "", unit, kind="no uncertainty printed", source=_PREM_SOURCE, edition="PEPI 25 (1981)",
+              url=_PREM_URL, retrieved_from=_PREM_PDF,
+              keys=("preliminary reference earth model", "prem"), phrases=("preliminary reference earth model", "earth's interior", "earth density profile", "seismic velocity profile", name.lower()),
+              notes=(f"{where} prints {value}{(' ' + unit) if unit else ''}.",) + extra + (_PREM_NOTE,))
+
+
+_PREM_T1 = "Table I (coefficients of the polynomials in x = r/a, a = 6371 km, valid at a reference period of 1 s)"
+
+ASTRO_PREM_B18: tuple[Quantity, ...] = (
+    _sf3("s11", "p(p,e+ nu)d", "S_11(0)", "4.09 e-25", "0.015", "MeV b", "relative standard uncertainty", "Eq. (8)", "'S11(0) = 4.09(1 +- 0.015) x 10^-25 MeV b'",
+         ("The relative 0.015 combines the correlated and uncorrelated errors, as the text says; the text does not name a confidence level beside Eq. (8).",)),
+    _sf3("s34", "3He(alpha,gamma)7Be", "S_34(0)", "0.561", "0.018", "keV b", _SPLIT_KIND, "Eq. (15)", "'S34(0) = 0.561 +- 0.018exp +- 0.022theor keV b'",
+         ("The two printed parts are experimental (0.018) and theoretical (0.022); they fill the two split slots and are not combined.", _SPLIT_NOTE), syst="0.022"),
+    _sf3("shep", "3He(p,e+ nu)4He (hep)", "S_hep(0)", "8.6 e-20", "2.6 e-20", "keV b", "uncertainty as printed, level not stated", "Eq. (17)", "'Shep(0) = (8.6 +- 2.6) x 10^-20 keV b'"),
+    _sf3("s17", "7Be(p,gamma)8B", "S_17(0)", "20.5", "0.7", "eV b", "uncertainty as printed, level not stated", "Sect. IX", "'recommend S17(0) = 20.5(7) eV b'",
+         ("It is printed first as 20.5(3)(6) eV b (fitting, then neglected higher-order contributions), with the two to be added in quadrature for solar modelling.",)),
+    _sf3("s1_14", "14N(p,gamma)15O", "S_1,14(0)", "1.68", "0.14", "keV b", "uncertainty as printed, level not stated", "Table X, row 'Total'", "'1.68 +- 0.14' keV b (8.4%)",
+         ("The R-matrix sum is 1.68 +- 0.13 keV b, with an additional 3.5% systematic from the normalisation to the 259 keV resonance strength.",)),
+    _sf3("s12_table", "2H(p,gamma)3He", "S_12(0)", "2.03 e-7", "", "MeV b", "no uncertainty printed", "Table I", "S(0) = 2.03 x 10^-7 MeV b", (_SF3_TABLE_I,)),
+    _sf3("s33_table", "3He(3He,2p)4He", "S_33(0)", "5.21", "", "MeV b", "no uncertainty printed", "Table I", "S(0) = 5.21 MeV b", (_SF3_TABLE_I,)),
+    _sf3("s1_12_table", "12C(p,gamma)13N", "S_1,12(0)", "1.44 e-3", "", "MeV b", "no uncertainty printed", "Table I", "S(0) = 1.44 x 10^-3 MeV b", (_SF3_TABLE_I,)),
+    _sf3("s1_13_table", "13C(p,gamma)14N", "S_1,13(0)", "6.1 e-3", "", "MeV b", "no uncertainty printed", "Table I", "S(0) = 6.1 x 10^-3 MeV b", (_SF3_TABLE_I,)),
+    _sf3("s1_16_table", "16O(p,gamma)17F", "S_1,16(0)", "1.09 e-2", "", "MeV b", "no uncertainty printed", "Table I", "S(0) = 1.09 x 10^-2 MeV b", (_SF3_TABLE_I,)),
+    _sf3("s1_17_table", "17O(p,gamma)18F", "S_1,17(0)", "4.7 e-3", "", "MeV b", "no uncertainty printed", "Table I", "S(0) = 4.7 x 10^-3 MeV b", (_SF3_TABLE_I,)),
+    _deboer("s300_total", "total S-factor of 12C(alpha,gamma)16O at 300 keV, R-matrix analysis", "140", "21", "'140+-21(MC) +18 -11(model)' keV b, with E1 86.3, E2 45.3 and cascades 7 keV b",
+            _SPLIT_KIND, syst="18", syst_low="11",
+            extra=("The first part is the Monte Carlo uncertainty and the second the model uncertainty (+18, -11); they fill the two split slots and are not combined.", _SPLIT_NOTE)),
+    _deboer("s300_e1", "E1 ground-state S-factor of 12C(alpha,gamma)16O at 300 keV, R-matrix best fit", "86.3", "", "'86.3' keV b in the E1 column", "no uncertainty printed"),
+    _deboer("s300_e2", "E2 ground-state S-factor of 12C(alpha,gamma)16O at 300 keV, R-matrix best fit", "45.3", "", "'45.3' keV b in the E2 column", "no uncertainty printed"),
+    _prem("a", "normalising radius of the Earth", "a", "6371", "km", "The Table I caption"),
+    _prem("r_icb", "radius of the inner-core boundary", "r_ICB", "1221.5", "km", _PREM_T1 + ", inner-core region 0-1221.5 km,"),
+    _prem("r_cmb", "radius of the core-mantle boundary", "r_CMB", "3480.0", "km", _PREM_T1 + ", outer-core region 1221.5-3480.0 km,"),
+    _prem("r_670", "radius of the 670 km discontinuity (top of the lower mantle)", "r_670", "5701.0", "km", _PREM_T1 + ", lower-mantle region ending at 5701.0 km,"),
+    _prem("r_400", "radius of the 400 km discontinuity", "r_400", "5971.0", "km", _PREM_T1 + ", transition-zone region 5771.0-5971.0 km,"),
+    _prem("r_moho", "radius of the Moho (base of the crust)", "r_Moho", "6346.6", "km", _PREM_T1 + ", crust region 6346.6-6356.0 km,"),
+    _prem("rho_center", "central density (constant term of the inner-core density polynomial)", "rho(0)", "13.0885", "g cm^-3", _PREM_T1 + ", inner core: density 13.0885 - 8.8381x^2;"),
+    _prem("rho_ic_x2", "x^2 coefficient of the inner-core density polynomial", "rho_2", "-8.8381", "g cm^-3", _PREM_T1 + ", inner core: density 13.0885 - 8.8381x^2;"),
+    _prem("vp_center", "central P-wave speed (constant term of the inner-core V_P polynomial)", "V_P(0)", "11.2622", "km s^-1", _PREM_T1 + ", inner core: V_P 11.2622 - 6.3640x^2;"),
+    _prem("vs_center", "central S-wave speed (constant term of the inner-core V_S polynomial)", "V_S(0)", "3.6678", "km s^-1", _PREM_T1 + ", inner core: V_S 3.6678 - 4.4475x^2;"),
+    _prem("rho_oc_0", "constant term of the outer-core density polynomial", "rho_OC,0", "12.5815", "g cm^-3", _PREM_T1 + ", outer core: density 12.5815 - 1.2638x - 3.6426x^2 - 5.5281x^3;",
+          ("This constant is a polynomial coefficient; x = 0 lies outside the outer core, so it is not a density at any radius there.",)),
+    _prem("rho_upper_crust", "density of the upper crust", "rho_crust,upper", "2.600", "g cm^-3", _PREM_T1 + ", crust region 6356.0-6368.0 km,"),
+    _prem("rho_lower_crust", "density of the lower crust", "rho_crust,lower", "2.900", "g cm^-3", _PREM_T1 + ", crust region 6346.6-6356.0 km,"),
+    _prem("rho_ocean", "density of the ocean layer", "rho_ocean", "1.020", "g cm^-3", _PREM_T1 + ", ocean region 6368.0-6371.0 km,"),
+    _prem("q_mu_ic", "inner-core shear quality factor", "Q_mu,IC", "84.6", "", _PREM_T1 + ", inner core, Q_mu column,"),
+    _prem("mass_constraint", "Earth mass used as an astronomic-geodetic constraint", "M_E", "5.974 e24", "kg", "Section 3.1 ('Astronomic-geodetic data')",
+          ("The paper says these values, listed in the guideline of the SEM Committee, were used as constraints; this is an input, not a PREM output.",)),
+    _prem("i_mr2_constraint", "Earth's moment-of-inertia factor I/MR^2 used as a constraint", "I/MR^2", "0.3308", "", "Section 3.1 ('Astronomic-geodetic data')",
+          ("The paper says these values, listed in the guideline of the SEM Committee, were used as constraints; this is an input, not a PREM output.",)),
+)
+
+
+QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18
 BOUNDS = BOUNDS + IUPAC_ATOMIC_WEIGHT_INTERVALS + HIGGS_WIDTH_BOUNDS + NULL_BOUNDS + GPA_BOUND + COULOMB_BOUNDS + NULL_B13_BOUNDS + NUFIT_PMNS
 
 

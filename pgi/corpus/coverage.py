@@ -49,14 +49,14 @@ for _domain, _names in {
     "nuclear": ("ame2020", "ddep", "ensdf", "am2013", "sears1992", "livechart", "mueller2007", "sanchez2006"),
     "particle": ("atlas2024", "cdf2022", "cms2026", "flag2024", "mulan2013", "ucntau2021", "ucntau2025", "nist_beam2013", "lep2005", "atlas2022", "cms2022", "atlas2023", "atlas2020", "cms2019", "nufit60", "nufit50"),
     "condensed matter": ("arajs1964", "ioffe", "srm767a", "wu1987", "knowles2017", "migliori2008", "kamm1964", "vallin1964", "nagamatsu2001", "drozdov2015", "nair2008", "ribeiropalau2015", "martin1973", "hpl1972", "nbs1953", "kayelaby_ferro", "danan1968", "myers1951", "nigh1963"),
-    "mechanics": ("grs80", "leaman2015", "liu2024", "iers2010", "iersc04", "wgs84", "ccmgk2", "lemoine2013", "konopliv2013", "williams2014", "chen2015"),
+    "mechanics": ("grs80", "leaman2015", "liu2024", "iers2010", "iersc04", "wgs84", "ccmgk2", "lemoine2013", "konopliv2013", "williams2014", "chen2015", "prem1981"),
     "electromagnetism": ("igrf14", "nbs1966", "iapwsr897", "williams1971", "matula1979", "desai1984", "nist_tn1512", "kayelaby_mag", "khatiwada2015", "havens1933"),
     "optics": ("schott", "iapws1997", "bipm2003", "bipm2025", "malitson1965", "nist_emt", "sivaramakrishnan1956", "turvey1993", "leviton2008", "frey2006"),
     "fluids": ("webbook", "iapws2014", "wong1986", "greenspan1987", "lemmon2004", "db1998", "jones1984", "berg2012", "teos10", "mills1973"),
     "thermodynamics and statistical": ("codata2017", "iapws1992", "iapws2011", "its90", "formula", "kayelaby_gamma", "kayelaby_virial", "kayelaby_crit", "kayelaby_latent"),
     "gravitation": ("cassini", "double_pulsar", "psr_b1913", "gpb", "vlbi", "mercury", "inpop19a", "inpop20a", "inpop21a", "ppn", "g_input", "gw150914", "delva2018", "herrmann2018", "pound1960", "pound1965", "chou2010", "bothwell2022", "ciufolini2016", "williams2004", "hofmann2018", "takamoto2020", "gw170817", "gw190521", "gw190814", "gw190425", "gw200115", "gw230529", "gw231123", "gw250114"),
     "astrophysics": ("borexino", "bond2017", "joyce2018", "fonseca2021", "riley2021", "miller2021", "salmi2024", "dittmann2024", "haberreiter2008",
-                     "iau2015", "iau2012", "iau2026", "nssdc", "williams2016", "gravity2018", "gravity2019", "gravity2022", "eht2019", "eht2022", "torres2010", "asplund2021"),
+                     "iau2015", "iau2012", "iau2026", "nssdc", "williams2016", "gravity2018", "gravity2019", "gravity2022", "eht2019", "eht2022", "torres2010", "asplund2021", "sf3_2025", "deboer2017"),
     "cosmology": ("kids2021", "desy3", "aver2021", "cooke2018", "fields2020", "planck2018", "sh0es2022", "desi_dr2", "fixsen2009"),
     "QED and precision": ("sturm2014", "antognini2013", "crema2013", "bezginov2019", "lundeen1981", "matveev2013", "parthey2011", "hellwig1970", "ishida2014",
                           "ritter1984", "kataoka2009", "alramadhan1994", "liu1999", "fan2023", "fnal2025", "zelevinsky2004", "george2001", "kato2018",
@@ -110,6 +110,7 @@ def table(ids: tuple[str, ...] | None = None) -> str:
 # (longest prefix wins), so a new record without a description here fails the coverage test.
 HELD: dict[str, tuple[tuple[str, tuple[str, ...]], ...]] = {
     "mechanics": (
+        ("PREM radii, densities, central velocities, and its mass and I/MR^2 constraints", ("prem1981.",)),
         ("GRAIL lunar Love numbers (Lemoine, Konopliv, Williams)", ("lemoine2013.", "konopliv2013.", "williams2014.",)),
         ("Earth's principal moments of inertia (Chen et al. 2015)", ("chen2015.",)),
         ("CCM.G-K2.2017 key comparison reference values", ("ccmgk2.",)),
@@ -240,6 +241,7 @@ HELD: dict[str, tuple[tuple[str, tuple[str, ...]], ...]] = {
         ("LLR Nordtvedt eta and Gdot/G", ("williams2004.", "hofmann2018.")),
     ),
     "astrophysics": (
+        ("Solar Fusion III S-factors and the 12C(alpha,gamma)16O S(300 keV) (deBoer 2017)", ("sf3_2025.", "deboer2017.",)),
         ("detached eclipsing-binary masses (Torres et al. 2010)", ("torres2010.",)),
         ("solar abundance scale (Asplund et al. 2021)", ("asplund2021.",)),
         ("IAU nominal and astronomical constants", ("iau2015.", "iau2012.", "iau2026.")),

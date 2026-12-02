@@ -2163,6 +2163,16 @@ class NeutrinoCkmB18Tests(unittest.TestCase):
         self.assertLess(quantity("nufit60.ic24.no.sin2_theta23").value, Fraction(1, 2))
         self.assertGreater(quantity("nufit60.ic19.no.sin2_theta23").value, Fraction(1, 2))
 
+class AstroPremB18Tests(unittest.TestCase):
+    def test_values_as_printed(self) -> None:
+        self.assertEqual(quantity("sf3_2025.s11").relative_uncertainty, Fraction(15, 1000))
+        s34 = quantity("sf3_2025.s34")
+        self.assertEqual((s34.value_text, s34.uncertainty_text, s34.systematic_text), ("0.561", "0.018", "0.022"))
+        c = quantity("deboer2017.s300_total")
+        self.assertEqual((c.systematic, c.systematic_lower), (Fraction(18), Fraction(11)))
+        self.assertEqual(quantity("prem1981.rho_center").value_text, "13.0885")
+        self.assertLess(quantity("prem1981.r_icb").value, quantity("prem1981.r_cmb").value)
+
 class Gw150914Tests(unittest.TestCase):
     def test_intervals_are_ninety_percent_and_well_formed(self) -> None:
         for item in QUANTITIES:
