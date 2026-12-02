@@ -2259,6 +2259,21 @@ class Gillon2017B19Tests(unittest.TestCase):
         self.assertNotEqual(quantity("gillon2017.trappist1b_mass").value, quantity("gillon2017.trappist1f_mass").value)
         self.assertNotEqual(quantity("gillon2017.trappist1d_radius").value, quantity("gillon2017.trappist1g_radius").value)
 
+class MiniBoone2010B19Tests(unittest.TestCase):
+    def test_values_as_printed(self) -> None:
+        s = quantity("miniboone2010.sigma_Enu_0p40_0p45")
+        self.assertEqual((s.value_text, s.uncertainty_text, s.unit), ("7.985 e-39", "1.997 e-39", "cm^2"))
+        self.assertEqual(quantity("miniboone2010.sigma_Enu_1p50_2p00").value_text, "1.236 e-38")
+        d = quantity("miniboone2010.dsig_dQ2_0p00_0p05")
+        self.assertEqual((d.value_text, d.uncertainty_text, d.unit), ("7.681 e-39", "1.493 e-39", "cm^2 GeV^-2"))
+        self.assertEqual(quantity("miniboone2010.dsig_dQ2_1p50_2p00").value_text, "5.474 e-40")
+        self.assertTrue(any("10.7%" in n for n in d.notes))
+
+    def test_disagreements_stay_visible(self) -> None:
+        low = quantity("miniboone2010.sigma_Enu_0p40_0p45")
+        mid = quantity("miniboone2010.sigma_Enu_1p00_1p10")
+        self.assertNotEqual(low.value, mid.value)
+
 class Gw150914Tests(unittest.TestCase):
     def test_intervals_are_ninety_percent_and_well_formed(self) -> None:
         for item in QUANTITIES:

@@ -1315,9 +1315,17 @@ Gillon et al., Nature 542, 456–460 (2017), Table 1, print 1-sigma values. Plan
 
 That adds 15 records.
 
+### Particle: MiniBooNE ν_μ CCQE cross sections
+
+Aguilar-Arevalo et al., Phys. Rev. D 81, 092005 (2010), Table X, prints the flux-unfolded CCQE cross section in bins of E_ν^{QE,RFG}. The stored uncertainty is the tabulated total error. The first and last bins are `7.985×10^{-39}` cm^2 (0.40–0.45 GeV, total error `1.997×10^{-39}`) and `1.236×10^{-38}` cm^2 (1.50–2.00 GeV, total error `2.613×10^{-39}`), with twelve bins between them.
+
+Table IX prints dσ/dQ^2_{QE} with a shape error and a 10.7% total normalization error that is noted and not combined. The first and last bins are `7.681×10^{-39}` cm^2/GeV^2 (0.00–0.05 GeV^2) and `5.474×10^{-40}` cm^2/GeV^2 (1.50–2.00 GeV^2).
+
+That adds 31 records.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.150.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.151.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.

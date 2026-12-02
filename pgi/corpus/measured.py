@@ -6088,7 +6088,106 @@ GILLON2017_B19: tuple[Quantity, ...] = (
 )
 
 
-QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19
+_MB_SOURCE = (
+    "A. A. Aguilar-Arevalo et al. (MiniBooNE Collaboration), "
+    "First measurement of the muon neutrino charged current quasielastic double differential cross section, "
+    "Phys. Rev. D 81, 092005 (2010), doi:10.1103/PhysRevD.81.092005, arXiv:1002.2680."
+)
+_MB_EDITION = "Phys. Rev. D 81, 092005 (2010); arXiv:1002.2680"
+_MB_URL = "https://doi.org/10.1103/PhysRevD.81.092005"
+_MB_PDF = "https://arxiv.org/pdf/1002.2680"
+_MB_KEYS = ("miniboone", "neutrino cross section", "ccqe")
+_MB_PHRASES = ("neutrino cross section", "miniboone ccqe")
+_MB_KIND = "uncertainty as printed, level not stated"
+_MB_NORM = "Table IX states: 'The total normalization error is 10.7%.' It is not combined with the tabulated shape error."
+
+
+def _mb_x(lo: str, hi: str, sigma: str, shape: str, total: str, bkgd: str) -> Quantity:
+    key = f"sigma_Enu_{lo.replace('.', 'p')}_{hi.replace('.', 'p')}"
+    return _q(
+        f"miniboone2010.{key}",
+        f"MiniBooNE nu_mu CCQE flux-unfolded cross section in E_nu^{{QE,RFG}} = {lo}-{hi} GeV",
+        f"sigma(E_nu^{{QE,RFG}}={lo}-{hi} GeV)",
+        sigma,
+        total,
+        "cm^2",
+        kind=_MB_KIND,
+        source=_MB_SOURCE,
+        edition=_MB_EDITION,
+        url=_MB_URL,
+        retrieved_from=_MB_PDF,
+        keys=_MB_KEYS,
+        phrases=_MB_PHRASES,
+        notes=(
+            f"Table X prints, in the bin {lo}-{hi} GeV: sigma = {sigma} cm^2, shape error {shape} cm^2, total error {total} cm^2, CCQE-like background {bkgd} cm^2.",
+            "The stored uncertainty is the tabulated total error. The shape error is kept in this note and is not combined again.",
+            "E_nu^{QE,RFG} is the paper's (model-dependent) estimate of the true neutrino energy.",
+        ),
+    )
+
+
+def _mb_ix(lo: str, hi: str, sigma: str, shape: str, bkgd: str) -> Quantity:
+    key = f"dsig_dQ2_{lo.replace('.', 'p')}_{hi.replace('.', 'p')}"
+    return _q(
+        f"miniboone2010.{key}",
+        f"MiniBooNE nu_mu CCQE flux-integrated d(sigma)/dQ^2 in Q^2_QE = {lo}-{hi} GeV^2",
+        f"d(sigma)/dQ^2_QE({lo}-{hi} GeV^2)",
+        sigma,
+        shape,
+        "cm^2 GeV^-2",
+        kind=_MB_KIND,
+        source=_MB_SOURCE,
+        edition=_MB_EDITION,
+        url=_MB_URL,
+        retrieved_from=_MB_PDF,
+        keys=_MB_KEYS,
+        phrases=_MB_PHRASES,
+        notes=(
+            f"Table IX prints, in the bin {lo}-{hi} GeV^2: d(sigma)/dQ^2 = {sigma} cm^2/GeV^2, shape error {shape} cm^2/GeV^2, CCQE-like background {bkgd} cm^2/GeV^2.",
+            "The stored uncertainty is the tabulated shape error.",
+            _MB_NORM,
+        ),
+    )
+
+
+MINIBOONE2010_B19: tuple[Quantity, ...] = (
+    # Table X, flux-unfolded sigma(E). value, shape, total, bkgd.
+    _mb_x("0.40", "0.45", "7.985 e-39", "1.997 e-39", "1.997 e-39", "1.731 e-39"),
+    _mb_x("0.45", "0.50", "8.261 e-39", "1.455 e-39", "1.532 e-39", "1.865 e-39"),
+    _mb_x("0.50", "0.55", "8.809 e-39", "1.169 e-39", "1.330 e-39", "1.951 e-39"),
+    _mb_x("0.55", "0.60", "9.530 e-39", "9.537 e-40", "1.209 e-39", "1.978 e-39"),
+    _mb_x("0.60", "0.65", "1.013 e-38", "7.575 e-40", "1.124 e-39", "1.941 e-39"),
+    _mb_x("0.65", "0.70", "1.071 e-38", "6.000 e-40", "1.089 e-39", "1.878 e-39"),
+    _mb_x("0.70", "0.75", "1.111 e-38", "4.496 e-40", "1.065 e-39", "1.770 e-39"),
+    _mb_x("0.75", "0.80", "1.155 e-38", "3.151 e-40", "1.078 e-39", "1.672 e-39"),
+    _mb_x("0.80", "0.90", "1.202 e-38", "1.954 e-40", "1.129 e-39", "1.528 e-39"),
+    _mb_x("0.90", "1.00", "1.230 e-38", "2.714 e-40", "1.217 e-39", "1.334 e-39"),
+    _mb_x("1.00", "1.10", "1.258 e-38", "4.952 e-40", "1.359 e-39", "1.187 e-39"),
+    _mb_x("1.10", "1.30", "1.258 e-38", "9.122 e-40", "1.662 e-39", "1.005 e-39"),
+    _mb_x("1.30", "1.50", "1.278 e-38", "1.417 e-39", "2.116 e-39", "7.944 e-40"),
+    _mb_x("1.50", "2.00", "1.236 e-38", "1.991 e-39", "2.613 e-39", "4.822 e-40"),
+    # Table IX, d(sigma)/dQ^2. value, shape, bkgd.
+    _mb_ix("0.00", "0.05", "7.681 e-39", "1.493 e-39", "3.876 e-39"),
+    _mb_ix("0.05", "0.10", "1.457 e-38", "1.180 e-39", "3.961 e-39"),
+    _mb_ix("0.10", "0.15", "1.684 e-38", "9.720 e-40", "3.671 e-39"),
+    _mb_ix("0.15", "0.20", "1.703 e-38", "8.216 e-40", "3.064 e-39"),
+    _mb_ix("0.20", "0.25", "1.589 e-38", "5.134 e-40", "2.522 e-39"),
+    _mb_ix("0.25", "0.30", "1.449 e-38", "3.983 e-40", "2.040 e-39"),
+    _mb_ix("0.30", "0.35", "1.329 e-38", "3.386 e-40", "1.633 e-39"),
+    _mb_ix("0.35", "0.40", "1.172 e-38", "2.629 e-40", "1.290 e-39"),
+    _mb_ix("0.40", "0.45", "1.030 e-38", "2.457 e-40", "1.018 e-39"),
+    _mb_ix("0.45", "0.50", "8.852 e-39", "2.975 e-40", "7.874 e-40"),
+    _mb_ix("0.50", "0.60", "7.164 e-39", "3.193 e-40", "5.524 e-40"),
+    _mb_ix("0.60", "0.70", "5.425 e-39", "3.212 e-40", "3.532 e-40"),
+    _mb_ix("0.70", "0.80", "4.032 e-39", "3.442 e-40", "2.302 e-40"),
+    _mb_ix("0.80", "1.00", "2.713 e-39", "2.885 e-40", "1.339 e-40"),
+    _mb_ix("1.00", "1.20", "1.620 e-39", "2.250 e-40", "6.398 e-41"),
+    _mb_ix("1.20", "1.50", "9.915 e-40", "1.407 e-40", "2.466 e-41"),
+    _mb_ix("1.50", "2.00", "5.474 e-40", "2.504 e-41", "3.645 e-42"),
+)
+
+
+QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19
 BOUNDS = BOUNDS + IUPAC_ATOMIC_WEIGHT_INTERVALS + HIGGS_WIDTH_BOUNDS + NULL_BOUNDS + GPA_BOUND + COULOMB_BOUNDS + NULL_B13_BOUNDS + NUFIT_PMNS + COMPASS15_BOUNDS
 
 

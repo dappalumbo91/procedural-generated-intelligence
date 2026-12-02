@@ -1638,3 +1638,16 @@ The exoplanet mass-and-radius gap closes.
 That is 15 records.
 
 `python -m unittest discover -s tests -v` finished 470 tests, 0 failures, about 930.88 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — Particle: MiniBooNE ν_μ CCQE cross sections pgi-0.151.0
+
+Added these records:
+
+- Table X flux-unfolded σ(E_ν^{QE,RFG}) (14);
+- Table IX flux-integrated dσ/dQ^2 (17).
+
+The 10.7% Table IX normalization error is noted and not combined with the shape error. The accelerator neutrino-nucleon cross-section gap closes.
+
+That is 31 records.
+
+`python -m unittest discover -s tests -v` finished 472 tests, 0 failures, about 874.24 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
