@@ -1597,3 +1597,17 @@ The EMC papers were not independently retrieved; that ΔΣ is stored as HERMES p
 That is 34 records.
 
 `python -m unittest discover -s tests -v` finished 464 tests, 0 failures, about 894.55 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — Fluids: U.S. Standard Atmosphere 1976 pgi-0.148.0
+
+Added these records:
+
+- Table 2 / adopted-value constants, including T_0, P_0, g_0, R*, k, N_A, r_0, S, β, γ, and σ from the defining prose (11);
+- Table 10 sea-level properties, including ρ_0 = 1.2250 kg m^{-3} (12);
+- Table 4 tropopause geopotential height 11 km (1).
+
+No tropopause temperature is stored. The U.S. Standard Atmosphere 1976 gap closes.
+
+That is 24 records.
+
+`python -m unittest discover -s tests -v` finished 466 tests, 0 failures, about 925.77 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.

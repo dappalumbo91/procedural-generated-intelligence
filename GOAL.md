@@ -78,7 +78,7 @@ Learned modules, if they are added later, supply intuition and candidate links. 
 
 ## Where the work stands
 
-Rule version `pgi-0.147.0`.
+Rule version `pgi-0.148.0`.
 
 In the kernel now:
 
@@ -219,6 +219,7 @@ The records live in `pgi/corpus/records.py`. Each one has a source. Experimental
 | `sf3_2025.*`, `deboer2017.*`, `prem1981.*` | Solar fusion S-factors, ¹²C(α,γ), PREM | Solar Fusion III: S₁₁(0) `4.09(1 ± 0.015)×10⁻²⁵` MeV b, S₃₄(0) `0.561 ± 0.018 ± 0.022` keV b, S_hep(0) `(8.6 ± 2.6)×10⁻²⁰` keV b, S₁₇(0) `20.5(7)` eV b, S₁,₁₄(0) `1.68 ± 0.14` keV b, and six Table I S(0). deBoer 2017: S(300 keV) `140 ± 21 (MC) +18 −11 (model)` keV b. PREM: a `6371` km, ICB `1221.5`, CMB `3480.0`, Moho `6346.6` km, central density `13.0885` g cm⁻³, M `5.974×10²⁴` kg and I/MR² `0.3308` as constraints. |
 | `kayelaby_sound.*`, `kayelaby_solidsound.*`, `kayelaby_sc.*`, `nrl2023.*` | Sound speeds, superconducting elements, plasma | c (m/s): He gas 0 °C `972.5`, Ar `307.85`, ethanol 25 °C `1145`, Hg `1449`, seawater 20 °C `1521.5`; c_L: Al `6 374`, Cu `4759`, Be `12 890`. T_c (K): Sn `3.72`, Hg(α) `4.154`, In `3.41`, Pb `7.2`, Nb `9.25`, W `0.015`; H_c(0) Sn `30.5` mT. ⟨σv⟩ D–T (cm³/s): 10 keV `1.1×10⁻¹⁶`, 50 keV `8.7×10⁻¹⁶`; solar corona n `10⁹` cm⁻³, T `10²` eV, λ_D `2×10⁻¹` cm (typical). |
 | `pdg2026.alpha_p`, `pdg2026.beta_p`, `hermes2007.*`, `compass2007.*`, `compass2015.delta_sigma`, `punjabi2005.*`, `gayou2002.*`, `puckett2017.*` | Proton spin and structure | PDG 2026: α_p `11.5 ± 0.4`, β_p `2.31 ± 0.29` (10^{-4} fm^3), plus Olmos de León, MacGibbon, and Mornacchi rows. HERMES a0 `0.330` (theo. `0.011`; exp. and evol. in the notes) and the EMC ΔΣ `0.120 ± 0.094 ± 0.138` as HERMES quotes it. COMPASS 2007 a0 `0.35 ± 0.03 ± 0.05`, â0 `0.33 ± 0.03 ± 0.05`, ηΣ `0.30 ± 0.01 ± 0.02`; COMPASS 2015 ΔΣ interval `[0.26, 0.36]`. JLab μ_p G_E^p/G_M^p from Punjabi, Gayou, and Puckett, including Puckett Q^2 `8.537` GeV^2 `0.145 ± 0.175 ± 0.024`. |
+| `uss1976.*` | U.S. Standard Atmosphere 1976 | Adopted: T_0 `288.15` K, P_0 `1.013250×10^5` Pa, g_0 `9.80665` m s^{-2}, R* `8.31432×10^3` N m kmol^{-1} K^{-1}, r_0 `6356.766` km, γ `1.400`, σ `3.65×10^{-10}` m (from the defining prose). Table 10: ρ_0 `1.2250` kg m^{-3}, C_{s,0} `3.40294×10^2` m s^{-1}, M_0 `28.9644` kg kmol^{-1}. Table 4 tropopause geopotential height `11` km. No tropopause temperature is stored; the Standard does not print one as a defined constant. |
 | `gw150914.*` | Measured anchors | GWTC-1, Phys. Rev. X 9, 031040 (2019), Table III, via the GWOSC event API: source-frame `m_1 = 35.6 +4.7 −3.1`, `m_2 = 30.6 +3.0 −4.4`, chirp mass `28.6 +1.7 −1.5`, final mass `63.1 +3.4 −3.0` solar masses, final spin, radiated energy `3.1 ± 0.4` solar-mass c², `χ_eff`, `d_L = 440 +150 −170` Mpc, and `z`. Medians with 90% credible intervals. |
 | `bound.gw170817_speed_of_gravity` | Experimental bound | Abbott et al., ApJL 848, L13 (2017), Eq. (2): `−3 × 10^-15 ≤ (v_GW − v_EM)/v_EM ≤ +7 × 10^-16`, from the 1.74 s delay of GRB 170817A, D = 26 Mpc, and an emission lag between 0 and 10 s. |
 | `open.cosmological_constant` | Open problem | Weinberg, Rev. Mod. Phys. 61, 1 (1989), is the named statement of the mismatch between cutoff-dependent vacuum-energy estimates and the observed cosmological constant. No ratio is stored. A later number has to name its cutoff and its source. |

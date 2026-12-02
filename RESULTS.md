@@ -1291,9 +1291,19 @@ Jefferson Lab recoil-polarization μ_p G_E^p/G_M^p ratios are stored from Punjab
 
 That adds 34 records.
 
+### Fluids: U.S. Standard Atmosphere 1976
+
+NASA-TM-X-74335 (NOAA / NASA / USAF, 1976) Table 2 and the discussion of adopted values print T_0 `288.15` K, P_0 `1.013250×10^5` Pa, g_0 `9.80665` m s^{-2}, R* `8.31432×10^3` N·m/(kmol·K), k `1.380622×10^{-23}` N·m/K, N_A `6.022169×10^{26}` kmol^{-1}, r_0 `6356.766` km, S `110` K, β `1.458×10^{-6}` kg/(s·m·K^{1/2}), and γ `1.400` (Table 2 lists 1.40). The defining prose on p. 4 is used for σ = `3.65×10^{-10}` m.
+
+Table 10 sea-level values include ρ_0 `1.2250` kg m^{-3}, C_{s,0} `3.40294×10^2` m/s, H_{P,0} `8.4345×10^3` m, k_{t,0} `2.5326×10^{-2}` W/(m·K), L_0 `6.6328×10^{-8}` m, V_{m,0} `23.643` m^3/kmol, M_0 `28.9644` kg/kmol, N_0 `2.5470×10^{25}` m^{-3}, V_0 `4.5894×10^2` m/s, η_0 `1.4607×10^{-5}` m^2/s, μ_0 `1.7894×10^{-5}` kg/(m·s), and ν_0 `6.9193×10^9` s^{-1}.
+
+Table 4 prints the tropopause geopotential height as `11` km (first isothermal layer). The Standard does not print a defined tropopause temperature as a Category I or II constant, and none is stored.
+
+That adds 24 records.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.147.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.148.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.

@@ -2206,6 +2206,25 @@ class ProtonSpinB19Tests(unittest.TestCase):
         self.assertNotEqual(olmos.value, pdg.value)
         self.assertLess(quantity("puckett2017.mu_ge_gm_q2_8p537").value, quantity("punjabi2005.mu_ge_gm_q2_0p49").value)
 
+class Uss1976B19Tests(unittest.TestCase):
+    def test_values_as_printed(self) -> None:
+        self.assertEqual(quantity("uss1976.T0").value_text, "288.15")
+        self.assertEqual(quantity("uss1976.P0").value_text, "1.013250 e5")
+        self.assertEqual(quantity("uss1976.g0").value_text, "9.80665")
+        rho = quantity("uss1976.rho0")
+        self.assertEqual(rho.value_text, "1.2250")
+        self.assertEqual(rho.unit, "kg m^-3")
+        self.assertEqual(quantity("uss1976.sigma").value_text, "3.65 e-10")
+        self.assertEqual(quantity("uss1976.gamma").value_text, "1.400")
+        self.assertEqual(quantity("uss1976.tropopause_Hb").value_text, "11")
+        self.assertTrue(any("does not print a defined tropopause temperature" in n for n in quantity("uss1976.tropopause_Hb").notes))
+
+    def test_no_uncertainty_printed(self) -> None:
+        for item in QUANTITIES:
+            if item.id.startswith("uss1976."):
+                self.assertEqual(item.uncertainty_kind, "no uncertainty printed", item.id)
+                self.assertEqual(item.uncertainty_text, "", item.id)
+
 class Gw150914Tests(unittest.TestCase):
     def test_intervals_are_ninety_percent_and_well_formed(self) -> None:
         for item in QUANTITIES:

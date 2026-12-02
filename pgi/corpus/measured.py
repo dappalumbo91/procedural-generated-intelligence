@@ -5779,7 +5779,109 @@ COMPASS15_BOUNDS: tuple[Bound, ...] = (
 )
 
 
-QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19
+_USS_SOURCE = (
+    "U.S. Standard Atmosphere, 1976, NASA-TM-X-74335 / NOAA-S/T 76-1562, "
+    "U.S. Government Printing Office (1976), prepared by NOAA, NASA, and the U.S. Air Force for COESA."
+)
+_USS_EDITION = "U.S. Standard Atmosphere, 1976, NASA-TM-X-74335"
+_USS_URL = "https://ntrs.nasa.gov/citations/19770009539"
+_USS_PDF = "https://ntrs.nasa.gov/api/citations/19770009539/downloads/19770009539.pdf"
+_USS_KEYS = ("us standard atmosphere", "standard atmosphere 1976")
+_USS_PHRASES = ("us standard atmosphere", "standard atmosphere 1976")
+_USS_KIND = "no uncertainty printed"
+_USS_NOTE = "The 1976 Standard prints these as adopted or tabulated values with no uncertainties."
+
+
+def _uss(key: str, name: str, symbol: str, value: str, unit: str, where: str, extra: tuple[str, ...] = (), phrases: tuple[str, ...] = ()) -> Quantity:
+    return _q(
+        f"uss1976.{key}",
+        name,
+        symbol,
+        value,
+        "",
+        unit,
+        kind=_USS_KIND,
+        source=_USS_SOURCE,
+        edition=_USS_EDITION,
+        url=_USS_URL,
+        retrieved_from=_USS_PDF,
+        keys=_USS_KEYS,
+        phrases=_USS_PHRASES + phrases,
+        notes=(f"{where} prints {value}{(' ' + unit) if unit else ''}.",) + extra + (_USS_NOTE,),
+    )
+
+
+USS1976_B19: tuple[Quantity, ...] = (
+    _uss("k", "Boltzmann constant adopted for the U.S. Standard Atmosphere 1976", "k", "1.380622 e-23", "N m K^-1",
+         "Table 2, Category I, and the discussion of adopted values",
+         ("The discussion prints k = 1.380622 x 10^{-23} N·m/K, theoretically equal to R*/N_A and consistent with the carbon-12 scale.",)),
+    _uss("N_A", "Avogadro constant adopted for the U.S. Standard Atmosphere 1976", "N_A", "6.022169 e26", "kmol^-1",
+         "Table 2, Category I, and the discussion of adopted values",
+         ("The discussion prints N_A = 6.022169 x 10^{26} kmol^{-1}, consistent with the carbon-12 scale as cited by Mechtly (1973).",)),
+    _uss("R_star", "universal gas constant adopted for the U.S. Standard Atmosphere 1976", "R*", "8.31432 e3", "N m kmol^-1 K^-1",
+         "Table 2, Category I, and the discussion of adopted values on p. 3",
+         ("The discussion prints R* = 8.31432 x 10^3 N·m/(kmol·K), the value used in the 1962 Standard, consistent with the carbon-12 scale.",)),
+    _uss("g0", "sea-level acceleration of gravity adopted for the U.S. Standard Atmosphere 1976", "g_0", "9.80665", "m s^-2",
+         "Table 2, Category II, and the discussion of adopted values on p. 3",
+         ("The discussion prints g_0 = 9.80665 m/s^2, the value originally adopted by the International Committee on Weights and Measures in 1901 for 45° latitude.",)),
+    _uss("P0", "standard sea-level atmospheric pressure adopted for the U.S. Standard Atmosphere 1976", "P_0", "1.013250 e5", "Pa",
+         "Table 2, Category II, and the discussion of adopted values on p. 3",
+         ("The discussion prints P_0 = 1.013250 x 10^5 Pa (or N/m^2), adopted in 1947 in Resolution 164 of the WMO, corresponding to 0.760 m of mercury.", "Table 10 reprints the sea-level value as 1.01325 x 10^5 N/m^2.",)),
+    _uss("r0", "effective Earth radius adopted for the U.S. Standard Atmosphere 1976", "r_0", "6356.766", "km",
+         "Table 2, Category II, and the discussion of adopted values on p. 4",
+         ("The discussion prints r_0 = 6356.766 km, corresponding to the latitude for which g = 9.80665 m/s^2. Table 2 lists 6.356766 x 10^3 km.",)),
+    _uss("T0", "standard sea-level temperature adopted for the U.S. Standard Atmosphere 1976", "T_0", "288.15", "K",
+         "Table 2, Category II, and the discussion of adopted values on p. 4",
+         ("The discussion prints T_0 = 288.15 K, from ICAO Resolution 192 (1924) of 15 °C as the sea-level temperature and the 1954 Kelvin fixed point 273.16 K.", "Table 10 reprints the sea-level value as 2.8815 x 10^2 K.",)),
+    _uss("S", "Sutherland constant adopted for the U.S. Standard Atmosphere 1976", "S", "110", "K",
+         "Table 2, Category II, and the discussion of adopted values on p. 4",
+         ("The discussion prints S = 110 K (Hilsenrath et al. 1955), a constant in the empirical expression for dynamic viscosity.",)),
+    _uss("beta", "Sutherland viscosity coefficient adopted for the U.S. Standard Atmosphere 1976", "beta", "1.458 e-6", "kg s^-1 m^-1 K^-0.5",
+         "Table 2, Category II, and the discussion of adopted values on p. 4",
+         ("The discussion and Table 2 print beta = 1.458 x 10^{-6} kg/(s·m·K^{1/2}) (Hilsenrath et al. 1955).",)),
+    _uss("gamma", "ratio of specific heats of air adopted for the U.S. Standard Atmosphere 1976", "gamma", "1.400", "",
+         "the discussion of adopted values on p. 4",
+         ("The discussion prints gamma = 1.400, the value adopted by the Aerological Commission of the IMO in Toronto in 1948. Table 2 lists 1.40 (dimensionless).",)),
+    _uss("sigma", "mean effective collision diameter of sea-level dry air adopted for the U.S. Standard Atmosphere 1976", "sigma", "3.65 e-10", "m",
+         "the discussion of adopted values on p. 4",
+         ("The discussion prints sigma (= 3.65 x 10^{-10} m) as the adopted value assumed to apply in a dry, sea-level atmosphere.", "Table 2 lists the same Category II constant; the defining prose is used for the exponent.",)),
+    _uss("Cs0", "sea-level speed of sound, U.S. Standard Atmosphere 1976 Table 10", "C_{s,0}", "3.40294 e2", "m s^-1",
+         "Table 10"),
+    _uss("HP0", "sea-level pressure scale height, U.S. Standard Atmosphere 1976 Table 10", "H_{P,0}", "8.4345 e3", "m",
+         "Table 10"),
+    _uss("kt0", "sea-level thermal conductivity of air, U.S. Standard Atmosphere 1976 Table 10", "k_{t,0}", "2.5326 e-2", "W m^-1 K^-1",
+         "Table 10",
+         ("Table 10 prints the unit as J/(s·m·K) or W/(m·K).",)),
+    _uss("L0", "sea-level mean free path, U.S. Standard Atmosphere 1976 Table 10", "L_0", "6.6328 e-8", "m",
+         "Table 10"),
+    _uss("Vm0", "sea-level molar volume, U.S. Standard Atmosphere 1976 Table 10", "V_{m,0}", "2.3643 e1", "m^3 kmol^-1",
+         "Table 10"),
+    _uss("M0", "sea-level mean molecular weight of dry air, U.S. Standard Atmosphere 1976 Table 10", "M_0", "2.89644 e1", "kg kmol^-1",
+         "Table 10"),
+    _uss("N0", "sea-level number density, U.S. Standard Atmosphere 1976 Table 10", "N_0", "2.5470 e25", "m^-3",
+         "Table 10"),
+    _uss("V0", "sea-level mean particle speed, U.S. Standard Atmosphere 1976 Table 10", "V_0", "4.5894 e2", "m s^-1",
+         "Table 10"),
+    _uss("eta0", "sea-level kinematic viscosity of air, U.S. Standard Atmosphere 1976 Table 10", "eta_0", "1.4607 e-5", "m^2 s^-1",
+         "Table 10",
+         ("Table 10 and Table 11 assign eta the unit m^2/s (kinematic viscosity).",)),
+    _uss("mu0", "sea-level dynamic viscosity of air, U.S. Standard Atmosphere 1976 Table 10", "mu_0", "1.7894 e-5", "kg m^-1 s^-1",
+         "Table 10",
+         ("Table 11 gives the metric unit of mu as N·s/m^2, equivalent to kg/(m·s).",)),
+    _uss("nu0", "sea-level collision frequency, U.S. Standard Atmosphere 1976 Table 10", "nu_0", "6.9193 e9", "s^-1",
+         "Table 10",
+         ("Table 11 gives the metric unit of nu as s^{-1}.",)),
+    _uss("rho0", "sea-level air density, U.S. Standard Atmosphere 1976 Table 10", "rho_0", "1.2250", "kg m^-3",
+         "Table 10",
+         phrases=("sea-level air density",)),
+    _uss("tropopause_Hb", "tropopause geopotential height in the U.S. Standard Atmosphere 1976 temperature-height profile", "H_b (tropopause)", "11", "km",
+         "Table 4, the first isothermal layer (subscript b = 1)",
+         ("Table 4 prints H_b = 11 km and L_{M,b} = 0.0 K/km for the layer beginning at 11 km. The Standard does not print a defined tropopause temperature as a Category I or II constant, and none is stored.",),
+         phrases=("tropopause geopotential height",)),
+)
+
+
+QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19
 BOUNDS = BOUNDS + IUPAC_ATOMIC_WEIGHT_INTERVALS + HIGGS_WIDTH_BOUNDS + NULL_BOUNDS + GPA_BOUND + COULOMB_BOUNDS + NULL_B13_BOUNDS + NUFIT_PMNS + COMPASS15_BOUNDS
 
 
