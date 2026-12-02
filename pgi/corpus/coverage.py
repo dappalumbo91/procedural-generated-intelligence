@@ -45,7 +45,7 @@ _CODATA = {
 _PREFIX: dict[str, str] = {}
 for _domain, _names in {
     "atomic": ("asd512", "rk2002", "blondel2001", "volz1996", "gutterres2002", "young1994", "rafac1999", "patterson2015", "amini2003", "ekstrom1995", "cccbdb_pol", "parthey2010", "huber1998", "knollmann2019", "hubbell1995"),
-    "molecular and chemistry": ("cccbdb", "hh1979", "holsch2019", "codata_key", "crc91", "iupac_pka", "janaf1998", "gurvich1991", "iupac2021", "iapws2024", "shimanouchi1972", "cccbdb_dip", "kayelaby_e0", "kayelaby_ksp", "webbook_comb", "kayelaby_bond"),
+    "molecular and chemistry": ("cccbdb", "hh1979", "holsch2019", "codata_key", "crc91", "iupac_pka", "janaf1998", "gurvich1991", "iupac2021", "iapws2024", "shimanouchi1972", "cccbdb_dip", "kayelaby_e0", "kayelaby_ksp", "webbook_comb", "kayelaby_bond", "kayelaby_solgas", "kayelaby_solsolid"),
     "nuclear": ("ame2020", "ddep", "ensdf", "am2013", "sears1992", "livechart", "mueller2007", "sanchez2006", "nist_iso"),
     "particle": ("atlas2024", "cdf2022", "cms2026", "flag2024", "mulan2013", "ucntau2021", "ucntau2025", "nist_beam2013", "lep2005", "atlas2022", "cms2022", "atlas2023", "atlas2020", "cms2019", "nufit60", "nufit50", "hermes2007", "compass2007", "compass2015", "punjabi2005", "gayou2002", "puckett2017", "miniboone2010", "cmd3_2023"),
     "condensed matter": ("arajs1964", "ioffe", "srm767a", "wu1987", "knowles2017", "migliori2008", "kamm1964", "vallin1964", "nagamatsu2001", "drozdov2015", "nair2008", "ribeiropalau2015", "martin1973", "hpl1972", "nbs1953", "kayelaby_ferro", "danan1968", "myers1951", "nigh1963", "kayelaby_solidsound", "kayelaby_sc", "kayelaby_mp", "kayelaby_cp", "kayelaby_rho", "kayelaby_bp", "kayelaby_exp"),
@@ -166,6 +166,7 @@ HELD: dict[str, tuple[tuple[str, tuple[str, ...]], ...]] = {
         ("electron affinities", ("rk2002.", "blondel2001.")),
     ),
     "molecular and chemistry": (
+        ("Kaye & Laby 3.6.1 mole-fraction solubilities of gases in water and 3.6.2 solubilities of solids in water", ("kayelaby_solgas.", "kayelaby_solsolid.",)),
         ("Kaye & Laby 3.7.2 diatomic bond lengths and dissociation enthalpies, and 3.7.4 polyatomic bond-dissociation enthalpies", ("kayelaby_bond.",)),
         ("dipole moments (CCCBDB), electrode potentials and solubility products (Kaye & Laby), enthalpies of combustion (WebBook)", ("cccbdb_dip.", "kayelaby_e0.", "kayelaby_ksp.", "webbook_comb.",)),
         ("diatomic vibrational and rotational constants (Huber-Herzberg) and water fundamentals (Shimanouchi)", ("hh1979.we_", "hh1979.be_", "shimanouchi1972.",)),
@@ -358,6 +359,8 @@ GAPS: dict[str, tuple[Gap, ...]] = {
         Gap("isotope shifts", ("isotope shift",)),
     ),
     "molecular and chemistry": (
+        Gap("solubilities of solids in water", ("solubility of sodium chloride in water", "solubility of potassium chloride in water",)),
+        Gap("solubilities of gases in water", ("solubility of oxygen in water", "solubility of nitrogen in water", "solubility of carbon dioxide in water",)),
         Gap("bond-dissociation enthalpies", ("bond dissociation enthalpy",)),
         Gap("bond lengths of diatomic molecules from a named table", ("bond length",)),
         Gap("vibrational frequencies and rotational constants", ("vibrational frequency", "rotational constant")),

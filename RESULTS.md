@@ -1395,9 +1395,15 @@ Kaye & Laby 3.7.2 prints, for 24 diatomic bonds, the internuclear separation r_e
 
 Two new gaps, bond lengths of diatomic molecules from a named table and bond-dissociation enthalpies, open and close with this slice. That adds 69 records.
 
+### Molecular and chemistry: solubilities in water (Kaye & Laby)
+
+Kaye & Laby 3.6.1 prints the mole fraction x of gas B dissolved in water at 101.325 kPa partial pressure, with each row scaled by its own power of ten. The board now holds 17 gases at 293.15 K, e.g. O₂ `10⁵·x = 2.501`, N₂ `1.274`, Ar `10⁶·x = 2.748`, CO₂ `10³·x = 0.654`, and HCl `10¹·x = 2.62`, plus O₂, N₂, and CO₂ at 273.15 and 333.15 K. Section 3.6.2 prints solubilities of solids as 100 m_B/m_w; the board now holds 12 at 293.15 K, e.g. NaCl `36.0`, KCl `34.2`, AgNO₃ `218`, Ca(OH)₂ (as CaO) `0.118`, and sucrose `203.9`. Rows with blank or ambiguous column alignment in the archived HTML (Na₂CO₃, Na₂SO₄, KOH, CdSO₄, SrCl₂) and LiCl are not stored. No uncertainty is printed.
+
+Two new gaps, solubilities of gases and of solids in water, open and close with this slice. That adds 35 records.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.163.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.164.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.

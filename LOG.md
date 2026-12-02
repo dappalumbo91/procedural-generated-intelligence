@@ -1786,3 +1786,16 @@ kayelaby.npl.co.uk is retired; the Internet Archive copy is the cited substitute
 That is 69 records.
 
 `python -m unittest discover -s tests -v` finished 508 tests, 0 failures, about 921.94 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — Molecular and chemistry: solubilities in water pgi-0.164.0
+
+Added these records:
+
+- Kaye & Laby 3.6.1 mole-fraction gas solubilities at 293.15 K (17) and for O₂, N₂, CO₂ at 273.15 and 333.15 K (6);
+- Kaye & Laby 3.6.2 solid solubilities at 293.15 K (12).
+
+kayelaby.npl.co.uk is retired; the Internet Archive copy is the cited substitute.
+
+That is 35 records.
+
+`python -m unittest discover -s tests -v` finished 510 tests, 0 failures, about 911.71 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.

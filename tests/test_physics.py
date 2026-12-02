@@ -2414,6 +2414,22 @@ class KayelabyBondB21Tests(unittest.TestCase):
         self.assertNotEqual(quantity("kayelaby_bond.h2_d").id, "cccbdb.h2.d0")
         self.assertNotEqual(quantity("kayelaby_bond.h2_d").value, quantity("kayelaby_bond.d2_d").value)
 
+class KayelabySolubilityB21Tests(unittest.TestCase):
+    def test_values_as_printed(self) -> None:
+        o2 = quantity("kayelaby_solgas.o2_293k")
+        self.assertEqual(o2.value_text, "2.501e-5")
+        self.assertEqual(o2.value, Fraction(2501, 10**8))
+        self.assertTrue(any("10^5 · x(O2) prints 2.501" in n for n in o2.notes))
+        self.assertEqual(quantity("kayelaby_solgas.hcl_293k").value, Fraction(262, 1000))
+        self.assertEqual(quantity("kayelaby_solgas.o2_273k").value_text, "3.949e-5")
+        self.assertEqual(quantity("kayelaby_solsolid.nacl_293k").value_text, "36.0")
+        self.assertEqual(quantity("kayelaby_solsolid.caoh2_293k").value_text, "0.118")
+        ids = {item.id for item in QUANTITIES}
+        self.assertNotIn("kayelaby_solsolid.licl_293k", ids)
+
+    def test_temperature_columns_stay_apart(self) -> None:
+        self.assertNotEqual(quantity("kayelaby_solgas.co2_273k").value, quantity("kayelaby_solgas.co2_333k").value)
+
 class Gw150914Tests(unittest.TestCase):
     def test_intervals_are_ninety_percent_and_well_formed(self) -> None:
         for item in QUANTITIES:

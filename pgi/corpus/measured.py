@@ -6936,7 +6936,98 @@ KAYELABY_BOND_B21: tuple[Quantity, ...] = tuple(
 )
 
 
-QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19 + CMD3_2023_B19 + AUGER2020_B20 + SEARS1992_SCATTERING_B20 + HUBBELL1995_B20 + NIST_ISO_B20 + KAYELABY_RHO_BP_B20 + KAYELABY_EXPANSION_B20 + KAYELABY_BOND_B21
+_KL_361_SOURCE = "Kaye & Laby, Tables of Physical and Chemical Constants, Section 3.6.1 Solubilities of gases in water (National Physical Laboratory, online edition)."
+_KL_361_WB = "https://web.archive.org/web/20170619031801/http://www.kayelaby.npl.co.uk/chemistry/3_6/3_6_1.html"
+_KL_362_SOURCE = "Kaye & Laby, Tables of Physical and Chemical Constants, Section 3.6.2 Solubilities of solids in water (National Physical Laboratory, online edition)."
+_KL_362_WB = "https://web.archive.org/web/20170419071624/http://www.kayelaby.npl.co.uk/chemistry/3_6/3_6_2.html"
+_KL_361_HEAD = "The page says: 'The following are values of the mole fraction x of the gas B contained at equilibrium in H2O(l) at the partial pressure 101.325 kPa of B and at the thermodynamic temperature T.' Each row is headed 10^p · x(B), with columns T/K = 273.15, 283.15, 293.15, 303.15, 313.15, 323.15, 333.15."
+_KL_362_HEAD = "The page says: 'Solubilities are expressed as 100 times the mass ratios m_B/m_w where m_B is the mass of the solute substance B and m_w is the mass of water in the solution saturated with the solid phase s as indicated.' Columns are T/K = 273.15, 283.15, 288.15, 293.15, 313.15, 333.15, 353.15, 373.15."
+
+
+def _gas(key: str, gas: str, label: str, p: int, entry: str, t: str) -> Quantity:
+    value = f"{entry}e-{p}"
+    return _q(
+        f"kayelaby_solgas.{key}_{t.split('.')[0]}k",
+        f"mole-fraction solubility of {gas} in water at {t} K and 101.325 kPa partial pressure (Kaye & Laby 3.6.1)",
+        f"x({label}, {t} K)",
+        value,
+        "",
+        "",
+        kind=_KL_KIND,
+        source=_KL_361_SOURCE,
+        edition=_KL_EDITION,
+        url=_KL_NPL,
+        retrieved_from=_KL_361_WB,
+        keys=("solubility of gases in water", "kaye and laby"),
+        phrases=(f"solubility of {gas} in water", "solubilities of gases in water"),
+        notes=(f"The row headed 10^{p} · x({label}) prints {entry} in the T = {t} K column, so x = {entry} x 10^-{p}.", _KL_361_HEAD, _KL_RETIRED),
+    )
+
+
+def _solid(key: str, name: str, b: str, phase: str, entry: str) -> Quantity:
+    return _q(
+        f"kayelaby_solsolid.{key}_293k",
+        f"solubility of {name} in water at 293.15 K, as 100 m_B/m_w (Kaye & Laby 3.6.2)",
+        f"100 m_B/m_w({b}, 293.15 K)",
+        entry,
+        "",
+        "g per 100 g water",
+        kind=_KL_KIND,
+        source=_KL_362_SOURCE,
+        edition=_KL_EDITION,
+        url=_KL_NPL,
+        retrieved_from=_KL_362_WB,
+        keys=("solubility of solids in water", "kaye and laby"),
+        phrases=(f"solubility of {name} in water", "solubilities of solids in water"),
+        notes=(f"Row: substance B = {b}, solid phase s = {phase}; the T = 293.15 K column prints {entry}.", _KL_362_HEAD, _KL_RETIRED),
+    )
+
+
+_GASES = (
+    ("ar", "argon", "Ar", 6, "2.748"),
+    ("ch4", "methane", "CH4", 5, "2.806"),
+    ("co", "carbon monoxide", "CO", 5, "1.918"),
+    ("co2", "carbon dioxide", "CO2", 3, "0.654"),
+    ("cl2", "chlorine", "Cl2", 3, "1.88"),
+    ("he", "helium", "He", 6, "7.044"),
+    ("h2", "hydrogen", "H2", 5, "1.455"),
+    ("h2s", "hydrogen sulfide", "H2S", 3, "2.07"),
+    ("hcl", "hydrogen chloride", "HCl", 1, "2.62"),
+    ("kr", "krypton", "Kr", 5, "5.041"),
+    ("n2", "nitrogen", "N2", 5, "1.274"),
+    ("no", "nitric oxide", "NO", 5, "3.786"),
+    ("n2o", "nitrous oxide", "N2O", 3, "0.507"),
+    ("ne", "neon", "Ne", 5, "0.840"),
+    ("o2", "oxygen", "O2", 5, "2.501"),
+    ("so2", "sulfur dioxide", "SO2", 2, "2.90"),
+    ("xe", "xenon", "Xe", 4, "0.905"),
+)
+
+KAYELABY_SOLUBILITY_B21: tuple[Quantity, ...] = tuple(
+    _gas(k, g, l, p, e, "293.15") for k, g, l, p, e in _GASES
+) + (
+    _gas("o2", "oxygen", "O2", 5, "3.949", "273.15"),
+    _gas("o2", "oxygen", "O2", 5, "1.586", "333.15"),
+    _gas("n2", "nitrogen", "N2", 5, "1.908", "273.15"),
+    _gas("n2", "nitrogen", "N2", 5, "0.886", "333.15"),
+    _gas("co2", "carbon dioxide", "CO2", 3, "1.377", "273.15"),
+    _gas("co2", "carbon dioxide", "CO2", 3, "0.245", "333.15"),
+    _solid("agno3", "silver nitrate", "AgNO3", "AgNO3", "218"),
+    _solid("bacl2", "barium chloride", "BaCl2", "BaCl2·2H2O", "35.7"),
+    _solid("caoh2", "calcium hydroxide (as CaO)", "CaO", "Ca(OH)2", "0.118"),
+    _solid("cuso4", "copper sulfate", "CuSO4", "CuSO4·5H2O", "20.7"),
+    _solid("hgcl2", "mercury(II) chloride", "HgCl2", "HgCl2", "6.5"),
+    _solid("kbr", "potassium bromide", "KBr", "KBr", "65.2"),
+    _solid("kcl", "potassium chloride", "KCl", "KCl", "34.2"),
+    _solid("ki", "potassium iodide", "KI", "KI", "144"),
+    _solid("kno3", "potassium nitrate", "KNO3", "KNO3", "31.6"),
+    _solid("nh4cl", "ammonium chloride", "NH4Cl", "NH4Cl", "37.2"),
+    _solid("nacl", "sodium chloride", "NaCl", "NaCl", "36.0"),
+    _solid("sucrose", "sucrose", "C12H22O11", "C12H22O11", "203.9"),
+)
+
+
+QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19 + CMD3_2023_B19 + AUGER2020_B20 + SEARS1992_SCATTERING_B20 + HUBBELL1995_B20 + NIST_ISO_B20 + KAYELABY_RHO_BP_B20 + KAYELABY_EXPANSION_B20 + KAYELABY_BOND_B21 + KAYELABY_SOLUBILITY_B21
 BOUNDS = BOUNDS + IUPAC_ATOMIC_WEIGHT_INTERVALS + HIGGS_WIDTH_BOUNDS + NULL_BOUNDS + GPA_BOUND + COULOMB_BOUNDS + NULL_B13_BOUNDS + NUFIT_PMNS + COMPASS15_BOUNDS + AUGER2020_BOUNDS_B20
 
 
