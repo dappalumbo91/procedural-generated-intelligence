@@ -2527,6 +2527,25 @@ class AsdIe2NaBaB22Tests(unittest.TestCase):
         zs = sorted(int(item.name.rsplit("Z = ", 1)[1].rstrip(")")) for item in QUANTITIES if item.id.startswith("asd512.ie2.") and 11 <= int(item.name.rsplit("Z = ", 1)[1].rstrip(")")) <= 56)
         self.assertEqual(zs, list(range(11, 57)))
 
+class KayelabyRefrB22Tests(unittest.TestCase):
+    def test_values_as_printed(self) -> None:
+        he = quantity("kayelaby_refr.helium_589nm")
+        self.assertEqual((he.value_text, he.uncertainty_kind, he.unit), ("1.000 035", "no uncertainty printed", ""))
+        self.assertEqual(quantity("kayelaby_refr.benzene_589nm").value, Fraction(1001762, 10**6))
+        self.assertEqual(quantity("kayelaby_refr.carbon_monoxide_589nm").value_text, "1.000 338")
+        self.assertTrue(any("white light" in note for note in quantity("kayelaby_refr.carbon_monoxide_589nm").notes))
+        co2 = quantity("kayelaby_refr.carbon_dioxide_radio")
+        self.assertEqual((co2.value_text, co2.uncertainty_text, co2.uncertainty_kind), ("494", "1.0", "uncertainty as printed, level not stated"))
+        self.assertEqual(quantity("kayelaby_refr.air_co2_free_radio").uncertainty_text, "0.1")
+        self.assertTrue(any("1.333 kPa" in note for note in quantity("kayelaby_refr.water_vapour_radio").notes))
+
+    def test_twenty_seven_optical_and_eight_radio_rows(self) -> None:
+        ids = [item.id for item in QUANTITIES if item.id.startswith("kayelaby_refr.")]
+        self.assertEqual((len([i for i in ids if i.endswith("_589nm")]), len([i for i in ids if i.endswith("_radio")])), (27, 8))
+
+    def test_the_two_columns_stay_separate(self) -> None:
+        self.assertNotEqual(quantity("kayelaby_refr.nitrogen_589nm").value - 1, quantity("kayelaby_refr.nitrogen_radio").value * Fraction(1, 10**6))
+
 class Gw150914Tests(unittest.TestCase):
     def test_intervals_are_ninety_percent_and_well_formed(self) -> None:
         for item in QUANTITIES:

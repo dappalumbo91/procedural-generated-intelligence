@@ -7406,7 +7406,92 @@ ASD_IE2_NA_BA_B22: tuple[Quantity, ...] = (
 )
 
 
-QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19 + CMD3_2023_B19 + AUGER2020_B20 + SEARS1992_SCATTERING_B20 + HUBBELL1995_B20 + NIST_ISO_B20 + KAYELABY_RHO_BP_B20 + KAYELABY_EXPANSION_B20 + KAYELABY_BOND_B21 + KAYELABY_SOLUBILITY_B21 + KAYELABY_VP_B21 + KAYELABY_ST_B21 + KAYELABY_AIR_B21 + WEBBOOK_ION_B21 + ASD_BA_RN_B22 + ASD_IE2_NA_BA_B22
+_KL_257_SOURCE = "Kaye & Laby, Tables of Physical and Chemical Constants, Section 2.5.7 Refractive index of gases (National Physical Laboratory, online edition; K. P. Birch)."
+_KL_257_WB = "https://web.archive.org/web/20180108033714/http://www.kayelaby.npl.co.uk/general_physics/2_5/2_5_7.html"
+_KL_257_OPT = "The page's 'Refractive indices of gases' table gives the refractive index for the wavelength 589.3 nm (mean of sodium D lines) at a pressure of 101 325 Pa and a temperature of 0 °C, relative to a vacuum."
+_KL_257_RF = "The page's 'Refractive indices of gases at radio frequencies' table says its values are for dry gases at 0 °C, 101.325 kN m-2, and that the quoted uncertainty limits are about 3 sigma (sigma = standard error of the mean). The uncertainty is stored under the label 'uncertainty as printed, level not stated' because the page says 'about'."
+
+
+def _refr(key: str, gas: str, value: str, dagger: bool) -> Quantity:
+    low = gas.lower()
+    return _q(
+        f"kayelaby_refr.{key}",
+        f"refractive index of {low} gas at 589.3 nm, 0 °C and 101 325 Pa (Kaye & Laby 2.5.7)",
+        f"n({low})",
+        value,
+        "",
+        "",
+        kind=_KL_KIND,
+        source=_KL_257_SOURCE,
+        edition=_KL_EDITION,
+        url=_KL_NPL,
+        retrieved_from=_KL_257_WB,
+        keys=("refractive index of gases", "kaye and laby"),
+        phrases=(f"refractive index of {low} gas", "refractive indices of gases"),
+        notes=(f"Printed as {value} in the row for {gas}.", _KL_257_OPT) + (("A dagger marks this value as the value for white light, as the page footnotes the symbol.",) if dagger else ()) + (_KL_RETIRED,),
+    )
+
+
+def _refr_rf(key: str, gas: str, value: str, unc: str, dagger: bool) -> Quantity:
+    low = gas.lower()
+    return _q(
+        f"kayelaby_refr.{key}",
+        f"(n - 1) x 10^6 of {low} at radio frequencies (Kaye & Laby 2.5.7)",
+        f"(n-1)e6({low})",
+        value,
+        unc,
+        "1e-6",
+        kind="uncertainty as printed, level not stated",
+        source=_KL_257_SOURCE,
+        edition=_KL_EDITION,
+        url=_KL_NPL,
+        retrieved_from=_KL_257_WB,
+        keys=("refractive index of gases at radio frequencies", "kaye and laby"),
+        phrases=(f"radio-frequency refractive index of {low}", "refractive indices of gases at radio frequencies"),
+        notes=(f"Printed as {value} ± {unc} in the (n - 1)/10^-6 column of the row for {gas}.", _KL_257_RF) + (("A dagger marks this value as measured at 20 °C and 1.333 kPa (10 mmHg), as the page footnotes the symbol.",) if dagger else ()) + (_KL_RETIRED,),
+    )
+
+
+KAYELABY_REFR_B22: tuple[Quantity, ...] = (
+    _refr("acetone_589nm", "Acetone", "1.001 090", False),
+    _refr("hydrochloric_acid_589nm", "Hydrochloric acid", "1.000 447", False),
+    _refr("air_589nm", "Air", "1.000 292", False),
+    _refr("hydrogen_589nm", "Hydrogen", "1.000 132", False),
+    _refr("ammonia_589nm", "Ammonia", "1.000 376", False),
+    _refr("hydrogen_sulphide_589nm", "Hydrogen sulphide", "1.000 634", False),
+    _refr("argon_589nm", "Argon", "1.000 281", False),
+    _refr("methane_589nm", "Methane", "1.000 444", False),
+    _refr("benzene_589nm", "Benzene", "1.001 762", False),
+    _refr("methyl_alcohol_589nm", "Methyl alcohol", "1.000 586", False),
+    _refr("bromine_589nm", "Bromine", "1.001 132", False),
+    _refr("methyl_ether_589nm", "Methyl ether", "1.000 891", False),
+    _refr("carbon_dioxide_589nm", "Carbon dioxide", "1.000 449", False),
+    _refr("nitric_oxide_589nm", "Nitric oxide", "1.000 297", False),
+    _refr("carbon_disulphide_589nm", "Carbon disulphide", "1.001 481", False),
+    _refr("nitrogen_589nm", "Nitrogen", "1.000 298", False),
+    _refr("carbon_monoxide_589nm", "Carbon monoxide", "1.000 338", True),
+    _refr("nitrous_oxide_589nm", "Nitrous oxide", "1.000 516", False),
+    _refr("chlorine_589nm", "Chlorine", "1.000 773", False),
+    _refr("oxygen_589nm", "Oxygen", "1.000 271", False),
+    _refr("chloroform_589nm", "Chloroform", "1.001 450", False),
+    _refr("pentane_589nm", "Pentane", "1.001 711", False),
+    _refr("ethyl_alcohol_589nm", "Ethyl alcohol", "1.000 878", False),
+    _refr("sulphur_dioxide_589nm", "Sulphur dioxide", "1.000 686", False),
+    _refr("ethyl_ether_589nm", "Ethyl ether", "1.001 533", False),
+    _refr("water_vapour_589nm", "Water vapour", "1.000 256", False),
+    _refr("helium_589nm", "Helium", "1.000 035", False),
+    _refr_rf("air_co2_free_radio", "Air (CO2 free)", "288.15", "0.1", False),
+    _refr_rf("deuterium_radio", "Deuterium", "134.8", "0.3", False),
+    _refr_rf("helium_radio", "Helium", "35.0", "0.2", False),
+    _refr_rf("carbon_dioxide_radio", "Carbon dioxide", "494", "1.0", False),
+    _refr_rf("hydrogen_radio", "Hydrogen", "136.0", "0.2", False),
+    _refr_rf("nitrogen_radio", "Nitrogen", "294.1", "0.1", False),
+    _refr_rf("oxygen_radio", "Oxygen", "266.4", "0.2", False),
+    _refr_rf("water_vapour_radio", "Water vapour", "60.7", "0.1", True),
+)
+
+
+QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19 + CMD3_2023_B19 + AUGER2020_B20 + SEARS1992_SCATTERING_B20 + HUBBELL1995_B20 + NIST_ISO_B20 + KAYELABY_RHO_BP_B20 + KAYELABY_EXPANSION_B20 + KAYELABY_BOND_B21 + KAYELABY_SOLUBILITY_B21 + KAYELABY_VP_B21 + KAYELABY_ST_B21 + KAYELABY_AIR_B21 + WEBBOOK_ION_B21 + ASD_BA_RN_B22 + ASD_IE2_NA_BA_B22 + KAYELABY_REFR_B22
 BOUNDS = BOUNDS + IUPAC_ATOMIC_WEIGHT_INTERVALS + HIGGS_WIDTH_BOUNDS + NULL_BOUNDS + GPA_BOUND + COULOMB_BOUNDS + NULL_B13_BOUNDS + NUFIT_PMNS + COMPASS15_BOUNDS + AUGER2020_BOUNDS_B20
 
 

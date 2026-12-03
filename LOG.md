@@ -1951,3 +1951,16 @@ Added 46 NIST ASD 5.12 second ionization energies, sodium to barium (Z 11–56),
 That is 46 records.
 
 `python -m unittest discover -s tests -v` finished 592 tests, 0 failures, about 845.50 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — Optics: refractive indices of gases pgi-0.184.0
+
+Added these records:
+
+- refractive index of 27 gases at 589.3 nm, 0 °C, 101 325 Pa (27);
+- radio-frequency refractivities (n − 1) × 10⁶ of eight gases with printed uncertainties (8).
+
+kayelaby.npl.co.uk is retired; the Internet Archive copy is the cited substitute.
+
+That is 35 records.
+
+`python -m unittest discover -s tests -v` finished 595 tests, 0 failures, about 816.64 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.

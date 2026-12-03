@@ -51,7 +51,7 @@ for _domain, _names in {
     "condensed matter": ("arajs1964", "ioffe", "srm767a", "wu1987", "knowles2017", "migliori2008", "kamm1964", "vallin1964", "nagamatsu2001", "drozdov2015", "nair2008", "ribeiropalau2015", "martin1973", "hpl1972", "nbs1953", "kayelaby_ferro", "danan1968", "myers1951", "nigh1963", "kayelaby_solidsound", "kayelaby_sc", "kayelaby_mp", "kayelaby_cp", "kayelaby_rho", "kayelaby_bp", "kayelaby_exp"),
     "mechanics": ("grs80", "leaman2015", "liu2024", "iers2010", "iersc04", "wgs84", "ccmgk2", "lemoine2013", "konopliv2013", "williams2014", "chen2015", "prem1981"),
     "electromagnetism": ("igrf14", "nbs1966", "iapwsr897", "williams1971", "matula1979", "desai1984", "nist_tn1512", "kayelaby_mag", "khatiwada2015", "havens1933", "nrl2023"),
-    "optics": ("schott", "iapws1997", "bipm2003", "bipm2025", "malitson1965", "nist_emt", "sivaramakrishnan1956", "turvey1993", "leviton2008", "frey2006"),
+    "optics": ("schott", "iapws1997", "bipm2003", "bipm2025", "malitson1965", "nist_emt", "sivaramakrishnan1956", "turvey1993", "leviton2008", "frey2006", "kayelaby_refr"),
     "fluids": ("webbook", "iapws2014", "wong1986", "greenspan1987", "lemmon2004", "db1998", "jones1984", "berg2012", "teos10", "mills1973", "kayelaby_sound", "uss1976", "kayelaby_st", "kayelaby_air"),
     "thermodynamics and statistical": ("codata2017", "iapws1992", "iapws2011", "its90", "formula", "kayelaby_gamma", "kayelaby_virial", "kayelaby_crit", "kayelaby_latent", "kayelaby_vp"),
     "gravitation": ("cassini", "double_pulsar", "psr_b1913", "gpb", "vlbi", "mercury", "inpop19a", "inpop20a", "inpop21a", "ppn", "g_input", "gw150914", "delva2018", "herrmann2018", "pound1960", "pound1965", "chou2010", "bothwell2022", "ciufolini2016", "williams2004", "hofmann2018", "takamoto2020", "gw170817", "gw190521", "gw190814", "gw190425", "gw200115", "gw230529", "gw231123", "gw250114"),
@@ -146,6 +146,7 @@ HELD: dict[str, tuple[tuple[str, tuple[str, ...]], ...]] = {
         ("microwave permittivities of solid dielectrics (NIST TN 1512)", ("nist_tn1512.",)),
     ),
     "optics": (
+        ("Kaye & Laby 2.5.7 refractive indices of gases at 589.3 nm and at radio frequencies", ("kayelaby_refr.",)),
         ("thermo-optic coefficients of fused silica, Si, and Ge (CHARMS)", ("leviton2008.", "frey2006.")),
         ("NIST ASD reference lines", ("asd512.line.",)),
         ("Schott N-BK7 indices and dispersion", ("schott.",)),
@@ -352,6 +353,7 @@ GAPS: dict[str, tuple[Gap, ...]] = {
         Gap("plasma physics reference values (NRL Plasma Formulary)", ("plasma parameter", "fusion reactivity")),
     ),
     "optics": (
+        Gap("refractive indices of gases other than air", ("refractive index of helium gas", "refractive index of hydrogen gas",)),
         Gap("fused-silica refractive index (Malitson 1965)", ("fused silica",)),
         Gap("refractive index of air (Ciddor 1996 or Edlen)", ("refractive index of air",)),
         Gap("Verdet constants", ("verdet",)),

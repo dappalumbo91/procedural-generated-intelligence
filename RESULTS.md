@@ -1524,9 +1524,15 @@ The ASD ionization-energy query for Na–Ba, ion charge +1 rows, gives 46 second
 
 A new atomic gap, second ionization energies beyond neon, opens and closes with this slice. That adds 46 records.
 
+### Optics: refractive indices of gases (Kaye & Laby)
+
+Kaye & Laby 2.5.7 (Wayback copy of 8 January 2018) prints the refractive index of 27 gases for 589.3 nm at 101 325 Pa and 0 °C (helium `1.000 035`, air `1.000 292`, argon `1.000 281`, benzene `1.001 762`; carbon monoxide's `1.000 338` is marked as the white-light value), and (n − 1) × 10⁶ at radio frequencies for eight dry gases with printed limits (air, CO₂ free, `288.15 ± 0.1`; deuterium `134.8 ± 0.3`; helium `35.0 ± 0.2`; carbon dioxide `494 ± 1.0`; hydrogen `136.0 ± 0.2`; nitrogen `294.1 ± 0.1`; oxygen `266.4 ± 0.2`; water vapour `60.7 ± 0.1`, measured at 20 °C and 1.333 kPa). The page calls those limits 'about 3σ', so they are stored under 'uncertainty as printed, level not stated' with the wording in the note. The optical and radio columns are kept separate.
+
+A new optics gap, refractive indices of gases other than air, opens and closes with this slice. That adds 35 records.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.183.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.184.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside. With L2 read as L2_step, completeness, density of the Hermite span and the spectral theorem for diagonal operators are checked with no premise; what would close each item is stated in GOAL.md. The multiplication-operator form of the spectral theorem and the box's Fourier completeness are checked too.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.
