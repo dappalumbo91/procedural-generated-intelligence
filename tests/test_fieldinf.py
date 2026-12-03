@@ -29,8 +29,9 @@ class DischargeTests(unittest.TestCase):
         shown = run("what is uniform(step_density)")
         self.assertNotIn("translation invariance", shown)
         self.assertNotIn("closedness", shown)
-        for kept in ("Fubini", "Minkowski", "Tonelli"):
-            self.assertIn(kept, shown)
+        for gone in ("Minkowski", "Tonelli", "Fubini", "standing value"):
+            self.assertNotIn(gone, shown)
+        self.assertIn("given the cited Riemann calculus on compact intervals and boxes", shown)
 
 
 class InfiniteModeFockTests(unittest.TestCase):

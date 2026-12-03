@@ -654,4 +654,12 @@ def uniform_theorem(name: str) -> UniformTheorem:
         return DISCHARGE_THEOREMS[name]()
     if name in FOCK_THEOREMS:
         return FOCK_THEOREMS[name]()
+    from pgi.math.exchange import THEOREMS as EXCHANGE_THEOREMS
+
+    if name in EXCHANGE_THEOREMS:
+        return EXCHANGE_THEOREMS[name]()
+    from pgi.math.smeared import THEOREMS as SMEARED_THEOREMS
+
+    if name in SMEARED_THEOREMS:
+        return SMEARED_THEOREMS[name]()
     raise NotExact("this uniform theorem is not in the kernel")

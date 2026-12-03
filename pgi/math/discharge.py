@@ -12,7 +12,8 @@ rationals, so every width beta > 0 now has a checked rate, and closedness is no 
 Translation.  The integral of e^{-(x-c)^2}, as the limit of the integrals of e^{-c^2} sum_{m <= M} (2cx)^m/m! e^{-x^2},
 is e^{-c^2} sqrt(pi) E_M(c^2) after the moments of e^{-x^2}, which tends to sqrt(pi) with error at most
 sqrt(pi) exp_tail(c^2, M).  So translation invariance of the Gaussian integral is checked through the exponential
-series.  That the L2 limit of those partial sums is the pointwise function is still the cited Tonelli step.
+series.  That the integral of the series is the sum of the termwise integrals is checked in pgi.math.exchange
+(series_exchange), on the compact Riemann base cited there.
 """
 
 from __future__ import annotations

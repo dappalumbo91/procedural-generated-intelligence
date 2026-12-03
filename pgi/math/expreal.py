@@ -310,10 +310,10 @@ def coherent_expansion() -> UniformTheorem:
     # |c_{n+1}|^2 / |c_n|^2 = |z|^2 ||phi_n||^2 / ||phi_{n+1}||^2 = 2u / (2(n+1))
     checks.append(_rat_equal(rdiv(mul(K(2), uu), mul(K(2), add(n, K(1)))), rdiv(uu, add(n, K(1))), "|c_{n+1}|^2 = u/(n+1) |c_n|^2, u = |z|^2/2, for symbolic n"))
     checks.append(
-        "b_0 = e^{-a^2/4} e^{i k a/2} integral e^{-y^2 + i k y} dy = sqrt(pi) e^{-a^2/4} e^{i k a/2} e^{-k^2/4}, the last factor the Fourier transform of the Gaussian;"
+        "b_0 = e^{-a^2/4} e^{i k a/2} integral e^{-y^2 + i k y} dy = sqrt(pi) e^{-a^2/4} e^{i k a/2} e^{-k^2/4}, the last factor the Fourier transform of the Gaussian (checked termwise in pgi.math.exchange, gauss_fourier);"
         " so |b_0|^2 = pi e^{-u}, |c_n|^2 = sqrt(pi) e^{-u} u^n/n! and sum_{n <= N} |c_n|^2 = sqrt(pi) e^{-u} E_N(u)"
     )
-    checks.append("|f_z|^2 = e^{-(x-a)^2}, so ||f_z||^2 = sqrt(pi) after the translation x -> x + a")
+    checks.append("|f_z|^2 = e^{-(x-a)^2}, so ||f_z||^2 = sqrt(pi) after the translation x -> x + a (gauss_translation in pgi.math.discharge)")
     checks.append(
         "||f_z - P_N f_z||^2 = sqrt(pi) e^{-u} (exp(u) - E_N(u)) <= sqrt(pi) (exp(u) - E_N(u)) <= 2 sqrt(pi) u^{N+1}/(N+1)!, using exp(-u) <= 1 from exp_positive and exp_add, and exp_cauchy"
     )

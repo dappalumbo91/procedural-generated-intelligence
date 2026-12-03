@@ -19,8 +19,9 @@ Shift.  e^{-beta (x-a)^2/2} = e^{-beta a^2/2} sum_m (beta a)^m/m! x^m e^{-beta x
 which exp_cauchy bounds by 2 sqrt(pi/beta) u^{M+1}/(M+1)!.  Composing with the width series gives a checked
 modulus for shifted Gaussians with 0 < beta < 2.
 
-The double-sum form of ||f - S_M||^2 exchanges an absolutely convergent series with the integral (Tonelli);
-that exchange is cited, as is translation invariance in expreal.  Every inequality between the explicit
+The double-sum form of ||f - S_M||^2 exchanges an absolutely convergent series with the integral; that exchange is
+checked by a Gaussian envelope in pgi.math.exchange (series_exchange), on the compact Riemann base cited there, and
+translation invariance is checked in pgi.math.discharge.  Every inequality between the explicit
 quantities is checked, and the exact squared distance is compared with the bound at sample widths through the
 continuum kernel's mixed-width inner products.
 """
@@ -132,7 +133,7 @@ def width_series() -> UniformTheorem:
     hyp = sub(mul(sub(K(1), h), S), sub(K(1), P))
     checks.append(_poly_zero(sub(step, hyp), "geometric step: (1 - h) sum_{j <= L} h^j = 1 - h^{L+1}, so sum_{l >= L} t_l <= t_L/(1 - h) = 2 t_L/(1 - rho)"))
     checks.append(
-        "||f - S_M||^2 = sum_{m, m' > M} d_m d_m' M_{2k+2m+2m'} (Tonelli, cited) <= sum_{l >= 2M+2} (|delta|/2)^l (2^l/l!) (2k+2l-1)!!/2^{k+l} sqrt(pi), by binomial_exp at a = b = 1"
+        "||f - S_M||^2 = sum_{m, m' > M} d_m d_m' M_{2k+2m+2m'} (series_exchange) <= sum_{l >= 2M+2} (|delta|/2)^l (2^l/l!) (2k+2l-1)!!/2^{k+l} sqrt(pi), by binomial_exp at a = b = 1"
     )
     samples = 0
     for beta in (_q(1, 2), _q(3, 2), _q(7, 4), _q(1, 5)):
@@ -188,7 +189,7 @@ def shift_series() -> UniformTheorem:
         )
     )
     checks.append(
-        "||f - S_M||^2 <= sqrt(pi/beta) e^{-u} sum_{l >= M+1} u^l/l! <= 2 sqrt(pi/beta) u^{M+1}/(M+1)! by exp_cauchy and e^{-u} <= 1; Tonelli cited"
+        "||f - S_M||^2 <= sqrt(pi/beta) e^{-u} sum_{l >= M+1} u^l/l! <= 2 sqrt(pi/beta) u^{M+1}/(M+1)! by exp_cauchy and e^{-u} <= 1; the exchange with the integral is series_exchange"
     )
     from pgi.math.continuum import val_is_zero
 

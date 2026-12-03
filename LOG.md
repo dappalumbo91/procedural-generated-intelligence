@@ -1880,3 +1880,9 @@ A full audit pass on logic, functions and data. Fixed: the exponential enclosure
 Narrow Gaussians now have a certified rate through repeated width series about 3 beta/4, and translation invariance of the Gaussian integral is checked through the exponential series; both are off the cited list. Fock space over infinitely many integer-labelled modes is added with rational coefficients: [a_k, a_j^dagger] = delta_kj for symbolic k and j, omega_k = sqrt(k^2 + m^2) as a bisection real, and H = sum omega_k a_k^dagger a_k on finite-particle vectors. The box's Fourier completeness is cited; the local field and infinite volume are not built. MAX_MODES is unchanged.
 
 `python -m unittest discover -s tests -v` finished 544 tests, 0 failures, about 906.59 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — The Gaussian integral, series exchanges and the smeared field pgi-0.173.0
+
+The Gaussian integral sqrt(pi) is checked with the kernel's Machin pi through the arctangent integral and Laplace's function. Tonelli and Fubini are checked for the series and integrands actually used, by Gaussian envelopes with exact (R, N) certificates, Minkowski's integral inequality is replaced by a mixed-difference bound, and the Fourier transform of the Gaussian is checked termwise. The compact Riemann calculus and L2_step = L2(R) stay cited. The field smeared against step functions is built over all modes on finite-particle vectors. None of the four is closed.
+
+`python -m unittest discover -s tests -v` finished 551 tests, 0 failures, about 939.97 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
