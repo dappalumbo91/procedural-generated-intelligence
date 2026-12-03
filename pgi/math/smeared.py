@@ -14,7 +14,7 @@ finitely many occupied modes, and sum_k a_k^dagger a_k = N) and ||a^dagger(h) v|
 for every K' > K.  So phi(f) v is defined in the completed Fock space for every finite-particle v, and
 [phi(f), phi(g)] = sum_k (conj(alpha_k) beta_k - alpha_k conj(beta_k)), an absolutely convergent c-number.
 
-Cited or not built: completeness of the Fourier basis in L2 of the box (only needed to say the e_k span L2 of the box;
+Checked in pgi.math.boxfourier, or not built: completeness of the Fourier basis in L2 of the box (to say the e_k span L2 of the box;
 the bounds above do not use it); the unsmeared phi(x), which is only a distribution; and the infinite-volume limit.
 References: Reed and Simon II, X.7; Glimm and Jaffe, ch. 6.
 """
@@ -158,7 +158,7 @@ def smeared_field() -> UniformTheorem:
         "f, g rational step functions on the box, m > 0: phi(f) is a norm-convergent series over all integer modes on every finite-particle vector,"
         " ||(phi(f) - phi_K(f)) v||^2 <= 2 (2N + 1) S^2 ||v||^2/(3 K^2), and [phi(f), phi(g)] is an absolutely convergent c-number",
         tuple(checks),
-        premise="the cited completeness of the Fourier basis in L2 of the box; the unsmeared phi(x) and the infinite-volume limit are not built",
+        premise=_box_premise("the unsmeared phi(x) and the infinite-volume limit are not built"),
     )
     _THEOREMS["smeared_field"] = theorem
     return theorem
@@ -171,3 +171,10 @@ def sub_r(a, b):
 
 
 THEOREMS = {"smeared_field": smeared_field}
+
+
+def _box_premise(tail: str) -> str:
+    from pgi.math.boxfourier import box_completeness
+
+    box_completeness()
+    return "the box only (Fourier completeness checked in pgi.math.boxfourier); " + tail

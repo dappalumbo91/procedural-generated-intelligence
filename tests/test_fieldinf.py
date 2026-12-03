@@ -49,7 +49,7 @@ class InfiniteModeFockTests(unittest.TestCase):
     def test_omega_enclosure(self) -> None:
         self.assertTrue(run("what is omegaenclose(3, 4, 40)").startswith("interval("))
         self.assertEqual(run("what is omegaenclose(1, -1, 4)"), "open(a mass must be a nonnegative rational)")
-        self.assertIn("given the cited completeness of the Fourier basis", run("what is uniform(free_hamiltonian)"))
+        self.assertIn("given the box only (Fourier completeness checked in pgi.math.boxfourier)", run("what is uniform(free_hamiltonian)"))
 
 
 if __name__ == "__main__":

@@ -1917,3 +1917,9 @@ The compact Riemann calculus is checked for the integrands the kernel uses, so t
 Coulomb's radial operators are checked to have no eigenvalues in (0, oo), for every l, by an energy identity and Gronwall, and every E >= 0 is checked to be in the essential spectrum by orthogonal Weyl sequences. Self-adjointness, regularity of eigenfunctions, sigma_ess in [0, oo) and absolute continuity stay cited. None of the four is closed.
 
 `python -m unittest discover -s tests -v` finished 578 tests, 0 failures, about 1133.81 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — Multiplication operators, the Fourier unitary, and the box's Fourier completeness pgi-0.179.0
+
+The spectral theorem is checked in multiplication-operator form on L2_step for real step and locally Lipschitz multipliers, with the Fourier transform as the unitary sum (-i)^n P_n, the momentum's spectrum R and the free Hamiltonian's spectrum [0, oo) without eigenvalues. Completeness of the Fourier basis of the periodic box is checked through Fejer's kernel, so the free field's box premise no longer cites it. The infinite-volume limit is not built. None of the four is marked closed.
+
+`python -m unittest discover -s tests -v` finished 582 tests, 0 failures, about 935.16 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.

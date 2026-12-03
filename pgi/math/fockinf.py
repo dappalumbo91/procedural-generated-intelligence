@@ -14,7 +14,7 @@ mode n has momentum k = n and omega_k = sqrt(k^2 + m^2) for rational m >= 0.  om
 interval [lo, hi] with lo^2 <= k^2 + m^2 <= hi^2 halves at every step, which is its Cauchy modulus.  H = sum_k omega_k
 a_k^dagger a_k acts on finite-particle vectors by H |n> = (sum_k n_k omega_k) |n>, a finite sum.
 
-Cited, not checked: completeness of the Fourier basis in L2 of the box (Riesz-Fischer for Fourier series); that the
+Checked in pgi.math.boxfourier: completeness of the Fourier basis in L2 of the box.  Not built here: that the
 local field phi(x) = sum_k (2 omega_k l)^{-1/2} (a_k e^{ikx} + a_k^dagger e^{-ikx}) is an operator-valued distribution,
 which is not built here (smeared fields with finitely many modes act on finite-particle vectors); and the continuum
 limit l -> infinity.  References: Reed and Simon II, X.7 (Fock space and the free field); Glimm and Jaffe, ch. 6.
@@ -180,10 +180,17 @@ def free_hamiltonian() -> UniformTheorem:
         "free_hamiltonian",
         "H = sum_k omega_k a_k^dagger a_k, omega_k = sqrt(k^2 + m^2): H |n> = (sum_k n_k omega_k) |n>, [H, a_k^dagger] = omega_k a_k^dagger, on finite-particle vectors over infinitely many modes",
         tuple(checks),
-        premise="the cited completeness of the Fourier basis in L2 of the box; the local field as a distribution and the infinite-volume limit are not built",
+        premise=_box_premise("the infinite-volume limit is not built"),
     )
     _THEOREMS["free_hamiltonian"] = theorem
     return theorem
 
 
 THEOREMS = {"fock_ccr": fock_ccr, "free_hamiltonian": free_hamiltonian}
+
+
+def _box_premise(tail: str) -> str:
+    from pgi.math.boxfourier import box_completeness
+
+    box_completeness()
+    return "the box only (Fourier completeness checked in pgi.math.boxfourier); " + tail

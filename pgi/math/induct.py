@@ -684,4 +684,11 @@ def uniform_theorem(name: str) -> UniformTheorem:
 
     if name in COULOMB_PT_THEOREMS:
         return COULOMB_PT_THEOREMS[name]()
+    from pgi.math.boxfourier import THEOREMS as BOX_FOURIER_THEOREMS
+    from pgi.math.multop import THEOREMS as MULTOP_THEOREMS
+
+    if name in MULTOP_THEOREMS:
+        return MULTOP_THEOREMS[name]()
+    if name in BOX_FOURIER_THEOREMS:
+        return BOX_FOURIER_THEOREMS[name]()
     raise NotExact("this uniform theorem is not in the kernel")
