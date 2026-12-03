@@ -1512,9 +1512,15 @@ Fock space is built over the Hermite basis of L2_step(R), which the Fourier unit
 
 Lebesgue outer measure is the infimum of sums of lengths of rational open covers; countable subadditivity uses sum eps 2^{-n} <= eps (checked), and m*([a, b]) = b - a uses Heine-Borel by bisection (width (b - a) 2^{-n}) and the length of a finite cover (checked). Intervals are Caratheodory-measurable because a cover interval splits at a point into pieces whose lengths add (checked); the measurable sets form a sigma-algebra with m countably additive, and nondecreasing right-continuous F give Lebesgue-Stieltjes measures, with every positive functional on C[a, b] an integral against one. The integral obeys monotone convergence, Fatou and dominated convergence (the Fatou rearrangement is checked) and agrees with the midpoint Riemann integral on Lipschitz integrands. L2 of a.e. classes is complete (Riesz-Fischer with 2^{-k} subsequences) and rational step functions are dense, so the inclusion of step functions, which preserves inner products exactly, extends to an isometric isomorphism L2_step = Lebesgue L2(R). The measure-theoretic steps are classical proofs written into the theorem checks, with their algebra checked; outer measures are not computed.
 
+### Atomic: first ionization energies Ba–Rn (NIST ASD 5.12)
+
+The ASD ionization-energy query for Ba–Rn, neutral rows, gives 31 energies in eV with the per-row uncertainty the ASD prints (label 'uncertainty as printed, level not stated'): Ba I `5.2116646 ± 0.0000012`, La I `5.5769 ± 0.0006`, Eu I `5.670385 ± 0.000005`, Yb I `6.254160 ± 0.000012`, Au I `9.225554 ± 0.000004`, Hg I `10.437504 ± 0.000006`, Pb I `7.4166799 ± 0.0000006`, and so on to Rn I `10.74850` with no uncertainty printed. Pr I is printed in square brackets, which the ASD help says marks an interpolated or semi-empirical energy; that is recorded in the note. Values are the eV output as served (the ASD combines the CODATA conversion uncertainty in quadrature and rounds). The existing first-ionization-energy count test now expects 86.
+
+A new atomic gap, first ionization energies of the lanthanides and the 5d and 6p elements, opens and closes with this slice. That adds 31 records.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.181.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.182.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside. With L2 read as L2_step, completeness, density of the Hermite span and the spectral theorem for diagonal operators are checked with no premise; what would close each item is stated in GOAL.md. The multiplication-operator form of the spectral theorem and the box's Fourier completeness are checked too.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.

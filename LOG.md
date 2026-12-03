@@ -1935,3 +1935,11 @@ The free scalar field of mass m > 0 is built in infinite volume in one space dim
 Lebesgue measure and the Lebesgue integral on R are built, with monotone and dominated convergence, Lebesgue-Stieltjes measures, and L2 of a.e. classes; L2_step is shown isometrically isomorphic to Lebesgue L2(R), so that identification is no longer cited. The measure-theoretic steps are classical proofs with their algebra checked. None of the four is marked closed.
 
 `python -m unittest discover -s tests -v` finished 586 tests, 0 failures, about 851.52 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — Atomic: first ionization energies Ba–Rn pgi-0.182.0
+
+Added 31 NIST ASD 5.12 first ionization energies, barium to radon (Z 56–86), as served 2026-12-02. Uncertainties are the ASD column as printed; Pr I is bracketed and Rn I has a blank uncertainty, both noted on the records. The first-ionization-energy count test moved from 55 to 86.
+
+That is 31 records.
+
+`python -m unittest discover -s tests -v` finished 589 tests, 0 failures, about 832.29 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.

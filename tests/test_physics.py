@@ -444,7 +444,7 @@ class AsdIonizationTests(unittest.TestCase):
             self.assertNotIn("parentheses", " ".join(item.notes))
         self.assertEqual(quantity("asd512.ie.ca").uncertainty, Fraction(5, 10**10))
         self.assertEqual(quantity("asd512.ie.fe").value_text, "7.9024681")
-        self.assertEqual(len([item for item in QUANTITIES if item.id.startswith("asd512.ie.")]), 55)  # H-Kr, plus Rb-Cs from the Rb-Cs query
+        self.assertEqual(len([item for item in QUANTITIES if item.id.startswith("asd512.ie.")]), 86)  # H-Kr, Rb-Cs, and Ba-Rn from their queries
 
     def test_an_ask_links_the_row(self) -> None:
         session = unfold(Request(ask="what is the ionization energy of neon", seed=1))
@@ -2487,6 +2487,25 @@ class WebbookIonB21Tests(unittest.TestCase):
 
     def test_affinity_and_basicity_kept_apart(self) -> None:
         self.assertNotEqual(quantity("webbook_ion.nh3_pa").value, quantity("webbook_ion.nh3_gb").value)
+
+class AsdBaRnB22Tests(unittest.TestCase):
+    def test_values_as_printed(self) -> None:
+        ba = quantity("asd512.ie.ba")
+        self.assertEqual((ba.value_text, ba.uncertainty_text, ba.unit), ("5.2116646", "0.0000012", "eV"))
+        self.assertEqual(quantity("asd512.ie.pb").value_text, "7.4166799")
+        self.assertEqual(quantity("asd512.ie.pt").uncertainty_text, "0.00010")
+        self.assertEqual(quantity("asd512.ie.au").value, Fraction(9225554, 10**6))
+
+    def test_bracketed_and_blank_rows_say_so(self) -> None:
+        pr = quantity("asd512.ie.pr")
+        self.assertEqual(pr.value_text, "5.4702")
+        self.assertTrue(any("square brackets" in note for note in pr.notes))
+        rn = quantity("asd512.ie.rn")
+        self.assertEqual((rn.value_text, rn.uncertainty_text, rn.uncertainty_kind), ("10.74850", "", "no uncertainty printed"))
+
+    def test_thirty_one_neutral_atoms_barium_to_radon(self) -> None:
+        ids = [item.id for item in QUANTITIES if item.id.startswith("asd512.ie.") and item.name.startswith("first ionization") and 56 <= int(item.name.rsplit("Z = ", 1)[1].rstrip(")")) <= 86]
+        self.assertEqual(len(ids), 31)
 
 class Gw150914Tests(unittest.TestCase):
     def test_intervals_are_ninety_percent_and_well_formed(self) -> None:

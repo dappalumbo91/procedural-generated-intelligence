@@ -156,6 +156,7 @@ HELD: dict[str, tuple[tuple[str, tuple[str, ...]], ...]] = {
         ("Verdet constants of fused silica and water", ("sivaramakrishnan1956.", "turvey1993.")),
     ),
     "atomic": (
+        ("NIST first ionization energies Ba-Rn (ASD 5.12; barium, the lanthanides, and the 5d and 6p elements)", ("asd512.ie.ba", "asd512.ie.la", "asd512.ie.ce", "asd512.ie.pr", "asd512.ie.nd", "asd512.ie.pm", "asd512.ie.sm", "asd512.ie.eu", "asd512.ie.gd", "asd512.ie.tb", "asd512.ie.dy", "asd512.ie.ho", "asd512.ie.er", "asd512.ie.tm", "asd512.ie.yb", "asd512.ie.lu", "asd512.ie.hf", "asd512.ie.ta", "asd512.ie.w", "asd512.ie.re", "asd512.ie.os", "asd512.ie.ir", "asd512.ie.pt", "asd512.ie.au", "asd512.ie.hg", "asd512.ie.tl", "asd512.ie.pb", "asd512.ie.bi", "asd512.ie.po", "asd512.ie.at", "asd512.ie.rn",)),
         ("Hubbell-Seltzer (NIST SRD 126) mu/rho and mu_en/rho for Pb, Al, Cu, graphite, and water at 0.01, 0.1, 1, and 10 MeV", ("hubbell1995.",)),
         ("NIST first ionization energies Rb-Cs", ("asd512.ie.rb", "asd512.ie.sr", "asd512.ie.y", "asd512.ie.zr", "asd512.ie.nb", "asd512.ie.mo", "asd512.ie.tc", "asd512.ie.ru", "asd512.ie.rh", "asd512.ie.pd", "asd512.ie.ag", "asd512.ie.cd", "asd512.ie.in", "asd512.ie.sn", "asd512.ie.sb", "asd512.ie.te", "asd512.ie.i", "asd512.ie.xe", "asd512.ie.cs",)),
         ("isotope shifts (H-D 1S-2S, Ca+ 729 nm)", ("parthey2010.", "huber1998.", "knollmann2019.",)),
@@ -357,6 +358,7 @@ GAPS: dict[str, tuple[Gap, ...]] = {
         Gap("the rest of the CIPM frequency list", ("ca40+", "hg199", "in115+")),
     ),
     "atomic": (
+        Gap("first ionization energies of the lanthanides and the 5d and 6p elements", ("ionization energy of barium", "ionization energy of lead", "ionization energy of radon",)),
         Gap("X-ray and gamma-ray mass attenuation coefficients", ("mass attenuation coefficient",)),
         Gap("excited-state lifetimes and oscillator strengths", ("oscillator strength", "excited-state lifetime")),
         Gap("static polarizabilities", ("polarizability",)),
