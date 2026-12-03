@@ -1964,3 +1964,13 @@ kayelaby.npl.co.uk is retired; the Internet Archive copy is the cited substitute
 That is 35 records.
 
 `python -m unittest discover -s tests -v` finished 595 tests, 0 failures, about 816.64 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — Thermodynamics: standard molar heat capacities of gases pgi-0.185.0
+
+Added 32 Kaye & Laby 3.10.3 C°p,m/R values at 298.15 K (Barin 1989), one per gas, as printed.
+
+kayelaby.npl.co.uk is retired; the Internet Archive copy is the cited substitute.
+
+That is 32 records.
+
+`python -m unittest discover -s tests -v` finished 597 tests, 0 failures, about 977.15 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.

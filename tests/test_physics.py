@@ -2546,6 +2546,20 @@ class KayelabyRefrB22Tests(unittest.TestCase):
     def test_the_two_columns_stay_separate(self) -> None:
         self.assertNotEqual(quantity("kayelaby_refr.nitrogen_589nm").value - 1, quantity("kayelaby_refr.nitrogen_radio").value * Fraction(1, 10**6))
 
+class KayelabyCpgB22Tests(unittest.TestCase):
+    def test_values_as_printed(self) -> None:
+        ar = quantity("kayelaby_cpg.ar_298k")
+        self.assertEqual((ar.value_text, ar.uncertainty_kind, ar.unit), ("2.500", "no uncertainty printed", ""))
+        self.assertEqual(quantity("kayelaby_cpg.c3h8_298k").value, Fraction(8875, 1000))
+        self.assertEqual(quantity("kayelaby_cpg.ch3_ch2_2ch3_298k").value_text, "11.819")
+        self.assertEqual(quantity("kayelaby_cpg.so3_298k").value_text, "6.098")
+        self.assertEqual(quantity("kayelaby_cpg.h2o_298k").value_text, "4.040")
+
+    def test_thirty_two_gases_at_298_15_k(self) -> None:
+        ids = [item.id for item in QUANTITIES if item.id.startswith("kayelaby_cpg.")]
+        self.assertEqual(len(ids), 32)
+        self.assertTrue(all(i.endswith("_298k") for i in ids))
+
 class Gw150914Tests(unittest.TestCase):
     def test_intervals_are_ninety_percent_and_well_formed(self) -> None:
         for item in QUANTITIES:

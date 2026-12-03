@@ -1530,9 +1530,15 @@ Kaye & Laby 2.5.7 (Wayback copy of 8 January 2018) prints the refractive index o
 
 A new optics gap, refractive indices of gases other than air, opens and closes with this slice. That adds 35 records.
 
+### Thermodynamics: standard molar heat capacities of gases (Kaye & Laby)
+
+Kaye & Laby 3.10.3 (Wayback copy of 8 January 2018; values from I. Barin 1989) prints C°p,m(T)/R for 32 gases at 298.15, 400, 600, 800, 1000, and 1200 K. This slice stores the 298.15 K row only (Ar `2.500`, H₂ `3.468`, N₂ `3.503`, O₂ `3.533`, CO₂ `4.466`, H₂O `4.040`, CH₄ `4.287`, C₃H₈ `8.875`, SO₃ `6.098`, and the rest), as printed, with no uncertainty printed. Species are named by the formula the page prints; the other temperatures and the printed molar masses are not stored.
+
+A new thermodynamics gap, standard molar heat capacities of gases, opens and closes with this slice. That adds 32 records.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.184.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.185.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside. With L2 read as L2_step, completeness, density of the Hermite span and the spectral theorem for diagonal operators are checked with no premise; what would close each item is stated in GOAL.md. The multiplication-operator form of the spectral theorem and the box's Fourier completeness are checked too.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.

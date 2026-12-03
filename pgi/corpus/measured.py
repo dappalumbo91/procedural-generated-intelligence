@@ -7491,7 +7491,67 @@ KAYELABY_REFR_B22: tuple[Quantity, ...] = (
 )
 
 
-QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19 + CMD3_2023_B19 + AUGER2020_B20 + SEARS1992_SCATTERING_B20 + HUBBELL1995_B20 + NIST_ISO_B20 + KAYELABY_RHO_BP_B20 + KAYELABY_EXPANSION_B20 + KAYELABY_BOND_B21 + KAYELABY_SOLUBILITY_B21 + KAYELABY_VP_B21 + KAYELABY_ST_B21 + KAYELABY_AIR_B21 + WEBBOOK_ION_B21 + ASD_BA_RN_B22 + ASD_IE2_NA_BA_B22 + KAYELABY_REFR_B22
+_KL_3103_SOURCE = "Kaye & Laby, Tables of Physical and Chemical Constants, Section 3.10.3 Standard molar heat capacities of some gases (National Physical Laboratory, online edition; M. L. McGlashan)."
+_KL_3103_WB = "https://web.archive.org/web/20180108015939/http://www.kayelaby.npl.co.uk/chemistry/3_10/3_10_3.html"
+_KL_3103_NOTE = "The page says the standard molar heat capacities C°p,m at constant pressure are given for gaseous substances at several temperatures T, that the values were taken from I. Barin (1989) Thermochemical Data of Pure Substances, Parts I and II, VCH, Weinheim, and that R = 8.314 51 J K-1 mol-1. Only the 298.15 K row is stored here; the rows at 400, 600, 800, 1000, and 1200 K are not stored, and the molar masses the table prints are not stored."
+
+
+def _cpg(key: str, formula: str, value: str) -> Quantity:
+    return _q(
+        f"kayelaby_cpg.{key}",
+        f"standard molar heat capacity C°p,m/R of {formula} gas at 298.15 K (Kaye & Laby 3.10.3)",
+        f"Cp,m({formula}, 298.15 K)/R",
+        value,
+        "",
+        "",
+        kind=_KL_KIND,
+        source=_KL_3103_SOURCE,
+        edition=_KL_EDITION,
+        url=_KL_NPL,
+        retrieved_from=_KL_3103_WB,
+        keys=("molar heat capacity of gases", "kaye and laby"),
+        phrases=(f"molar heat capacity of {formula} gas", "standard molar heat capacities of gases"),
+        notes=(f"Printed as {value} in the 298.15 K row under the column headed {formula}; the table prints C°p,m(T)/R, a pure number, with no uncertainty.", _KL_3103_NOTE, _KL_RETIRED),
+    )
+
+
+KAYELABY_CPG_B22: tuple[Quantity, ...] = (
+    _cpg("ar_298k", "Ar", "2.500"),
+    _cpg("br2_298k", "Br2", "4.335"),
+    _cpg("ccl4_298k", "CCl4", "10.031"),
+    _cpg("ch4_298k", "CH4", "4.287"),
+    _cpg("c2h2_298k", "C2H2", "5.299"),
+    _cpg("c2h4_298k", "C2H4", "5.159"),
+    _cpg("c2h6_298k", "C2H6", "6.319"),
+    _cpg("c3h8_298k", "C3H8", "8.875"),
+    _cpg("ch3_ch2_2ch3_298k", "CH3(CH2)2CH3", "11.819"),
+    _cpg("c6h6_298k", "C6H6", "9.926"),
+    _cpg("chcl3_298k", "CHCl3", "7.915"),
+    _cpg("ch3oh_298k", "CH3OH", "5.269"),
+    _cpg("c2h5oh_298k", "C2H5OH", "7.863"),
+    _cpg("ch3coch3_298k", "CH3COCH3", "8.822"),
+    _cpg("c2h5_2o_298k", "(C2H5)2O", "13.532"),
+    _cpg("co_298k", "CO", "3.505"),
+    _cpg("co2_298k", "CO2", "4.466"),
+    _cpg("cs2_298k", "CS2", "5.494"),
+    _cpg("cl2_298k", "Cl2", "4.082"),
+    _cpg("d2_298k", "D2", "3.511"),
+    _cpg("h2_298k", "H2", "3.468"),
+    _cpg("hcl_298k", "HCl", "3.504"),
+    _cpg("h2o_298k", "H2O", "4.040"),
+    _cpg("h2s_298k", "H2S", "4.112"),
+    _cpg("n2_298k", "N2", "3.503"),
+    _cpg("nh3_298k", "NH3", "4.288"),
+    _cpg("no_298k", "NO", "3.589"),
+    _cpg("no2_298k", "NO2", "4.409"),
+    _cpg("n2o_298k", "N2O", "4.671"),
+    _cpg("o2_298k", "O2", "3.533"),
+    _cpg("so2_298k", "SO2", "4.799"),
+    _cpg("so3_298k", "SO3", "6.098"),
+)
+
+
+QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19 + CMD3_2023_B19 + AUGER2020_B20 + SEARS1992_SCATTERING_B20 + HUBBELL1995_B20 + NIST_ISO_B20 + KAYELABY_RHO_BP_B20 + KAYELABY_EXPANSION_B20 + KAYELABY_BOND_B21 + KAYELABY_SOLUBILITY_B21 + KAYELABY_VP_B21 + KAYELABY_ST_B21 + KAYELABY_AIR_B21 + WEBBOOK_ION_B21 + ASD_BA_RN_B22 + ASD_IE2_NA_BA_B22 + KAYELABY_REFR_B22 + KAYELABY_CPG_B22
 BOUNDS = BOUNDS + IUPAC_ATOMIC_WEIGHT_INTERVALS + HIGGS_WIDTH_BOUNDS + NULL_BOUNDS + GPA_BOUND + COULOMB_BOUNDS + NULL_B13_BOUNDS + NUFIT_PMNS + COMPASS15_BOUNDS + AUGER2020_BOUNDS_B20
 
 
