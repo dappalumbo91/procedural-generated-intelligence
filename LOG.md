@@ -1886,3 +1886,10 @@ Narrow Gaussians now have a certified rate through repeated width series about 3
 The Gaussian integral sqrt(pi) is checked with the kernel's Machin pi through the arctangent integral and Laplace's function. Tonelli and Fubini are checked for the series and integrands actually used, by Gaussian envelopes with exact (R, N) certificates, Minkowski's integral inequality is replaced by a mixed-difference bound, and the Fourier transform of the Gaussian is checked termwise. The compact Riemann calculus and L2_step = L2(R) stay cited. The field smeared against step functions is built over all modes on finite-particle vectors. None of the four is closed.
 
 `python -m unittest discover -s tests -v` finished 551 tests, 0 failures, about 939.97 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — Audit fixes, slice 2 pgi-0.174.0
+
+Damian's ruling (t1059u): results are stated only where they are functionally real. Rational-function and elementary cancellations now carry their nonzero and positive-argument conditions (`identity(x / x = 1, given x ≠ 0)`), and the excluded case stays open. `freeenergy` is admitted for `planewave(k)` only; it had returned k^2 / 2 for any argument. No limit was raised, no record was added or removed, and the four open items are unchanged.
+
+`python -m unittest discover -s tests -v` finished 556 tests, 0 failures.
+

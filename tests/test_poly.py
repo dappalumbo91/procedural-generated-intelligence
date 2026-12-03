@@ -33,19 +33,20 @@ class MultivariatePolyTests(unittest.TestCase):
         self.assertEqual(flipped.claims[0].atom, "poly(6 * x^2 * y)")
 
         cancelled = run(Request(ask="what is (x^2 - 1) / (x - 1)", seed=1))
-        self.assertEqual(cancelled.claims[0].atom, "poly(x + 1)")
+        # The cancellation holds only where the divisor is nonzero (Damian, t1059u).
+        self.assertEqual(cancelled.claims[0].atom, "poly(x + 1, given x - 1 ≠ 0)")
         difference = run(Request(ask="what is (x^2 - y^2) / (x - y)", seed=1))
-        self.assertEqual(difference.claims[0].atom, "poly(x + y)")
+        self.assertEqual(difference.claims[0].atom, "poly(x + y, given x - y ≠ 0)")
         halved = run(Request(ask="what is (2 * x + 2) / 2", seed=1))
         self.assertEqual(halved.claims[0].atom, "poly(x + 1)")
 
         quotient = run(Request(ask="what is d((x^2 + 1) / (x + 1), x)", seed=1))
-        self.assertEqual(quotient.claims[0].atom, "rat((x^2 + 2 * x - 1) / (x^2 + 2 * x + 1))")
+        self.assertEqual(quotient.claims[0].atom, "rat((x^2 + 2 * x - 1) / (x^2 + 2 * x + 1), given x + 1 ≠ 0)")
         self.assertIn("quotient rule", quotient.text(lod=2))
         reduced = run(Request(ask="what is d((x^2 - 1) / (x - 1), x)", seed=1))
-        self.assertEqual(reduced.claims[0].atom, "value(1)")
+        self.assertEqual(reduced.claims[0].atom, "value(1, given x - 1 ≠ 0)")
         inverse = run(Request(ask="what is d(1 / x, x)", seed=1))
-        self.assertEqual(inverse.claims[0].atom, "rat(-1 / x^2)")
+        self.assertEqual(inverse.claims[0].atom, "rat(-1 / x^2, given x ≠ 0)")
 
         second = run(Request(ask="what is d(x^2, x, 2)", seed=1))
         self.assertEqual(second.claims[0].atom, "value(2)")
@@ -55,7 +56,7 @@ class MultivariatePolyTests(unittest.TestCase):
         proved = run(Request(ask="prove d(x^2, x) = 2 * x", seed=1))
         self.assertEqual(proved.claims[0].atom, "identity(d(x^2, x) = 2 * x)")
         proved_cancel = run(Request(ask="prove (x^2 - 1) / (x - 1) = x + 1", seed=1))
-        self.assertEqual(proved_cancel.claims[0].atom, "identity((x^2 - 1) / (x - 1) = x + 1)")
+        self.assertEqual(proved_cancel.claims[0].atom, "identity((x^2 - 1) / (x - 1) = x + 1, given x - 1 ≠ 0)")
 
         power = run(Request(ask="what is 2^3", seed=1))
         self.assertEqual(power.claims[0].atom, "value(8)")

@@ -78,7 +78,7 @@ class ElementaryFunctionTests(unittest.TestCase):
         self.assertEqual(expo.claims[0].atom, "identity(d(exp(x), x) = exp(x))")
 
         log = run(Request(ask="prove d(log(x), x) = 1 / x", seed=1))
-        self.assertEqual(log.claims[0].atom, "identity(d(log(x), x) = 1 / x)")
+        self.assertEqual(log.claims[0].atom, "identity(d(log(x), x) = 1 / x, given x > 0)")
 
         addition = run(Request(ask="prove exp(x + y) = exp(x) * exp(y)", seed=1))
         self.assertEqual(addition.claims[0].atom, "identity(exp(x + y) = exp(x) * exp(y))")

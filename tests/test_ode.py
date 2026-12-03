@@ -81,7 +81,7 @@ class OdeTests(unittest.TestCase):
                     seed=1,
                 )
             ).claims[0].atom,
-            "identity(d(d(r * exp((-r)), r), r) - (1 - 2 / r) * r * exp((-r)) = 0)",
+            "identity(d(d(r * exp((-r)), r), r) - (1 - 2 / r) * r * exp((-r)) = 0, given r ≠ 0)",
         )
         for n, ell in ((3, 0), (3, 1), (3, 2), (4, 0), (4, 1), (4, 2), (4, 3)):
             self.assertEqual(

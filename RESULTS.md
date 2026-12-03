@@ -1462,9 +1462,17 @@ Tonelli and Fubini are checked for the integrands used, not in general. Each ser
 
 The free field smeared against a rational step function f is built over all integer modes for m > 0. The tail sum_{|k| > K} |<e_k, f>|^2/(2 omega_k) is at most S^2/(3 K^2), from (2k - 1)/(k^2 (k - 1)^2) >= 2/k^3 (checked as k^2 (3k - 2) > 0), omega_k >= |k| and pi > 3. On an N-particle vector, ||a^dagger(h) v||^2 = ||a(h) v||^2 + ||h||^2 ||v||^2 and ||a(h) v||^2 <= N ||h||^2 ||v||^2, checked exactly on modes up to 10^9, give ||(phi(f) - phi_K(f)) v||^2 <= 2 (2N + 1) S^2 ||v||^2/(3 K^2). The unsmeared field, the infinite-volume limit and Coulomb's continuous spectrum are not built.
 
+### Audit fixes, slice 2 (pgi-0.174.0)
+
+Damian's ruling (t1059u): a result is stated only where it is functionally real.
+
+- A rational-function or elementary cancellation now carries its side conditions. `x / x = 1`, `(x * y) / y = x`, `x^0 = 1`, `d(x / x, x) = 0`, `(x^2 - 1)/(x - 1) = x + 1` and `sin(x) / sin(x) = 1` were proved as unconditional identities, although each fails or is undefined where a divisor is 0. Every non-constant divisor, and every non-constant base raised to a power of 0 or less, is now listed as `<divisor> ≠ 0`, and a logarithm of a non-constant argument as `<argument> > 0`: for example `identity(x / x = 1, given x ≠ 0)` and `value(1, given x ≠ 0)`. The excluded case stays open; anchoring the divisor to 0 still gives `open(division by zero)`. Existing tests that asserted the unconditional form now assert the conditional one: `test_math` x / x, `test_poly` (x^2 - 1)/(x - 1) as a value and as an identity, (x^2 - y^2)/(x - y), d((x^2 + 1)/(x + 1), x), d((x^2 - 1)/(x - 1), x) and d(1/x, x), `test_trans` d(log(x), x) = 1/x, which now reads `given x > 0`, and `test_ode` for the hydrogen radial residual, which divides by r and now reads `given r ≠ 0`. A condition implied by another (x ≠ 0 when x > 0 is listed) is not repeated.
+- `freeenergy` returned the formal value k^2 / 2 for any plane-wave argument, so `freeenergy(planewave(2 * k)) = k^2 / 2` and `freeenergy(planewave(k + 1/7)) = k^2 / 2` were proved. It is now admitted for `planewave(k)` only.
+- The new tests are in `tests/test_conditions.py` and `tests/test_audit_edges.py`.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.173.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.174.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.

@@ -83,6 +83,13 @@ class AuditEdgeTests(unittest.TestCase):
         self.assertTrue(run("prove anticommutator(gamma(0), gamma(0)) = 2").startswith("open("))
         self.assertEqual(run("what is commutator(pauli(x), pauli(y))"), "cmatrix([[2 * i, 0], [0, -2 * i]])")
 
+    def test_free_energy_belongs_to_planewave_k_only(self) -> None:
+        # freeenergy used to return k^2 / 2 for any plane-wave argument.
+        self.assertEqual(run("prove freeenergy(planewave(k)) = k^2 / 2"), "identity(freeenergy(planewave(k)) = k^2 / 2)")
+        for ask in ("prove freeenergy(planewave(k + 1/7)) = k^2 / 2", "prove freeenergy(planewave(2*k)) = k^2 / 2", "what is freeenergy(planewave(3))"):
+            self.assertTrue(run(ask).startswith("open("), ask)
+
+
     def test_deep_input_does_not_crash(self) -> None:
         self.assertEqual(
             run("what is " + "(" * 500 + "1" + ")" * 500),

@@ -187,7 +187,8 @@ class RationalTests(unittest.TestCase):
         self.assertEqual(reflected.claims[0].atom, "le(x,x)")
         self.assertIn("Int.le_refl", reflected.text(lod=2))
         field = run(Request(ask="prove x / x = 1", seed=1))
-        self.assertEqual(field.claims[0].atom, "identity(x / x = 1)")
+        # x / x = 1 holds only where x is nonzero (Damian, t1059u).
+        self.assertEqual(field.claims[0].atom, "identity(x / x = 1, given x ≠ 0)")
         self.assertEqual(field.open_gaps, ())
 
     def test_sourced_anchor_and_a_clash(self) -> None:

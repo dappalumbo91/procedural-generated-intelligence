@@ -1497,9 +1497,10 @@ def _eval(term: Term):
         return "planewave"
     if isinstance(term, App) and term.op == "freeenergy" and len(term.args) == 1:
         arg = term.args[0]
-        if isinstance(arg, App) and arg.op == "planewave":
+        # The formal value k^2 / 2 belongs to planewave(k) only; any other argument used to get it too.
+        if isinstance(arg, App) and arg.op == "planewave" and arg.args == (Var("k"),):
             return "k^2 / 2"
-        raise NotExact("freeenergy is admitted for a plane wave")
+        raise NotExact("freeenergy is admitted for planewave(k)")
     if isinstance(term, App) and term.op in CONTINUUM_OPS:
         # scalars, including fockcomm and fieldcomm as values
         if term.op in {"focka", "fockadag", "fockn", "fieldphi", "fieldpi"}:

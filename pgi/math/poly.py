@@ -832,7 +832,105 @@ def _detail(term: Term, value: MRat) -> tuple[str, ...]:
     return tuple(lines)
 
 
-def sym_value_rule(origin: Term, result: SymTheorem | RatTheorem, prelude: tuple[str, ...] = ()) -> Rule:
+def nonzero_conditions(*terms: Term) -> tuple[str, ...]:
+    """The side conditions a rational-function result needs: each non-constant divisor is nonzero.
+
+    x / x reduces to 1 only where x is not 0, and x^0 is 1 only where x is not 0. The reduced
+    rational function does not show that, so every divisor that is not a constant, and every base
+    raised to a power <= 0 that is not a constant, is listed as `<divisor> ≠ 0`. A logarithm of a
+    non-constant argument is real only where the argument is positive, so it is listed as `<arg> > 0`.
+    """
+    found: list[str] = []
+
+    def nonconstant(term: Term) -> bool:
+        if isinstance(term, Var):
+            return term.name != "pi"
+        if isinstance(term, App):
+            return any(nonconstant(arg) for arg in term.args)
+        return False
+
+    def walk(term: Term) -> None:
+        if not isinstance(term, App):
+            return
+        for arg in term.args:
+            walk(arg)
+        divisor = None
+        if term.op == "div" and len(term.args) == 2:
+            divisor = term.args[1]
+        elif term.op == "pow" and len(term.args) == 2:
+            try:
+                exponent = _closed_int(term.args[1])
+            except (NotExact, KernelError):
+                exponent = None
+            if exponent is not None and exponent <= 0:
+                divisor = term.args[0]
+        if divisor is not None and nonconstant(divisor):
+            condition = f"{pretty(divisor)} ≠ 0"
+            if condition not in found:
+                found.append(condition)
+        if term.op == "log" and len(term.args) == 1 and nonconstant(term.args[0]):
+            condition = f"{pretty(term.args[0])} > 0"
+            if condition not in found:
+                found.append(condition)
+
+    for term in terms:
+        walk(term)
+    # t > 0 already gives t ≠ 0, so the weaker condition is not repeated.
+    positive = {item[: -len(" > 0")] for item in found if item.endswith(" > 0")}
+    return tuple(item for item in found if not (item.endswith(" ≠ 0") and item[: -len(" ≠ 0")] in positive))
+
+
+def _given(conditions: tuple[str, ...]) -> str:
+    return ", ".join(conditions)
+
+
+def _condition_line(conditions: tuple[str, ...]) -> str:
+    return (
+        f"This holds where {' and '.join(conditions)}. "
+        "Outside that, a divisor is 0 or a logarithm is not real, so the expression is undefined there and that case stays open."
+    )
+
+
+
+def with_conditions(rules: tuple[Rule, ...], conditions: tuple[str, ...]) -> tuple[Rule, ...]:
+    """Attach the side conditions to every settled result; an open result is left as it is."""
+    if not conditions:
+        return rules
+    out = []
+    for rule in rules:
+        if rule.produces.startswith("open(") or not rule.produces.endswith(")"):
+            out.append(rule)
+            continue
+        out.append(
+            Rule(
+                id=rule.id,
+                layer=rule.layer,
+                stage=rule.stage,
+                title=f"{rule.title}, given {_given(conditions)}",
+                produces=f"{rule.produces[:-1]}, given {_given(conditions)})",
+                detail_lines=(*rule.detail_lines, _condition_line(conditions)),
+            )
+        )
+    return tuple(out)
+
+def sym_value_rule(
+    origin: Term, result: SymTheorem | RatTheorem, prelude: tuple[str, ...] = (), conditions: tuple[str, ...] = ()
+) -> Rule:
+    rule = _sym_value_rule(origin, result, prelude)
+    if not conditions:
+        return rule
+    atom = rule.produces
+    return Rule(
+        id=rule.id,
+        layer=rule.layer,
+        stage=rule.stage,
+        title=f"{rule.title}, given {_given(conditions)}",
+        produces=f"{atom[:-1]}, given {_given(conditions)})",
+        detail_lines=(*rule.detail_lines, _condition_line(conditions)),
+    )
+
+
+def _sym_value_rule(origin: Term, result: SymTheorem | RatTheorem, prelude: tuple[str, ...] = ()) -> Rule:
     title_left = pretty(origin)
     if isinstance(result, RatTheorem):
         from pgi.math.rational import ratio_rule
@@ -865,11 +963,23 @@ def sym_equality_rules(
     left_value: SymTheorem | RatTheorem,
     right_value: SymTheorem | RatTheorem,
     prelude: tuple[str, ...] = (),
+    conditions: tuple[str, ...] = (),
 ) -> tuple[Rule, ...]:
     title = f"{pretty(left)} = {pretty(right)}"
     left_rat = _as_mrat(left_value)
     right_rat = _as_mrat(right_value)
     if left_rat is not None and right_rat is not None and mrat_eq(left_rat, right_rat):
+        if conditions:
+            return (
+                Rule(
+                    id="math.poly.eq",
+                    layer="base",
+                    stage="quantity",
+                    title=f"{title}, given {_given(conditions)}",
+                    produces=f"identity({title}, given {_given(conditions)})",
+                    detail_lines=(*prelude, "The two reduced rational functions are the same.", _condition_line(conditions)),
+                ),
+            )
         return (
             Rule(
                 id="math.poly.eq",

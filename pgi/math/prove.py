@@ -42,7 +42,7 @@ from pgi.math.tetrad import eval_tetrad_result, has_tetrad, tetrad_equality_rule
 from pgi.math.continuum import eval_continuum_result, has_continuum, continuum_equality_rules, continuum_value_rule, side_as_continuum
 from pgi.math.coulomb import eval_coulomb_result, has_coulomb, coulomb_equality_rules, coulomb_value_rule, side_as_coulomb
 from pgi.math.stokes import eval_stokes_result, has_stokes, stokes_equality_rules, stokes_value_rule, side_as_stokes
-from pgi.math.poly import eval_sym_result, has_symbolic, sym_equality_rules, sym_value_rule
+from pgi.math.poly import eval_sym_result, has_symbolic, nonzero_conditions, sym_equality_rules, sym_value_rule, with_conditions
 from pgi.math.trans import (
     enclose_term,
     eval_trans_result,
@@ -866,7 +866,7 @@ def _trans_value(term: Term, anchors: dict[str, Theorem]) -> tuple[Rule, ...]:
         result = eval_trans_result(body)
     except NotExact as exc:
         return (_note(str(exc)),)
-    return (trans_value_rule(term, result, prelude),)
+    return with_conditions((trans_value_rule(term, result, prelude),), nonzero_conditions(body))
 
 
 def _trans_equation(equation: Eq, anchors: dict[str, Theorem]) -> tuple[Rule, ...]:
@@ -883,7 +883,8 @@ def _trans_equation(equation: Eq, anchors: dict[str, Theorem]) -> tuple[Rule, ..
         right_value = side_as_trans(right_body)
     except NotExact as exc:
         return (_note(str(exc)),)
-    return trans_equality_rules(equation.left, equation.right, left_value, right_value, prelude)
+    rules = trans_equality_rules(equation.left, equation.right, left_value, right_value, prelude)
+    return with_conditions(rules, nonzero_conditions(left_body, right_body))
 
 
 def _trans_order(body: str, anchors: dict[str, Theorem]) -> tuple[Rule, ...] | None:
@@ -989,7 +990,7 @@ def _symbolic_value(term: Term, anchors: dict[str, Theorem]) -> tuple[Rule, ...]
         result = eval_sym_result(body)
     except NotExact as exc:
         return (_note(str(exc)),)
-    return (sym_value_rule(term, result, prelude),)
+    return (sym_value_rule(term, result, prelude, nonzero_conditions(body)),)
 
 
 def _symbolic_equation(equation: Eq, anchors: dict[str, Theorem]) -> tuple[Rule, ...]:
@@ -1002,7 +1003,8 @@ def _symbolic_equation(equation: Eq, anchors: dict[str, Theorem]) -> tuple[Rule,
         right_value = eval_sym_result(right[0])
     except NotExact as exc:
         return (_note(str(exc)),)
-    return sym_equality_rules(equation.left, equation.right, left_value, right_value, (*left[1], *right[1]))
+    conditions = nonzero_conditions(left[0], right[0])
+    return sym_equality_rules(equation.left, equation.right, left_value, right_value, (*left[1], *right[1]), conditions)
 
 
 def _finish_term(term: Term, anchors: dict[str, Theorem], evaluated: Theorem | str | None) -> tuple[Rule, ...]:
