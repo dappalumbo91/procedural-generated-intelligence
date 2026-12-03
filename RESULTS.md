@@ -1494,9 +1494,13 @@ L2_step is complete: Cauchy-Schwarz on step functions (the quadratic at lam = -b
 
 What would close the four items is stated in GOAL.md for a ruling. In short: with L2 defined as L2_step, items 1 and 2 are checked; the Lebesgue identification, still cited, is needed only for pointwise or almost-everywhere values, for arbitrary measurable functions and for dominated convergence, which no kernel claim uses. Item 3 is checked for diagonal operators, not for continuous spectrum. Item 4 lacks the box's Fourier completeness and the infinite volume.
 
+### Coulomb: no eigenvalues in (0, oo), and the essential spectrum
+
+For E = k^2/2 > 0 the radial equation is u'' = -p u, p = k^2 + 2/r - l(l+1)/r^2 (given r != 0). The energy W = u'^2 + p u^2 has W' = p' u^2, and with s = 1/r, p' = -2 s^2 (1 - l(l+1) s); past r0 = max(1, l(l+1), 2l(l+1)/k^2) this gives -(4/(k^2 r^2)) W <= W' <= 0, so W e^{-4/(k^2 r)} is nondecreasing and W >= c = W(r0) e^{-4/(k^2 r0)}. A nonzero solution has c > 0 (V = u^2 + u'^2 has V' = 2 u u' (1 - p), and Gronwall gives uniqueness). From (u u')' = u'^2 - p u^2 and 2|u u'| <= p u^2 + u'^2/p (given p != 0), every interval of length 4B/c past r0 carries int u^2 >= B/(k^2 + 2), B = W(r0) max(1, 2/k^2), so no nonzero solution is square-integrable: no h_l has an eigenvalue in (0, oo). Weyl vectors at radii R_{j+1} >= R_j + 2 have disjoint supports ((R + 2)^2 - (R + 2) - (R^2 + R) = 2R + 2), so they are orthogonal, and every E >= 0 is in the essential spectrum; for real k, a rational k+ >= k serves because only the term k^2 G1/(G0 R^2) depends on k. Self-adjointness, C^2 regularity of eigenfunctions, the partial-wave decomposition, sigma_ess in [0, oo) and absolute continuity stay cited.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.177.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.178.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside. With L2 read as L2_step, completeness, density of the Hermite span and the spectral theorem for diagonal operators are checked with no premise; what would close each item is stated in GOAL.md.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.

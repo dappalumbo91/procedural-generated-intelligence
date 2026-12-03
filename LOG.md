@@ -1911,3 +1911,9 @@ Every E >= 0 is shown to be in the Coulomb spectrum by checked Weyl sequences, a
 The compact Riemann calculus is checked for the integrands the kernel uses, so the exchange theorems and step_density carry no premise. L2_step is checked to be complete, and the spectral theorem is checked for self-adjoint operators diagonal in an orthonormal basis, so the oscillator's self-adjointness no longer cites Reed-Simon VIII.3. GOAL.md states what would close each of the four for a ruling. None of the four is marked closed.
 
 `python -m unittest discover -s tests -v` finished 574 tests, 0 failures, about 884.38 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — Coulomb: no positive eigenvalues, and the essential spectrum pgi-0.178.0
+
+Coulomb's radial operators are checked to have no eigenvalues in (0, oo), for every l, by an energy identity and Gronwall, and every E >= 0 is checked to be in the essential spectrum by orthogonal Weyl sequences. Self-adjointness, regularity of eigenfunctions, sigma_ess in [0, oo) and absolute continuity stay cited. None of the four is closed.
+
+`python -m unittest discover -s tests -v` finished 578 tests, 0 failures, about 1133.81 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.

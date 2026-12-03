@@ -34,7 +34,8 @@ from pgi.math.rational import Ratio
 
 PREMISE = (
     "the cited self-adjointness of H and h_l (Kato-Rellich), Weyl's criterion, closedness of the spectrum and the"
-    " partial-wave decomposition; sigma_ess = [0, oo), no eigenvalues in (0, oo) and absolute continuity there are cited, not checked"
+    " partial-wave decomposition; sigma_ess = [0, oo) in the upper direction and absolute continuity are cited, not checked;"
+    " [0, oo) in sigma_ess and no eigenvalues in (0, oo) are checked in pgi.math.coulombpt"
 )
 
 _THEOREMS: dict[str, UniformTheorem] = {}

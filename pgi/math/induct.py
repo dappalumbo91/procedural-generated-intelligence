@@ -680,4 +680,8 @@ def uniform_theorem(name: str) -> UniformTheorem:
         return RIEMANN_THEOREMS[name]()
     if name in L2_THEOREMS:
         return L2_THEOREMS[name]()
+    from pgi.math.coulombpt import THEOREMS as COULOMB_PT_THEOREMS
+
+    if name in COULOMB_PT_THEOREMS:
+        return COULOMB_PT_THEOREMS[name]()
     raise NotExact("this uniform theorem is not in the kernel")
