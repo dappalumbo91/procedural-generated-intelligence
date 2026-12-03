@@ -1855,3 +1855,9 @@ The Hunter and Lias journal tables are read as the WebBook prints them; the WebB
 That is 39 records.
 
 `python -m unittest discover -s tests -v` finished 517 tests, 0 failures, about 942.90 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — Wider and shifted Gaussians in the Hermite closure pgi-0.169.0
+
+x^k e^{-beta x^2/2} for 0 < beta < 2 is the L2 limit of partial sums in the Hermite span with a checked bound for every cutoff, and the exact squared distance lies under it at 36 sampled widths, powers and cutoffs. Shifted Gaussians e^{-beta (x-a)^2/2} have a checked bound through the exponential, and composing the two gives a modulus for 0 < beta < 2. For beta >= 2 membership in the closure follows by doubling the base width, without a composed modulus. Density in all of L2(R) still needs L2 as the completion of step functions and a checked error function.
+
+`python -m unittest discover -s tests -v` finished 522 tests, 0 failures, about 914.23 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.

@@ -1129,6 +1129,9 @@ CONTINUUM_OPS = frozenset({
     "expmodulus",
     "cohtail",
     "cohmodulus",
+    "widthtail",
+    "shifttail",
+    "shiftmodulus",
 })
 
 
@@ -1263,6 +1266,14 @@ def _eval_scalar(term: Term) -> L2Val:
         from pgi.math.induct import gauss_tail_bound
 
         return gauss_tail_bound(_ratio_from_term(term.args[0]), _index(term.args[1], "a Hermite index"))
+    if isinstance(term, App) and term.op == "widthtail" and len(term.args) == 3:
+        from pgi.math.hclosure import width_tail
+
+        return width_tail(_ratio_from_term(term.args[0]), _index(term.args[1], "a power"), _index(term.args[2], "a series cutoff"))
+    if isinstance(term, App) and term.op == "shifttail" and len(term.args) == 3:
+        from pgi.math.hclosure import shift_tail
+
+        return shift_tail(_ratio_from_term(term.args[0]), _ratio_from_term(term.args[1]), _index(term.args[2], "a series cutoff"))
     if isinstance(term, App) and term.op == "cohtail" and len(term.args) == 3:
         from pgi.math.expreal import coherent_tail
 
@@ -1400,6 +1411,7 @@ def _detail() -> tuple[str, ...]:
         "A Bessel gap ||f||^2 - ||P_N f||^2 is an exact number at one N; uniform-in-n theorems (pgi.math.induct) are checked by induction with a symbolic index.",
         "For a Gaussian e^{-beta x^2/2} of any positive rational width, ||f - P_N f||^2 has a checked bound for every N, so its Hermite partial sums converge to it with a checked modulus.",
         "exp(q) for rational q is a Cauchy real with a checked modulus, exp(a) exp(b) = exp(a + b), and exp(q) > 0; coherent states e^{-(x-a)^2/2 + ikx} have checked Hermite expansions.",
+        "x^k e^{-beta x^2/2} and e^{-beta (x-a)^2/2} lie in the closure of the Hermite span, with checked moduli for 0 < beta < 2.",
         "A general L2 function, completeness of L2, density of the Hermite span in all of L2 (on which self-adjointness of the oscillator rests), and infinitely many field modes stay outside.",
     )
 
@@ -1437,6 +1449,11 @@ def _eval(term: Term):
         if term.op == "cohmodulus" and len(args) == 3:
             return str(coherent_modulus(_ratio_from_term(args[0]), _ratio_from_term(args[1]), _ratio_from_term(args[2])))
         raise NotExact("this series term has the wrong number of arguments")
+    if isinstance(term, App) and term.op == "shiftmodulus" and len(term.args) == 3:
+        from pgi.math.hclosure import shifted_modulus
+
+        m, n = shifted_modulus(_ratio_from_term(term.args[0]), _ratio_from_term(term.args[1]), _ratio_from_term(term.args[2]))
+        return f"pair({m}, {n})"
     if isinstance(term, App) and term.op == "freepacket" and not term.args:
         return "freepacket"
     if isinstance(term, App) and term.op == "planewave" and len(term.args) == 1:

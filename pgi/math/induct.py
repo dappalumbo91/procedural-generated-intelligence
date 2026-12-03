@@ -639,4 +639,8 @@ def uniform_theorem(name: str) -> UniformTheorem:
 
     if name in EXP_THEOREMS:
         return EXP_THEOREMS[name]()
+    from pgi.math.hclosure import THEOREMS as CLOSURE_THEOREMS
+
+    if name in CLOSURE_THEOREMS:
+        return CLOSURE_THEOREMS[name]()
     raise NotExact("this uniform theorem is not in the kernel")

@@ -1425,9 +1425,13 @@ The NIST Chemistry WebBook 'Gas phase ion energetics data' tables print an evalu
 
 Two new gaps, gas-phase proton affinities and gas basicities, and molecular ionization energies, open and close with this slice. That adds 39 records.
 
+### Wider and shifted Gaussians in the Hermite closure
+
+x^k e^{-beta x^2/2} = x^k e^{-x^2/2} e^{-(beta - 1) x^2/2}. Expanding the last factor gives partial sums S_M in the Hermite span. Grouping the dropped terms by l = m + m' with sum_{m+m'=l} 1/(m! m'!) = 2^l/l! and using the moments of e^{-x^2} bounds ||f - S_M||^2 by sqrt(pi) sum_{l >= 2M+2} t_l, t_l = |beta - 1|^l (2k+2l-1)!!/(l! 2^{k+l}). The term ratio is rho (l + k + 1/2)/(l + 1) with rho = |beta - 1|, at most (1 + rho)/2 past a checked start, so the tail is at most 2 t_{2M+2}/(1 - rho). For beta = 3/2, k = 0, M = 3 the bound is 6435/2097152 sqrt(pi), and the exact squared distance from the kernel, (855571/1048576 - 73/100 sqrt(5) + 1/3 sqrt(6)) sqrt(pi), lies under it. Thirty-six sampled (beta, k, M) were checked that way. The same grouping for e^{-beta (x-a)^2/2} = e^{-beta a^2/2} sum_m (beta a)^m/m! x^m e^{-beta x^2/2} gives 2 sqrt(pi/beta) (beta a^2)^{M+1}/(M+1)!, through the checked exponential. Composing the two gives a modulus: for beta = 1/2, a = 2, (M, N) = (9, 10) brings the squared distance from the Hermite span under sqrt(pi)/100. For beta >= 2 the closure contains these functions by doubling the base width, without a composed modulus. Exchanging an absolutely convergent series with the integral is cited (Tonelli). Density in all of L2(R) still needs a measure layer: L2 as the completion of step functions, and a checked error function for <1_[c,d], e^{-x^2/2}>.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.168.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.169.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.
