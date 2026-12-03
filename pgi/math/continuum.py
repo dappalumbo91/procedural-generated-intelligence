@@ -1134,6 +1134,8 @@ CONTINUUM_OPS = frozenset({
     "shiftmodulus",
     "intgauss",
     "indmodulus",
+    "omegaenclose",
+    "widecert",
 })
 
 
@@ -1415,6 +1417,7 @@ def _detail() -> tuple[str, ...]:
         "exp(q) for rational q is a Cauchy real with a checked modulus, exp(a) exp(b) = exp(a + b), and exp(q) > 0; coherent states e^{-(x-a)^2/2 + ikx} have checked Hermite expansions.",
         "x^k e^{-beta x^2/2} and e^{-beta (x-a)^2/2} lie in the closure of the Hermite span, with checked moduli for 0 < beta < 2.",
         "Integrals of x^k e^{-alpha x^2/2} over rational intervals are checked Cauchy reals; L2_step is the completion of rational step functions, and the Hermite span is dense in it given cited classical steps.",
+        "Fock space over infinitely many integer-labelled modes obeys [a_k, a_j^dagger] = delta_kj for symbolic k, j, and H = sum omega_k a_k^dagger a_k acts on finite-particle vectors; MAX_MODES still bounds the named-mode Fock terms.",
         "A general L2 function, completeness of L2, density of the Hermite span in all of L2 (on which self-adjointness of the oscillator rests), and infinitely many field modes stay outside.",
     )
 
@@ -1452,6 +1455,20 @@ def _eval(term: Term):
         if term.op == "cohmodulus" and len(args) == 3:
             return str(coherent_modulus(_ratio_from_term(args[0]), _ratio_from_term(args[1]), _ratio_from_term(args[2])))
         raise NotExact("this series term has the wrong number of arguments")
+    if isinstance(term, App) and term.op == "omegaenclose" and len(term.args) == 3:
+        from pgi.math.fockinf import omega_enclose
+
+        low, high = omega_enclose(_ratio_from_term(term.args[0]), _ratio_from_term(term.args[1]), _index(term.args[2], "a bisection count"))
+
+        def _sr3(value: Ratio) -> str:
+            return str(value.num) if value.den == 1 else f"{value.num}/{value.den}"
+
+        return f"interval({_sr3(low)}, {_sr3(high)})"
+    if isinstance(term, App) and term.op == "widecert" and len(term.args) == 3:
+        from pgi.math.discharge import wide_certificate
+
+        leaves = wide_certificate(_ratio_from_term(term.args[0]), _index(term.args[1], "a power"), _ratio_from_term(term.args[2]))
+        return f"certified({leaves})"
     if isinstance(term, App) and term.op == "intgauss" and len(term.args) == 5:
         from pgi.math.measure import interval_enclose
 

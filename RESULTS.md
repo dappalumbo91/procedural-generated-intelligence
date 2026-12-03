@@ -1448,9 +1448,15 @@ A system audit (logic, functions, data) found and fixed these. No limit was rais
 - Very deep input (500 nested brackets, a sum of 900 terms) crashed the unfold with a RecursionError. It now stays open.
 - Notes and docstrings only: `parse_decimal` says it reads a decimal or an exact printed fraction such as a nuclear spin 3/2 (Damian's ruling, t1058u); the Kaye & Laby helium boiling-point note now quotes the double-dagger footnote as printed; the Kaye & Laby metal-alloys expansion note lists the table's own columns (100 to 1100 K).
 
+### Fewer citations, and a free field on infinitely many modes
+
+A narrow Gaussian, beta >= 2, now has a certified rate. The width series about the base width 3 beta/4 has term ratio (1/3)(l + k + 1/2)/(l + 1), checked for a symbolic base, and its terms are approximated again until the width is under 2. The composite bound 2A + 2(M + 1) sum d_m^2 eps_m is certified in exact rationals: beta = 5/2 to within sqrt(pi)/10 takes 2 leaf bounds, beta = 3 with k = 1 takes 9. Translation invariance of the Gaussian integral is checked through the exponential series, using (2c)^{2l}/(2l)! (2l-1)!!/2^l = c^{2l}/l!; for c = 3/2, -2 and 1/3 the partial integral brackets sqrt(pi) within the exponential tail. Both come off the cited list. Fubini and change of variables, Minkowski, Tonelli for these series, and the standing value sqrt(pi) stay cited.
+
+Fock space over infinitely many modes uses integer mode labels with no cap. In the basis prod_k (a_k^dagger)^{n_k} |0>, a_k^dagger adds one to n_k and a_k multiplies by n_k and removes one, so coefficients stay rational, and <n|n> = prod n_k!. [a_k, a_j^dagger] = delta_kj, [a_k, a_j] = 0 and the adjoint relation are proved for symbolic k and j, and checked on modes up to 10^9. In a periodic box with 2 pi/l = 1, omega_k = sqrt(k^2 + m^2) is a bisection real; omega_3 at m = 4 encloses 5. H = sum omega_k a_k^dagger a_k gives H |n> = (sum n_k omega_k) |n> and [H, a_k^dagger] = omega_k a_k^dagger on finite-particle vectors. Completeness of the box's Fourier basis is cited. The local field phi(x) as an operator-valued distribution and the infinite-volume limit are not built. The named-mode Fock terms keep MAX_MODES = 4.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.171.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.172.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.

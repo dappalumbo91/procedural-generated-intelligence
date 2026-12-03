@@ -17,9 +17,9 @@ y_j the J midpoints of [c, d], h = (d - c)/J.  With g_beta = kappa int_c^d e^{-b
 so ||1_[c,d] - T_J||^2 <= 8 sqrt(2)/sqrt(pi beta) + (d - c)^2 beta^{3/2} h^2 / (8 sqrt(pi)).  Each shifted Gaussian
 lies in the closure of the Hermite span (hclosure), so every rational step function does, and the Hermite span is
 dense in L2_step.  The classical steps used and cited, not checked: Fubini and change of variables for continuous
-integrands on a square, the Gaussian integral sqrt(pi/gamma) and its translation invariance, Minkowski's integral
-inequality for the Riemann-sum step, and the closedness argument that puts narrow Gaussians (beta >= 2) in the closure
-without a composed modulus.  Every algebraic identity and inequality between the explicit quantities is checked.
+integrands on a square, Minkowski's integral inequality for the Riemann-sum step, Tonelli for the series of shifted and
+wider Gaussians, and the Gaussian integral sqrt(pi) as the continuum kernel's standing value.  Translation invariance of
+the Gaussian integral and a rate for narrow Gaussians (beta >= 2) are checked in pgi.math.discharge.  Every algebraic identity and inequality between the explicit quantities is checked.
 """
 
 from __future__ import annotations
@@ -307,10 +307,15 @@ def step_density() -> UniformTheorem:
     indicator_smoothing()
     riemann_shift()
     gaussian_closure()
+    from pgi.math.discharge import gauss_translation, wide_rate
+
+    wide_rate()
+    gauss_translation()
     checks = [
         "||1_[c,d] - T_J||^2 <= 2 ||1 - g_beta||^2 + 2 ||g_beta - T_J||^2 <= 8 sqrt(2)/sqrt(pi beta) + (d-c)^2 beta^{3/2} h^2/(8 sqrt(pi))",
         "indicator_modulus picks beta from the first term and J from the second, with pi > 3 from the Machin enclosure",
-        "each e^{-beta (x - y_j)^2/2} lies in the closure of the Hermite span (gaussian_closure), so T_J does, and so does 1_[c,d]",
+        "each e^{-beta (x - y_j)^2/2} lies in the closure of the Hermite span with a certified rate for every beta (wide_rate, shift_series), so T_J does, and so does 1_[c,d]",
+        "translation invariance of the Gaussian integral is checked through the exponential series (gauss_translation)",
         "the closure is a subspace, so every rational step function lies in it; the step functions are dense in L2_step by definition",
     ]
     for c, d, eps in ((_q(0), _q(1), _q(1, 10)), (_q(-1, 2), _q(3, 2), _q(1, 100))):
@@ -322,7 +327,7 @@ def step_density() -> UniformTheorem:
         "step_density",
         "the Hermite span is dense in L2_step, the completion of the rational step functions",
         tuple(checks),
-        premise="the cited classical steps: Fubini and change of variables for continuous integrands, the Gaussian integral and its translation invariance, Minkowski's integral inequality, Tonelli, and closedness for beta >= 2",
+        premise="the cited classical steps: Fubini and change of variables for continuous integrands, Minkowski's integral inequality, Tonelli for the series of shifted and wider Gaussians, and the Gaussian integral sqrt(pi) as the continuum kernel's standing value",
     )
     _THEOREMS["step_density"] = theorem
     return theorem

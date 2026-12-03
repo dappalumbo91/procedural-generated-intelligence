@@ -1874,3 +1874,9 @@ A full audit pass on logic, functions and data. Fixed: the exponential enclosure
 
 `python -m unittest discover -s tests -v` finished 538 tests, 0 failures.
 
+
+## 2026-12-02 — Fewer citations and a free field on infinitely many modes pgi-0.172.0
+
+Narrow Gaussians now have a certified rate through repeated width series about 3 beta/4, and translation invariance of the Gaussian integral is checked through the exponential series; both are off the cited list. Fock space over infinitely many integer-labelled modes is added with rational coefficients: [a_k, a_j^dagger] = delta_kj for symbolic k and j, omega_k = sqrt(k^2 + m^2) as a bisection real, and H = sum omega_k a_k^dagger a_k on finite-particle vectors. The box's Fourier completeness is cited; the local field and infinite volume are not built. MAX_MODES is unchanged.
+
+`python -m unittest discover -s tests -v` finished 544 tests, 0 failures, about 906.59 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.

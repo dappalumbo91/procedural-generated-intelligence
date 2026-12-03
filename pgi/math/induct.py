@@ -647,4 +647,11 @@ def uniform_theorem(name: str) -> UniformTheorem:
 
     if name in MEASURE_THEOREMS:
         return MEASURE_THEOREMS[name]()
+    from pgi.math.discharge import THEOREMS as DISCHARGE_THEOREMS
+    from pgi.math.fockinf import THEOREMS as FOCK_THEOREMS
+
+    if name in DISCHARGE_THEOREMS:
+        return DISCHARGE_THEOREMS[name]()
+    if name in FOCK_THEOREMS:
+        return FOCK_THEOREMS[name]()
     raise NotExact("this uniform theorem is not in the kernel")
