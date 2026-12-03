@@ -120,7 +120,7 @@ class FormsTests(unittest.TestCase):
                     seed=1,
                 )
             ).claims[0].atom,
-            "-sin(theta) * coframe(theta) ^ coframe(phi)",
+            "-sin(theta) * coframe(theta) ^ coframe(phi), given r ≠ 0, r - 2 * m ≠ 0, sin(theta) ≠ 0",
         )
         self.assertEqual(
             run(
@@ -129,7 +129,7 @@ class FormsTests(unittest.TestCase):
                     seed=1,
                 )
             ).claims[0].atom,
-            "identity(exterior(hodge(faraday(oneform(1 / r, 0, 0, 0, t, r, theta, phi)), schwarzschild)) = 0)",
+            "identity(exterior(hodge(faraday(oneform(1 / r, 0, 0, 0, t, r, theta, phi)), schwarzschild)) = 0, given r ≠ 0, r - 2 * m ≠ 0, sin(theta) ≠ 0)",
         )
         self.assertEqual(
             run(

@@ -1550,9 +1550,38 @@ For self-adjoint A, ||(A -+ i) w||^2 = ||A w||^2 + ||w||^2, so the Cayley transf
 
 div(x/|x|^2) = 1/|x|^2 on R^3 (checked, given x != 0) gives Hardy's inequality int |u|^2/|x|^2 <= 4 int |grad u|^2, and (e d - 2 w)^2 >= 0 makes -1/|x| relatively bounded by -Delta with bound 0. ||(A + i mu) w||^2 = ||A w||^2 + mu^2 ||w||^2 and the Neumann series (given 1 - q != 0) prove Kato-Rellich, so H = -Delta/2 - 1/|x| is self-adjoint on dom(-Delta). Delta(f(r) h) = (f'' + 2 (l + 1) f'/r) h for harmonic h of degree l and the substitution f = u/r^{l+1} (both checked) give the radial operators; the harmonics of degree l number 2l + 1 (checked) and are dense on S^2 by Bernstein polynomials (moments checked for n <= 5), so H is the sum of the h_l. Eigenfunctions are C^2. L/(2 r^2) - 1/r + 1/(2L) = (r - L)^2/(2 L r^2) (checked) bounds all large l uniformly below 0, and the Kummer recurrence (checked) gives the eigenvalues -1/(2 n^2) for the rest, so sigma_ess(H) lies in [0, oo). Absolute continuity on (0, oo) and the Kummer asymptotics stay cited.
 
+### Audit fixes, slice 4: nonzero conditions on the Coulomb laws and the geometry packs (pgi-0.189.0)
+
+Per the ruling that a result carries its nonzero conditions and the zero case stays open, the named Coulomb laws and every geometric result built from a named chart now state where they hold, in the same `given … ≠ 0` form as the rational-function results. No label, scoring rule or limit changed, no record was added or removed, and the four open items are unchanged.
+
+- Rutherford: `rutherfordabs2(eta, k, theta) = eta^2 / (4 * k^2 * sin(theta / 2)^4)` holds `given k ≠ 0, sin(theta / 2) ≠ 0`. For a scattering angle 0 ≤ θ ≤ π, sin(θ/2) ≠ 0 is θ ≠ 0. At θ = 0, θ = 2π or k = 0 the right side divides by 0 and the claim stays open; at a nonzero constant such as θ = π no condition is printed.
+- Gamma: both admitted forms of |Γ(1 + iη)|² = πη / sinh(πη) are 0 / 0 at η = 0, so they hold `given eta ≠ 0`, and `gammacabs2(0)` against either form stays open.
+- Geometry (`pgi/math/chartdomain.py`): Christoffel symbols, curvature, Hodge stars, Killing fields, tetrads and chart Jacobians divide by the metric's denominators and by det g, and the exact arithmetic cancels them (`kretschmann(metric(schwarzschild)) = 48 m^2 / r^6` was computed through r - 2m). Each named chart's conditions are read off its metric: Schwarzschild `r ≠ 0, r - 2 * m ≠ 0, sin(theta) ≠ 0`; Kerr `r^2 + a^2 * cos(theta)^2 ≠ 0, r^2 - 2 * m * r + a^2 ≠ 0, sin(theta) ≠ 0`; FLRW flat `a(t) ≠ 0`, closed adds `r ≠ 0, 1 - r^2 ≠ 0, sin(theta) ≠ 0`, open adds `r ≠ 0, sin(theta) ≠ 0`; the angular sphere `sin(theta) ≠ 0`; the s2, s1 and rp1 transitions the coordinate the other chart cannot reach. Stereographic, plane, Euclidean and Minkowski charts add nothing. A transition composed with its reverse keeps only the inner condition, since a transition maps the overlap onto the overlap. Explicit divisors in the input (such as `oneform(1/r, …)`) are added too.
+- A repeated condition is simplified: `X^n ≠ 0` (n ≥ 1) is written `X ≠ 0` and dropped when `X ≠ 0` is already listed.
+- A condition goes inside a result only when the result is one call `f(…)`; a bare spinor `[…]` or a form such as `-sin(theta) * coframe(theta) ^ coframe(phi)` gets it after the whole result.
+- Not yet covered: metrics written out by hand get only their explicit divisors, not a det g condition, and the elementary-function ODE paths do not attach conditions.
+- New tests: `tests/test_chartdomain.py`. A source-mutation run disabled each new guard in turn (16 mutants: the zero-divisor opening, each Coulomb condition, the nonzero-constant skip, the simplification and its parenthesis and exponent checks, the one-call placement, the reverse-composition rule, three chart table entries, and the value and equation attachment sites); every mutant fails the new tests.
+
+Existing tests whose expected output changed (the conditional form replaces the unconditional one; no expectation was otherwise altered):
+
+- `test_audit_edges.test_named_coulomb_laws_admit_only_their_own_right_side`: the gamma law now ends `, given eta ≠ 0`.
+- `test_coulomb.test_gamma_modulus_identity_is_checked`: `, given eta ≠ 0`.
+- `test_coulomb.test_rutherford_modulus_from_the_exact_amplitude`: `, given k ≠ 0, sin(theta / 2) ≠ 0`.
+- `test_forms.test_hodge_star_and_inhomogeneous_maxwell`: the Schwarzschild Hodge star and `exterior(hodge(...)) = 0` carry `given r ≠ 0, r - 2 * m ≠ 0, sin(theta) ≠ 0`; the Hodge star's condition follows the whole form, since the form is not one call.
+- `test_kerr_ricci.test_kerr_ricci_and_einstein_vanish`: `ricci(0, …)` and `einstein(0, …)` carry the Kerr conditions `r^2 + a^2 * cos(theta)^2 ≠ 0, r^2 - 2 * m * r + a^2 ≠ 0, sin(theta) ≠ 0`.
+- `test_killing.test_schwarzschild_time_and_rotation_are_killing`: the Schwarzschild Killing fields and their Lie derivatives carry the Schwarzschild conditions.
+- `test_manifold.test_stereographic_and_plane_transitions_compose_to_the_identity`, `test_plane_cocycle_and_a_linear_jacobian` and `test_sphere_jacobian_determinant_and_inverse`: the s2 transition results carry `given u^2 + v^2 ≠ 0` and the s1 ones `given u ≠ 0`; the plane (r2) results are unchanged.
+- `test_metric.test_angular_sphere_has_scalar_curvature_two`: the angular sphere's metric, Ricci, scalar and the two identities carry `given sin(theta) ≠ 0`.
+- `test_metric.test_flrw_einstein_tensor_is_exact`: the flat FLRW metric and Einstein tensor carry `given a(t) ≠ 0`.
+- `test_metric.test_kerr_and_curved_flrw`: the closed FLRW results carry `given a(t) ≠ 0, r ≠ 0, 1 - r^2 ≠ 0, sin(theta) ≠ 0`, the open ones `given a(t) ≠ 0, r ≠ 0, sin(theta) ≠ 0`, and the Kerr metric the Kerr conditions.
+- `test_metric.test_schwarzschild_is_vacuum_with_the_kretschmann_scalar`: the Schwarzschild metric, `ricci(0)`, `einstein(0)`, the scalar `value(0)`, the Kretschmann value `rat(48 * m^2 / r^6)` and the two identities carry `given r ≠ 0, r - 2 * m ≠ 0, sin(theta) ≠ 0`. `r^6 ≠ 0` is not repeated once `r ≠ 0` is listed.
+- `test_tetrad.test_flrw_tetrad_spin_connection_and_dirac`: the FLRW tetrad results carry `given a(t) ≠ 0`, and the Dirac spinor `[…]` gets it after the list.
+
+Live-source spot-check, no value changed: CODATA 2022, 63 of 63 rows match the live NIST allascii table in value, uncertainty and unit; NIST ASD, 64 of 64 ionization energies match the live ie.pl CSV cell for cell; 90 of 90 PDG 2026 records match the live PDG API summary text (Delta(1232) is printed as the range 1230 to 1234, stored as 1232 ± 2 MeV by ruling); 620 further records from AME2020, NUBASE/IAEA, NCNR, NIST isotopic compositions, CIAAW, BIPM, WebBook, DDEP, ITS-90 and IAPWS were found as printed in their live sources (the scanned ITS-90 and IAPWS releases read from page images). Not checked: one scanned diamond conductivity value, and the CCCBDB ea2x and one WebBook page, which refused the fetch.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.188.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.189.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside. With L2 read as L2_step, completeness, density of the Hermite span and the spectral theorem for diagonal operators are checked with no premise; what would close each item is stated in GOAL.md. The multiplication-operator form of the spectral theorem and the box's Fourier completeness are checked too.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.

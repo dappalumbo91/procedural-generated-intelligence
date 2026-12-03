@@ -45,7 +45,7 @@ class AuditEdgeTests(unittest.TestCase):
         self.assertTrue(run("prove pi = 22/7").startswith("open("))
 
     def test_named_coulomb_laws_admit_only_their_own_right_side(self) -> None:
-        self.assertEqual(run("prove gammacabs2(eta) = pi * eta / sinh(pi * eta)"), "identity(gammacabs2(eta) = pi * eta / sinh(pi * eta))")
+        self.assertEqual(run("prove gammacabs2(eta) = pi * eta / sinh(pi * eta)"), "identity(gammacabs2(eta) = pi * eta / sinh(pi * eta), given eta ≠ 0)")
         for false in (
             "prove gammacabs2(eta) = pi",
             "prove gammacabs2(eta) = 3 * pi * eta / (exp(pi * eta) - exp((-pi) * eta))",

@@ -322,8 +322,25 @@ def _is_rutherford_identity(left: Term, right: Term) -> bool:
     return _matches_law(left, right, "rutherfordabs2", 3, ("eta", "k", "theta"), _RUTHERFORD_FORMS)
 
 
-def _identity_rule(left: Term, right: Term, rule_id: str, detail: str, prelude: tuple[str, ...]) -> Rule:
+def _identity_rule(
+    left: Term, right: Term, rule_id: str, detail: str, prelude: tuple[str, ...], conditions: tuple[str, ...] = ()
+) -> Rule:
     title = f"{pretty(left)} = {pretty(right)}"
+    if conditions:
+        given = ", ".join(conditions)
+        return Rule(
+            id=rule_id,
+            layer="base",
+            stage="quantity",
+            title=f"{title}, given {given}",
+            produces=f"identity({title}, given {given})",
+            detail_lines=(
+                *prelude,
+                detail,
+                f"This holds where {' and '.join(conditions)}. There the right side divides by 0, "
+                "so it is undefined and that case stays open.",
+            ),
+        )
     return Rule(
         id=rule_id,
         layer="base",
@@ -332,6 +349,49 @@ def _identity_rule(left: Term, right: Term, rule_id: str, detail: str, prelude: 
         produces=f"identity({title})",
         detail_lines=(*prelude, detail),
     )
+
+
+def _law_args(left: Term, right: Term, op: str) -> tuple[Term, ...]:
+    call = left if isinstance(left, App) and left.op == op else right
+    return call.args
+
+
+def _divisor_conditions(divisors: tuple[tuple[Term, str], ...]) -> tuple[str, ...] | None:
+    """Return the nonzero conditions still needed, or None when a divisor is exactly 0 here."""
+    from pgi.math.trans import _as_ratio, _has_free_var, _is_zero
+
+    out = []
+    for term, shown in divisors:
+        try:
+            value = eval_trans(term)
+        except (KernelError, NotExact, ValueError, ZeroDivisionError):
+            out.append(shown)
+            continue
+        if _is_zero(value):
+            return None
+        rat = _as_ratio(value)
+        if rat is not None and not _has_free_var(value) and rat.num != 0:
+            continue
+        out.append(shown)
+    return tuple(out)
+
+
+def _gamma_conditions(left: Term, right: Term) -> tuple[str, ...] | None:
+    # pi eta / sinh(pi eta) and the exponential form are 0 / 0 at eta = 0 (where |Gamma(1)|^2 = 1).
+    (eta,) = _law_args(left, right, "gammacabs2")
+    return _divisor_conditions(((eta, f"{pretty(eta)} ≠ 0"),))
+
+
+def _rutherford_conditions(left: Term, right: Term) -> tuple[str, ...] | None:
+    # eta^2 / (4 k^2 sin(theta/2)^4) divides by k and by sin(theta/2); for 0 <= theta <= pi this is theta ≠ 0.
+    from pgi.math.syntax import parse_term
+
+    _eta, k, theta = _law_args(left, right, "rutherfordabs2")
+    half = f"sin({pretty(theta)} / 2)"
+    return _divisor_conditions(((k, f"{pretty(k)} ≠ 0"), (parse_term(half), f"{half} ≠ 0")))
+
+
+_DIVIDES_BY_ZERO = "The law's right side divides by 0 at this argument, so it is undefined there and the claim stays open."
 
 
 def _open_rule(left: Term, right: Term, reason: str, prelude: tuple[str, ...] = ()) -> Rule:
@@ -350,6 +410,9 @@ def coulomb_equality_rules(left: Term, right: Term, left_value: object, right_va
     _standing()
     if _is_gamma_identity(left, right):
         gamma_abs2_identity()
+        conditions = _gamma_conditions(left, right)
+        if conditions is None:
+            return (_open_rule(left, right, _DIVIDES_BY_ZERO, prelude),)
         return (
             _identity_rule(
                 left,
@@ -357,10 +420,14 @@ def coulomb_equality_rules(left: Term, right: Term, left_value: object, right_va
                 "math.coulomb.gamma",
                 "The identity |Gamma(1 + i eta)|^2 = pi eta / sinh(pi eta) is a named symbol law for real eta, checked to be even and to agree with Gamma(z+1) = z Gamma(z).",
                 prelude,
+                conditions,
             ),
         )
     if _is_rutherford_identity(left, right):
         rutherford_abs2_identity()
+        conditions = _rutherford_conditions(left, right)
+        if conditions is None:
+            return (_open_rule(left, right, _DIVIDES_BY_ZERO, prelude),)
         return (
             _identity_rule(
                 left,
@@ -368,6 +435,7 @@ def coulomb_equality_rules(left: Term, right: Term, left_value: object, right_va
                 "math.coulomb.rutherford",
                 "The Rutherford amplitude is the exact Coulomb phase times -eta / (2 k sin(theta/2)^2). Its modulus squared is eta^2 / (4 k^2 sin(theta/2)^4), after the unimodular Gamma phase and the unimodular Coulomb logarithm cancel.",
                 prelude,
+                conditions,
             ),
         )
     if left_value == 0 and right_value == 0:

@@ -23,7 +23,7 @@ class ManifoldTests(unittest.TestCase):
                 seed=1,
             )
         )
-        self.assertEqual(sphere.claims[0].atom, "identity(u, v)")
+        self.assertEqual(sphere.claims[0].atom, "identity(u, v, given u^2 + v^2 ≠ 0)")
 
         circle = run(
             Request(
@@ -31,7 +31,7 @@ class ManifoldTests(unittest.TestCase):
                 seed=1,
             )
         )
-        self.assertEqual(circle.claims[0].atom, "identity(u)")
+        self.assertEqual(circle.claims[0].atom, "identity(u, given u ≠ 0)")
 
         plane = run(
             Request(
@@ -47,7 +47,7 @@ class ManifoldTests(unittest.TestCase):
                 seed=1,
             )
         )
-        self.assertEqual(projective.claims[0].atom, "identity(t)")
+        self.assertEqual(projective.claims[0].atom, "identity(t, given t ≠ 0)")
 
         involution = run(
             Request(
@@ -55,7 +55,7 @@ class ManifoldTests(unittest.TestCase):
                 seed=1,
             )
         )
-        self.assertEqual(involution.claims[0].atom, "identity(p, q)")
+        self.assertEqual(involution.claims[0].atom, "identity(p, q, given p^2 + q^2 ≠ 0)")
 
     def test_plane_cocycle_and_a_linear_jacobian(self) -> None:
         cocycle = run(
@@ -89,7 +89,7 @@ class ManifoldTests(unittest.TestCase):
         )
         self.assertEqual(
             proved.claims[0].atom,
-            "identity(compose(transition(s2, south, north), transition(s2, north, south)) = identity(u, v))",
+            "identity(compose(transition(s2, south, north), transition(s2, north, south)) = identity(u, v), given u^2 + v^2 ≠ 0)",
         )
 
     def test_sphere_jacobian_determinant_and_inverse(self) -> None:
@@ -98,7 +98,7 @@ class ManifoldTests(unittest.TestCase):
         )
         self.assertEqual(
             determinant.claims[0].atom,
-            "rat(-1 / (u^4 + 2 * u^2 * v^2 + v^4))",
+            "rat(-1 / (u^4 + 2 * u^2 * v^2 + v^4), given u^2 + v^2 ≠ 0)",
         )
         closed = run(
             Request(
@@ -108,7 +108,7 @@ class ManifoldTests(unittest.TestCase):
         )
         self.assertEqual(
             closed.claims[0].atom,
-            "identity(det(jacobian(transition(s2, north, south))) = -1 / (u^2 + v^2)^2)",
+            "identity(det(jacobian(transition(s2, north, south))) = -1 / (u^2 + v^2)^2, given u^2 + v^2 ≠ 0)",
         )
 
         inverse = transition_map("s2", "north", "south")

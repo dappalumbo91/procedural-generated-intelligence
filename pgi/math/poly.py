@@ -892,22 +892,44 @@ def _condition_line(conditions: tuple[str, ...]) -> str:
 
 
 
+def _is_single_call(atom: str) -> bool:
+    """True when the whole atom is one call f(...), so a condition can go inside its parentheses.
+
+    -sin(theta) * coframe(theta) ^ coframe(phi) ends in ")" but is not one call.
+    """
+    head = atom.find("(")
+    if head <= 0 or not atom.endswith(")") or not atom[:head].replace("_", "a").isalnum():
+        return False
+    depth = 0
+    for index, char in enumerate(atom[head:], start=head):
+        depth += {"(": 1, ")": -1}.get(char, 0)
+        if depth == 0:
+            return index == len(atom) - 1
+    return False
+
+
 def with_conditions(rules: tuple[Rule, ...], conditions: tuple[str, ...]) -> tuple[Rule, ...]:
     """Attach the side conditions to every settled result; an open result is left as it is."""
     if not conditions:
         return rules
     out = []
     for rule in rules:
-        if rule.produces.startswith("open(") or not rule.produces.endswith(")"):
+        if rule.produces.startswith("open("):
             out.append(rule)
             continue
+        # f(...) takes the conditions inside its parentheses; a bare value such as a spinor [a, b, c, d] gets them after it.
+        produced = (
+            f"{rule.produces[:-1]}, given {_given(conditions)})"
+            if _is_single_call(rule.produces)
+            else f"{rule.produces}, given {_given(conditions)}"
+        )
         out.append(
             Rule(
                 id=rule.id,
                 layer=rule.layer,
                 stage=rule.stage,
                 title=f"{rule.title}, given {_given(conditions)}",
-                produces=f"{rule.produces[:-1]}, given {_given(conditions)})",
+                produces=produced,
                 detail_lines=(*rule.detail_lines, _condition_line(conditions)),
             )
         )

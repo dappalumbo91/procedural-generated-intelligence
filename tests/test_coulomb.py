@@ -35,7 +35,7 @@ class CoulombTests(unittest.TestCase):
         )
         self.assertEqual(
             proved.claims[0].atom,
-            "identity(gammacabs2(eta) = 2 * pi * eta / (exp(pi * eta) - exp((-pi) * eta)))",
+            "identity(gammacabs2(eta) = 2 * pi * eta / (exp(pi * eta) - exp((-pi) * eta)), given eta ≠ 0)",
         )
 
     def test_rutherford_modulus_from_the_exact_amplitude(self) -> None:
@@ -47,7 +47,7 @@ class CoulombTests(unittest.TestCase):
         )
         self.assertEqual(
             proved.claims[0].atom,
-            "identity(rutherfordabs2(eta, k, theta) = eta^2 / (4 * k^2 * sin(theta / 2)^4))",
+            "identity(rutherfordabs2(eta, k, theta) = eta^2 / (4 * k^2 * sin(theta / 2)^4), given k ≠ 0, sin(theta / 2) ≠ 0)",
         )
 
     def test_false_coulomb_claim_stays_open(self) -> None:

@@ -20,15 +20,15 @@ class KillingTests(unittest.TestCase):
     def test_schwarzschild_time_and_rotation_are_killing(self) -> None:
         self.assertEqual(
             run(Request(ask="what is killingfield(schwarzschild, t)", seed=1)).claims[0].atom,
-            "vector(1, 0, 0, 0)",
+            "vector(1, 0, 0, 0, given r ≠ 0, r - 2 * m ≠ 0, sin(theta) ≠ 0)",
         )
         self.assertEqual(
             run(Request(ask="what is killingfield(schwarzschild, phi)", seed=1)).claims[0].atom,
-            "vector(0, 0, 0, 1)",
+            "vector(0, 0, 0, 1, given r ≠ 0, r - 2 * m ≠ 0, sin(theta) ≠ 0)",
         )
         self.assertEqual(
             run(Request(ask="what is killingfield(schwarzschild, jx)", seed=1)).claims[0].atom,
-            "vector(0, 0, -sin(phi), -cos(theta) * cos(phi) / sin(theta))",
+            "vector(0, 0, -sin(phi), -cos(theta) * cos(phi) / sin(theta), given r ≠ 0, r - 2 * m ≠ 0, sin(theta) ≠ 0)",
         )
         self.assertEqual(
             run(
@@ -37,7 +37,7 @@ class KillingTests(unittest.TestCase):
                     seed=1,
                 )
             ).claims[0].atom,
-            "identity(lie(killingfield(schwarzschild, t), metric(schwarzschild)) = 0)",
+            "identity(lie(killingfield(schwarzschild, t), metric(schwarzschild)) = 0, given r ≠ 0, r - 2 * m ≠ 0, sin(theta) ≠ 0)",
         )
         self.assertEqual(
             run(
@@ -46,7 +46,7 @@ class KillingTests(unittest.TestCase):
                     seed=1,
                 )
             ).claims[0].atom,
-            "identity(lie(killingfield(schwarzschild, phi), metric(schwarzschild)) = 0)",
+            "identity(lie(killingfield(schwarzschild, phi), metric(schwarzschild)) = 0, given r ≠ 0, r - 2 * m ≠ 0, sin(theta) ≠ 0)",
         )
         self.assertEqual(
             run(
@@ -55,7 +55,7 @@ class KillingTests(unittest.TestCase):
                     seed=1,
                 )
             ).claims[0].atom,
-            "identity(lie(killingfield(schwarzschild, jx), metric(schwarzschild)) = 0)",
+            "identity(lie(killingfield(schwarzschild, jx), metric(schwarzschild)) = 0, given r ≠ 0, r - 2 * m ≠ 0, sin(theta) ≠ 0)",
         )
         self.assertEqual(
             run(
@@ -64,7 +64,7 @@ class KillingTests(unittest.TestCase):
                     seed=1,
                 )
             ).claims[0].atom,
-            "identity(lie(killingfield(schwarzschild, jy), metric(schwarzschild)) = 0)",
+            "identity(lie(killingfield(schwarzschild, jy), metric(schwarzschild)) = 0, given r ≠ 0, r - 2 * m ≠ 0, sin(theta) ≠ 0)",
         )
 
     def test_euclidean_rotation_is_killing_and_a_dilation_is_not(self) -> None:

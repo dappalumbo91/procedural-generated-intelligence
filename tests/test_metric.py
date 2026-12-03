@@ -115,24 +115,24 @@ class MetricTests(unittest.TestCase):
 
     def test_angular_sphere_has_scalar_curvature_two(self) -> None:
         metric = run(Request(ask="what is metric(s2, angular)", seed=1))
-        self.assertEqual(metric.claims[0].atom, "g([[1, 0], [0, sin(theta)^2]])")
+        self.assertEqual(metric.claims[0].atom, "g([[1, 0], [0, sin(theta)^2]], given sin(theta) ≠ 0)")
         self.assertEqual(
             run(Request(ask="what is scalar(metric(s2, angular))", seed=1)).claims[0].atom,
-            "value(2)",
+            "value(2, given sin(theta) ≠ 0)",
         )
         ricci = run(
             Request(ask="prove ricci(metric(s2, angular)) = metric(s2, angular)", seed=1)
         )
         self.assertEqual(
             ricci.claims[0].atom,
-            "identity(ricci(metric(s2, angular)) = metric(s2, angular))",
+            "identity(ricci(metric(s2, angular)) = metric(s2, angular), given sin(theta) ≠ 0)",
         )
         scalar = run(
             Request(ask="prove scalar(metric(s2, angular)) = 2", seed=1)
         )
         self.assertEqual(
             scalar.claims[0].atom,
-            "identity(scalar(metric(s2, angular)) = 2)",
+            "identity(scalar(metric(s2, angular)) = 2, given sin(theta) ≠ 0)",
         )
 
 
@@ -140,46 +140,46 @@ class MetricTests(unittest.TestCase):
         metric = run(Request(ask="what is metric(schwarzschild)", seed=1))
         self.assertEqual(
             metric.claims[0].atom,
-            "g([[(2 * m - r) / r, 0, 0, 0], [0, -r / (2 * m - r), 0, 0], [0, 0, r^2, 0], [0, 0, 0, sin(theta)^2 * r^2]])",
+            "g([[(2 * m - r) / r, 0, 0, 0], [0, -r / (2 * m - r), 0, 0], [0, 0, r^2, 0], [0, 0, 0, sin(theta)^2 * r^2]], given r ≠ 0, r - 2 * m ≠ 0, sin(theta) ≠ 0)",
         )
         ricci = run(Request(ask="what is ricci(metric(schwarzschild))", seed=1))
-        self.assertEqual(ricci.claims[0].atom, "ricci(0)")
+        self.assertEqual(ricci.claims[0].atom, "ricci(0, given r ≠ 0, r - 2 * m ≠ 0, sin(theta) ≠ 0)")
         proved = run(
             Request(ask="prove ricci(metric(schwarzschild)) = 0", seed=1)
         )
         self.assertEqual(
             proved.claims[0].atom,
-            "identity(ricci(metric(schwarzschild)) = 0)",
+            "identity(ricci(metric(schwarzschild)) = 0, given r ≠ 0, r - 2 * m ≠ 0, sin(theta) ≠ 0)",
         )
         scalar = run(Request(ask="what is scalar(metric(schwarzschild))", seed=1))
-        self.assertEqual(scalar.claims[0].atom, "value(0)")
+        self.assertEqual(scalar.claims[0].atom, "value(0, given r ≠ 0, r - 2 * m ≠ 0, sin(theta) ≠ 0)")
         kretschmann = run(
             Request(ask="what is kretschmann(metric(schwarzschild))", seed=1)
         )
-        self.assertEqual(kretschmann.claims[0].atom, "rat(48 * m^2 / r^6)")
+        self.assertEqual(kretschmann.claims[0].atom, "rat(48 * m^2 / r^6, given r ≠ 0, r - 2 * m ≠ 0, sin(theta) ≠ 0)")
         self.assertIn("Kretschmann", kretschmann.text(lod=2))
         proved_k = run(
             Request(ask="prove kretschmann(metric(schwarzschild)) = 48 * m^2 / r^6", seed=1)
         )
         self.assertEqual(
             proved_k.claims[0].atom,
-            "identity(kretschmann(metric(schwarzschild)) = 48 * m^2 / r^6)",
+            "identity(kretschmann(metric(schwarzschild)) = 48 * m^2 / r^6, given r ≠ 0, r - 2 * m ≠ 0, sin(theta) ≠ 0)",
         )
         einstein = run(
             Request(ask="what is einstein(metric(schwarzschild))", seed=1)
         )
-        self.assertEqual(einstein.claims[0].atom, "einstein(0)")
+        self.assertEqual(einstein.claims[0].atom, "einstein(0, given r ≠ 0, r - 2 * m ≠ 0, sin(theta) ≠ 0)")
 
     def test_flrw_einstein_tensor_is_exact(self) -> None:
         metric = run(Request(ask="what is metric(flrw)", seed=1))
         self.assertEqual(
             metric.claims[0].atom,
-            "g([[-1, 0, 0, 0], [0, a(t)^2, 0, 0], [0, 0, a(t)^2, 0], [0, 0, 0, a(t)^2]])",
+            "g([[-1, 0, 0, 0], [0, a(t)^2, 0, 0], [0, 0, a(t)^2, 0], [0, 0, 0, a(t)^2]], given a(t) ≠ 0)",
         )
         einstein = run(Request(ask="what is einstein(metric(flrw))", seed=1))
         self.assertEqual(
             einstein.claims[0].atom,
-            "g([[3 * d(a(t), t)^2 / a(t)^2, 0, 0, 0], [0, -2 * a(t) * d(a(t), t, 2) - d(a(t), t)^2, 0, 0], [0, 0, -2 * a(t) * d(a(t), t, 2) - d(a(t), t)^2, 0], [0, 0, 0, -2 * a(t) * d(a(t), t, 2) - d(a(t), t)^2]])",
+            "g([[3 * d(a(t), t)^2 / a(t)^2, 0, 0, 0], [0, -2 * a(t) * d(a(t), t, 2) - d(a(t), t)^2, 0, 0], [0, 0, -2 * a(t) * d(a(t), t, 2) - d(a(t), t)^2, 0], [0, 0, 0, -2 * a(t) * d(a(t), t, 2) - d(a(t), t)^2]], given a(t) ≠ 0)",
         )
         self.assertIn("Einstein", einstein.text(lod=2))
 
@@ -187,27 +187,27 @@ class MetricTests(unittest.TestCase):
         closed = run(Request(ask="what is metric(flrw, closed)", seed=1))
         self.assertEqual(
             closed.claims[0].atom,
-            "g([[-1, 0, 0, 0], [0, -a(t)^2 / (r^2 - 1), 0, 0], [0, 0, a(t)^2 * r^2, 0], [0, 0, 0, a(t)^2 * sin(theta)^2 * r^2]])",
+            "g([[-1, 0, 0, 0], [0, -a(t)^2 / (r^2 - 1), 0, 0], [0, 0, a(t)^2 * r^2, 0], [0, 0, 0, a(t)^2 * sin(theta)^2 * r^2]], given a(t) ≠ 0, r ≠ 0, 1 - r^2 ≠ 0, sin(theta) ≠ 0)",
         )
         closed_einstein = run(Request(ask="what is einstein(metric(flrw, closed))", seed=1))
         self.assertEqual(
             closed_einstein.claims[0].atom,
-            "g([[(3 * d(a(t), t)^2 + 3) / a(t)^2, 0, 0, 0], [0, (2 * a(t) * d(a(t), t, 2) + d(a(t), t)^2 + 1) / (r^2 - 1), 0, 0], [0, 0, -2 * a(t) * d(a(t), t, 2) * r^2 - d(a(t), t)^2 * r^2 - r^2, 0], [0, 0, 0, 2 * a(t) * d(a(t), t, 2) * cos(theta)^2 * r^2 + d(a(t), t)^2 * cos(theta)^2 * r^2 - 2 * a(t) * d(a(t), t, 2) * r^2 - d(a(t), t)^2 * r^2 + cos(theta)^2 * r^2 - r^2]])",
+            "g([[(3 * d(a(t), t)^2 + 3) / a(t)^2, 0, 0, 0], [0, (2 * a(t) * d(a(t), t, 2) + d(a(t), t)^2 + 1) / (r^2 - 1), 0, 0], [0, 0, -2 * a(t) * d(a(t), t, 2) * r^2 - d(a(t), t)^2 * r^2 - r^2, 0], [0, 0, 0, 2 * a(t) * d(a(t), t, 2) * cos(theta)^2 * r^2 + d(a(t), t)^2 * cos(theta)^2 * r^2 - 2 * a(t) * d(a(t), t, 2) * r^2 - d(a(t), t)^2 * r^2 + cos(theta)^2 * r^2 - r^2]], given a(t) ≠ 0, r ≠ 0, 1 - r^2 ≠ 0, sin(theta) ≠ 0)",
         )
         opened = run(Request(ask="what is metric(flrw, open)", seed=1))
         self.assertEqual(
             opened.claims[0].atom,
-            "g([[-1, 0, 0, 0], [0, a(t)^2 / (r^2 + 1), 0, 0], [0, 0, a(t)^2 * r^2, 0], [0, 0, 0, a(t)^2 * sin(theta)^2 * r^2]])",
+            "g([[-1, 0, 0, 0], [0, a(t)^2 / (r^2 + 1), 0, 0], [0, 0, a(t)^2 * r^2, 0], [0, 0, 0, a(t)^2 * sin(theta)^2 * r^2]], given a(t) ≠ 0, r ≠ 0, sin(theta) ≠ 0)",
         )
         open_einstein = run(Request(ask="what is einstein(metric(flrw, open))", seed=1))
         self.assertEqual(
             open_einstein.claims[0].atom,
-            "g([[(3 * d(a(t), t)^2 - 3) / a(t)^2, 0, 0, 0], [0, (-2 * a(t) * d(a(t), t, 2) - d(a(t), t)^2 + 1) / (r^2 + 1), 0, 0], [0, 0, -2 * a(t) * d(a(t), t, 2) * r^2 - d(a(t), t)^2 * r^2 + r^2, 0], [0, 0, 0, 2 * a(t) * d(a(t), t, 2) * cos(theta)^2 * r^2 + d(a(t), t)^2 * cos(theta)^2 * r^2 - 2 * a(t) * d(a(t), t, 2) * r^2 - d(a(t), t)^2 * r^2 - cos(theta)^2 * r^2 + r^2]])",
+            "g([[(3 * d(a(t), t)^2 - 3) / a(t)^2, 0, 0, 0], [0, (-2 * a(t) * d(a(t), t, 2) - d(a(t), t)^2 + 1) / (r^2 + 1), 0, 0], [0, 0, -2 * a(t) * d(a(t), t, 2) * r^2 - d(a(t), t)^2 * r^2 + r^2, 0], [0, 0, 0, 2 * a(t) * d(a(t), t, 2) * cos(theta)^2 * r^2 + d(a(t), t)^2 * cos(theta)^2 * r^2 - 2 * a(t) * d(a(t), t, 2) * r^2 - d(a(t), t)^2 * r^2 - cos(theta)^2 * r^2 + r^2]], given a(t) ≠ 0, r ≠ 0, sin(theta) ≠ 0)",
         )
         kerr = run(Request(ask="what is metric(kerr)", seed=1))
         self.assertEqual(
             kerr.claims[0].atom,
-            "g([[(-cos(theta)^2 * a^2 + 2 * m * r - r^2) / (cos(theta)^2 * a^2 + r^2), 0, 0, (2 * cos(theta)^2 * a * m * r - 2 * a * m * r) / (cos(theta)^2 * a^2 + r^2)], [0, (cos(theta)^2 * a^2 + r^2) / (a^2 - 2 * m * r + r^2), 0, 0], [0, 0, cos(theta)^2 * a^2 + r^2, 0], [(2 * cos(theta)^2 * a * m * r - 2 * a * m * r) / (cos(theta)^2 * a^2 + r^2), 0, 0, (-cos(theta)^4 * a^4 + 2 * cos(theta)^4 * a^2 * m * r - cos(theta)^4 * a^2 * r^2 + cos(theta)^2 * a^4 - 4 * cos(theta)^2 * a^2 * m * r - cos(theta)^2 * r^4 + 2 * a^2 * m * r + a^2 * r^2 + r^4) / (cos(theta)^2 * a^2 + r^2)]])",
+            "g([[(-cos(theta)^2 * a^2 + 2 * m * r - r^2) / (cos(theta)^2 * a^2 + r^2), 0, 0, (2 * cos(theta)^2 * a * m * r - 2 * a * m * r) / (cos(theta)^2 * a^2 + r^2)], [0, (cos(theta)^2 * a^2 + r^2) / (a^2 - 2 * m * r + r^2), 0, 0], [0, 0, cos(theta)^2 * a^2 + r^2, 0], [(2 * cos(theta)^2 * a * m * r - 2 * a * m * r) / (cos(theta)^2 * a^2 + r^2), 0, 0, (-cos(theta)^4 * a^4 + 2 * cos(theta)^4 * a^2 * m * r - cos(theta)^4 * a^2 * r^2 + cos(theta)^2 * a^4 - 4 * cos(theta)^2 * a^2 * m * r - cos(theta)^2 * r^4 + 2 * a^2 * m * r + a^2 * r^2 + r^4) / (cos(theta)^2 * a^2 + r^2)]], given r^2 + a^2 * cos(theta)^2 ≠ 0, r^2 - 2 * m * r + a^2 ≠ 0, sin(theta) ≠ 0)",
         )
 
 

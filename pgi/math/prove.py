@@ -42,6 +42,7 @@ from pgi.math.tetrad import eval_tetrad_result, has_tetrad, tetrad_equality_rule
 from pgi.math.continuum import eval_continuum_result, has_continuum, continuum_equality_rules, continuum_value_rule, side_as_continuum
 from pgi.math.coulomb import eval_coulomb_result, has_coulomb, coulomb_equality_rules, coulomb_value_rule, side_as_coulomb
 from pgi.math.stokes import eval_stokes_result, has_stokes, stokes_equality_rules, stokes_value_rule, side_as_stokes
+from pgi.math.chartdomain import geometric_conditions
 from pgi.math.poly import eval_sym_result, has_symbolic, nonzero_conditions, sym_equality_rules, sym_value_rule, with_conditions
 from pgi.math.trans import (
     enclose_term,
@@ -558,7 +559,7 @@ def _tetrad_value(term: Term, anchors: dict[str, Theorem]) -> tuple[Rule, ...]:
         result = eval_tetrad_result(body)
     except NotExact as exc:
         return (_note(str(exc)),)
-    return (tetrad_value_rule(term, result, prelude),)
+    return with_conditions((tetrad_value_rule(term, result, prelude),), geometric_conditions(body))
 
 
 def _tetrad_equation(equation: Eq, anchors: dict[str, Theorem]) -> tuple[Rule, ...]:
@@ -575,7 +576,10 @@ def _tetrad_equation(equation: Eq, anchors: dict[str, Theorem]) -> tuple[Rule, .
         right_value = side_as_tetrad(right_body)
     except NotExact as exc:
         return (_note(str(exc)),)
-    return tetrad_equality_rules(equation.left, equation.right, left_value, right_value, prelude)
+    return with_conditions(
+        tetrad_equality_rules(equation.left, equation.right, left_value, right_value, prelude),
+        geometric_conditions(left_body, right_body),
+    )
 
 def _stokes_value(term: Term, anchors: dict[str, Theorem]) -> tuple[Rule, ...]:
     substituted = _substitute(term, anchors)
@@ -668,7 +672,7 @@ def _killing_value(term: Term, anchors: dict[str, Theorem]) -> tuple[Rule, ...]:
         result = eval_killing_result(body)
     except NotExact as exc:
         return (_note(str(exc)),)
-    return (killing_value_rule(term, result, prelude),)
+    return with_conditions((killing_value_rule(term, result, prelude),), geometric_conditions(body))
 
 
 def _killing_equation(equation: Eq, anchors: dict[str, Theorem]) -> tuple[Rule, ...]:
@@ -685,7 +689,10 @@ def _killing_equation(equation: Eq, anchors: dict[str, Theorem]) -> tuple[Rule, 
         right_value = side_as_killing(right_body)
     except NotExact as exc:
         return (_note(str(exc)),)
-    return killing_equality_rules(equation.left, equation.right, left_value, right_value, prelude)
+    return with_conditions(
+        killing_equality_rules(equation.left, equation.right, left_value, right_value, prelude),
+        geometric_conditions(left_body, right_body),
+    )
 
 
 def _forms_value(term: Term, anchors: dict[str, Theorem]) -> tuple[Rule, ...]:
@@ -696,7 +703,7 @@ def _forms_value(term: Term, anchors: dict[str, Theorem]) -> tuple[Rule, ...]:
         result = eval_forms_result(body)
     except NotExact as exc:
         return (_note(str(exc)),)
-    return (forms_value_rule(term, result, prelude),)
+    return with_conditions((forms_value_rule(term, result, prelude),), geometric_conditions(body))
 
 
 def _forms_equation(equation: Eq, anchors: dict[str, Theorem]) -> tuple[Rule, ...]:
@@ -713,7 +720,10 @@ def _forms_equation(equation: Eq, anchors: dict[str, Theorem]) -> tuple[Rule, ..
         right_value = side_as_forms(right_body)
     except NotExact as exc:
         return (_note(str(exc)),)
-    return forms_equality_rules(equation.left, equation.right, left_value, right_value, prelude)
+    return with_conditions(
+        forms_equality_rules(equation.left, equation.right, left_value, right_value, prelude),
+        geometric_conditions(left_body, right_body),
+    )
 
 
 
@@ -920,7 +930,7 @@ def _manifold_value(term: Term, anchors: dict[str, Theorem]) -> tuple[Rule, ...]
         result = eval_man_result(body)
     except NotExact as exc:
         return (_note(str(exc)),)
-    return (man_value_rule(term, result, prelude),)
+    return with_conditions((man_value_rule(term, result, prelude),), geometric_conditions(body))
 
 
 def _manifold_equation(equation: Eq, anchors: dict[str, Theorem]) -> tuple[Rule, ...]:
@@ -937,7 +947,10 @@ def _manifold_equation(equation: Eq, anchors: dict[str, Theorem]) -> tuple[Rule,
         right_value = side_as_man_or_field(right_body)
     except NotExact as exc:
         return (_note(str(exc)),)
-    return man_equality_rules(equation.left, equation.right, left_value, right_value, prelude)
+    return with_conditions(
+        man_equality_rules(equation.left, equation.right, left_value, right_value, prelude),
+        geometric_conditions(left_body, right_body),
+    )
 
 
 def _matrix_closed(term: Term, anchors: dict[str, Theorem]) -> tuple[Term, tuple[str, ...]] | None:

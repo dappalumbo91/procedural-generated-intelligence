@@ -1999,3 +1999,10 @@ The spectral theorem is built for every self-adjoint operator on a separable Hil
 Hydrogen's self-adjointness is proved through Hardy's inequality and Kato-Rellich, the partial-wave decomposition and the C^2 regularity of eigenfunctions are checked, and sigma_ess(H) = [0, oo) follows with coulombpt, using the cited Kummer-function asymptotics. Absolute continuity on (0, oo) is still cited. None of the four is marked closed.
 
 `python -m unittest discover -s tests -v` finished 604 tests, 0 failures, about 927.87 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — Audit fixes, slice 4 pgi-0.189.0
+
+The Rutherford law holds given k ≠ 0 and sin(θ/2) ≠ 0, the gamma law given η ≠ 0, and results built from a named chart carry the chart's nonzero conditions (Schwarzschild, Kerr, FLRW, the angular sphere, the s1, s2 and rp1 transitions); at a zero divisor the claim stays open. Repeated conditions such as r^6 ≠ 0 beside r ≠ 0 are dropped. Fifteen existing tests changed only toward the conditional form; they are listed in RESULTS.md. A live-source spot-check of CODATA, NIST ASD, PDG and 620 other records found no difference. No rule, label or limit changed, no record was added or removed, and the four open items are unchanged.
+
+`python -m unittest discover -s tests -v` finished 615 tests, 0 failures.
+

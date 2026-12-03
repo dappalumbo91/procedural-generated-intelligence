@@ -35,15 +35,15 @@ class TetradTests(unittest.TestCase):
     def test_flrw_tetrad_spin_connection_and_dirac(self) -> None:
         self.assertEqual(
             run(Request(ask="prove tetradmetric(tetrad(flrw)) = metric(flrw)", seed=1)).claims[0].atom,
-            "identity(tetradmetric(tetrad(flrw)) = metric(flrw))",
+            "identity(tetradmetric(tetrad(flrw)) = metric(flrw), given a(t) ≠ 0)",
         )
         self.assertEqual(
             run(Request(ask="prove torsion(tetrad(flrw)) = 0", seed=1)).claims[0].atom,
-            "identity(torsion(tetrad(flrw)) = 0)",
+            "identity(torsion(tetrad(flrw)) = 0, given a(t) ≠ 0)",
         )
         self.assertEqual(
             run(Request(ask="what is dirac(tetrad(flrw), spinor(1, 0, 0, 0))", seed=1)).claims[0].atom,
-            "[0, 0, -3/2 * d(a(t), t) / a(t), 0]",
+            "[0, 0, -3/2 * d(a(t), t) / a(t), 0], given a(t) ≠ 0",
         )
         self.assertEqual(
             run(Request(ask="prove torsion(tetrad(flrw)) = 1", seed=1)).claims[0].atom,
