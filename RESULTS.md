@@ -1413,9 +1413,15 @@ Kaye & Laby 2.2.5 prints surface tensions in mN m⁻¹. The board now holds γ a
 
 A new fluids gap, surface tensions of liquids other than water, opens and closes with this slice. That adds 29 records.
 
+### Fluids: composition of dry air (Kaye & Laby)
+
+Kaye & Laby 3.1.4 (version 2.0, 2012) prints recommended amount fractions N₂ `0.78082 ± 0.00012`, O₂ `0.20945 ± 0.00012`, and Ar `0.009332 ± 0.000006` mol/mol, with no coverage level stated, and beside them the CIPM 81/91 values `0.78101`, `0.20939`, and `0.00917`; both columns are stored. It also prints the IPCC (2007) 2005 mixing ratios CO₂ `379 ± 0.65` ×10⁻⁶, CH₄ `1774 ± 1.8` ×10⁻⁹, and N₂O `319 ± 0.12` ×10⁻⁹, and the noble gases and H₂ from the US Standard Atmosphere (Ne `18.18`, He `5.24`, Kr `1.14`, Xe `0.087`, H₂ `0.5` ×10⁻⁶) beside the rounded CIPM 81/91 values (`18.2`, `5.2`, `1.1`, `0.1`, `0.5`, and CO `0.2` µmol/mol). Nothing is summed or normalised.
+
+A new fluids gap, composition of dry air, opens and closes with this slice. That adds 20 records.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.166.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.167.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.

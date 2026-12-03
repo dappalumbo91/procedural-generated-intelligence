@@ -78,7 +78,7 @@ Learned modules, if they are added later, supply intuition and candidate links. 
 
 ## Where the work stands
 
-Rule version `pgi-0.166.0`.
+Rule version `pgi-0.167.0`.
 
 In the kernel now:
 
@@ -234,6 +234,7 @@ The records live in `pgi/corpus/records.py`. Each one has a source. Experimental
 | `kayelaby_solgas.*`, `kayelaby_solsolid.*` | Solubilities in water | Kaye & Laby 3.6.1 and 3.6.2 (Wayback copy). Mole-fraction solubilities of 17 gases at 293.15 K and 101.325 kPa partial pressure, e.g. O₂ `2.501` ×10⁻⁵, N₂ `1.274` ×10⁻⁵, CO₂ `0.654` ×10⁻³, plus O₂, N₂, CO₂ at 273.15 and 333.15 K; solubilities of 12 solids at 293.15 K as 100 m_B/m_w, e.g. NaCl `36.0`, KNO₃ `31.6`, sucrose `203.9`. No uncertainty is printed. |
 | `kayelaby_vp.*` | Vapour pressure of water | Kaye & Laby 3.4.2 (Wayback copy), tabulated by the source from the Wagner–Pruss (1993) equation. p in kPa at t₉₀ = 0, 10, …, 100, 150, 200, 300, 360 °C, e.g. `0.6112`, `2.3392`, `101.42`, `18 666`; and the temperature at 101.325 kPa, `372.124 K`. No uncertainty is printed. |
 | `kayelaby_st.*` | Surface tensions | Kaye & Laby 2.2.5 (Wayback copy). γ in mN m⁻¹: 10 liquid metals at their melting points, e.g. Hg `489`, Fe `1862`; liquid O₂ `13.40` and N₂ `5.99`; 13 organic liquids at 20 °C, e.g. ethanol `22.39`, benzene `28.88`; water against air at 0, 20, 25, 100 °C, e.g. `72.75` at 20 °C, kept beside IAPWS 2014. No uncertainty is printed. |
+| `kayelaby_air.*` | Composition of dry air | Kaye & Laby 3.1.4 v2.0 (Wayback copy). Recommended N₂ `0.78082 ± 0.00012`, O₂ `0.20945 ± 0.00012`, Ar `0.009332 ± 0.000006` mol/mol beside CIPM 81/91 `0.78101`, `0.20939`, `0.00917`; IPCC 2005 CO₂ `379 ± 0.65` ×10⁻⁶, CH₄ `1774 ± 1.8` ×10⁻⁹, N₂O `319 ± 0.12` ×10⁻⁹; Ne, He, Kr, Xe, H₂ (and CO) from the US Standard Atmosphere and CIPM 81/91 columns. |
 | `gw150914.*` | Measured anchors | GWTC-1, Phys. Rev. X 9, 031040 (2019), Table III, via the GWOSC event API: source-frame `m_1 = 35.6 +4.7 −3.1`, `m_2 = 30.6 +3.0 −4.4`, chirp mass `28.6 +1.7 −1.5`, final mass `63.1 +3.4 −3.0` solar masses, final spin, radiated energy `3.1 ± 0.4` solar-mass c², `χ_eff`, `d_L = 440 +150 −170` Mpc, and `z`. Medians with 90% credible intervals. |
 | `bound.gw170817_speed_of_gravity` | Experimental bound | Abbott et al., ApJL 848, L13 (2017), Eq. (2): `−3 × 10^-15 ≤ (v_GW − v_EM)/v_EM ≤ +7 × 10^-16`, from the 1.74 s delay of GRB 170817A, D = 26 Mpc, and an emission lag between 0 and 10 s. |
 | `open.cosmological_constant` | Open problem | Weinberg, Rev. Mod. Phys. 61, 1 (1989), is the named statement of the mismatch between cutoff-dependent vacuum-energy estimates and the observed cosmological constant. No ratio is stored. A later number has to name its cutoff and its source. |

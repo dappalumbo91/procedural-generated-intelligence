@@ -2455,6 +2455,20 @@ class KayelabyStB21Tests(unittest.TestCase):
         self.assertEqual(kl.value_text, "72.75")
         self.assertNotEqual(kl.id, iapws.id)
 
+class KayelabyAirB21Tests(unittest.TestCase):
+    def test_values_as_printed(self) -> None:
+        n2 = quantity("kayelaby_air.n2_recommended")
+        self.assertEqual((n2.value_text, n2.uncertainty_text, n2.uncertainty_kind), ("0.78082", "0.00012", "uncertainty as printed, level not stated"))
+        self.assertEqual(quantity("kayelaby_air.ar_recommended").value, Fraction(9332, 10**6))
+        self.assertEqual(quantity("kayelaby_air.co2_ipcc2005").uncertainty_text, "0.65")
+        self.assertEqual(quantity("kayelaby_air.xe_uss1976").value_text, "0.087")
+        self.assertEqual(quantity("kayelaby_air.ne_cipm8191").uncertainty_kind, "no uncertainty printed")
+        self.assertNotIn("kayelaby_air.co_uss1976", {item.id for item in QUANTITIES})
+
+    def test_disagreements_stay_visible(self) -> None:
+        self.assertNotEqual(quantity("kayelaby_air.ar_recommended").value, quantity("kayelaby_air.ar_cipm8191").value)
+        self.assertNotEqual(quantity("kayelaby_air.ne_uss1976").value, quantity("kayelaby_air.ne_cipm8191").value)
+
 class Gw150914Tests(unittest.TestCase):
     def test_intervals_are_ninety_percent_and_well_formed(self) -> None:
         for item in QUANTITIES:

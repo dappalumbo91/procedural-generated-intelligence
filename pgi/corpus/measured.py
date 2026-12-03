@@ -7147,7 +7147,57 @@ KAYELABY_ST_B21: tuple[Quantity, ...] = (
 )
 
 
-QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19 + CMD3_2023_B19 + AUGER2020_B20 + SEARS1992_SCATTERING_B20 + HUBBELL1995_B20 + NIST_ISO_B20 + KAYELABY_RHO_BP_B20 + KAYELABY_EXPANSION_B20 + KAYELABY_BOND_B21 + KAYELABY_SOLUBILITY_B21 + KAYELABY_VP_B21 + KAYELABY_ST_B21
+_KL_314_SOURCE = "Kaye & Laby, Tables of Physical and Chemical Constants, Section 3.1.4 Composition of the Earth's atmosphere (National Physical Laboratory, online edition, Version 2.0, updated 16 October 2012; M. Milton)."
+_KL_314_WB = "https://web.archive.org/web/20170112165456/http://www.kayelaby.npl.co.uk/chemistry/3_1/3_1_4.html"
+_KL_314_REC = "The page says the recommended values 'are based on measured values of oxygen (Machta 1970) and argon (Park 2004) and nitrogen which is calculated by completion. For reference, we also include the CIPM 81/91 values (Giacomo 1982).' Values are amount fractions in mol/mol."
+_KL_314_GHG = "The page says the greenhouse-gas values were 'given by the IPCC (2007) for the volume mixing ratios in 2005'; the 'Change since 1998' column is not stored."
+_KL_314_NOBLE = "The page says the noble-gas values are from Glueckauf (1951), 'reproduced in the US Standard Atmosphere (1976) and \"rounded\" before incorporation in the CIPM 81/91 formula (Giacomo 1982).' Both columns are kept as printed."
+
+
+def _air(key: str, name: str, value: str, unc: str, unit: str, notes: tuple[str, ...]) -> Quantity:
+    return _q(
+        f"kayelaby_air.{key}",
+        name,
+        f"x({key.split('_')[0]})",
+        value,
+        unc,
+        unit,
+        kind="uncertainty as printed, level not stated" if unc else _KL_KIND,
+        source=_KL_314_SOURCE,
+        edition=_KL_EDITION,
+        url=_KL_NPL,
+        retrieved_from=_KL_314_WB,
+        keys=("composition of dry air", "atmospheric composition", "kaye and laby"),
+        phrases=("composition of dry air", "composition of the atmosphere", name.lower()),
+        notes=notes + (_KL_RETIRED,),
+    )
+
+
+KAYELABY_AIR_B21: tuple[Quantity, ...] = (
+    _air("n2_recommended", "amount fraction of N2 in air, recommended value (Kaye & Laby 3.1.4)", "0.78082", "0.00012", "mol/mol", ("Printed as 0.78082 ± 0.00012 in the 'Recommended values and uncertainties' column; no coverage level is stated.", _KL_314_REC)),
+    _air("o2_recommended", "amount fraction of O2 in air, recommended value (Kaye & Laby 3.1.4)", "0.20945", "0.00012", "mol/mol", ("Printed as 0.20945 ± 0.00012 in the 'Recommended values and uncertainties' column; no coverage level is stated.", _KL_314_REC)),
+    _air("ar_recommended", "amount fraction of Ar in air, recommended value (Kaye & Laby 3.1.4)", "0.009332", "0.000006", "mol/mol", ("Printed as 0.009332 ± 0.000006 in the 'Recommended values and uncertainties' column; no coverage level is stated.", _KL_314_REC)),
+    _air("n2_cipm8191", "amount fraction of N2 in air, CIPM 81/91 value (Kaye & Laby 3.1.4)", "0.78101", "", "mol/mol", ("Printed as 0.78101 in the 'Values from CIPM 81/91' column.", _KL_314_REC)),
+    _air("o2_cipm8191", "amount fraction of O2 in air, CIPM 81/91 value (Kaye & Laby 3.1.4)", "0.20939", "", "mol/mol", ("Printed as 0.20939 in the 'Values from CIPM 81/91' column.", _KL_314_REC)),
+    _air("ar_cipm8191", "amount fraction of Ar in air, CIPM 81/91 value (Kaye & Laby 3.1.4)", "0.00917", "", "mol/mol", ("Printed as 0.00917 in the 'Values from CIPM 81/91' column.", _KL_314_REC)),
+    _air("co2_ipcc2005", "CO2 volume mixing ratio in 2005, IPCC 2007 (Kaye & Laby 3.1.4)", "379", "0.65", "1e-6 m^3/m^3", ("Printed as 379 ± 0.65 [10^-6 m^3/m^3], 2005 value; no coverage level is stated.", _KL_314_GHG)),
+    _air("ch4_ipcc2005", "CH4 volume mixing ratio in 2005, IPCC 2007 (Kaye & Laby 3.1.4)", "1774", "1.8", "1e-9 m^3/m^3", ("Printed as 1774 ± 1.8 [10^-9 m^3/m^3], 2005 value; no coverage level is stated.", _KL_314_GHG)),
+    _air("n2o_ipcc2005", "N2O volume mixing ratio in 2005, IPCC 2007 (Kaye & Laby 3.1.4)", "319", "0.12", "1e-9 m^3/m^3", ("Printed as 319 ± 0.12 [10^-9 m^3/m^3], 2005 value; no coverage level is stated.", _KL_314_GHG)),
+    _air("ne_uss1976", "neon in air, US Standard Atmosphere 1976 value (Kaye & Laby 3.1.4)", "18.18", "", "1e-6 m^3/m^3", ("Printed as 18.18 in the 'Values from US Standard Atmosphere' column (10^-6 m^3/m^3).", _KL_314_NOBLE)),
+    _air("he_uss1976", "helium in air, US Standard Atmosphere 1976 value (Kaye & Laby 3.1.4)", "5.24", "", "1e-6 m^3/m^3", ("Printed as 5.24 in the 'Values from US Standard Atmosphere' column (10^-6 m^3/m^3).", _KL_314_NOBLE)),
+    _air("kr_uss1976", "krypton in air, US Standard Atmosphere 1976 value (Kaye & Laby 3.1.4)", "1.14", "", "1e-6 m^3/m^3", ("Printed as 1.14 in the 'Values from US Standard Atmosphere' column (10^-6 m^3/m^3).", _KL_314_NOBLE)),
+    _air("xe_uss1976", "xenon in air, US Standard Atmosphere 1976 value (Kaye & Laby 3.1.4)", "0.087", "", "1e-6 m^3/m^3", ("Printed as 0.087 in the 'Values from US Standard Atmosphere' column (10^-6 m^3/m^3).", _KL_314_NOBLE)),
+    _air("h2_uss1976", "hydrogen in air, US Standard Atmosphere 1976 value (Kaye & Laby 3.1.4)", "0.5", "", "1e-6 m^3/m^3", ("Printed as 0.5 in the 'Values from US Standard Atmosphere' column (10^-6 m^3/m^3).", _KL_314_NOBLE)),
+    _air("ne_cipm8191", "neon in air, CIPM 81/91 value (Kaye & Laby 3.1.4)", "18.2", "", "umol/mol", ("Printed as 18.2 in the 'Values from CIPM 81/91' column (µmol/mol).", _KL_314_NOBLE)),
+    _air("he_cipm8191", "helium in air, CIPM 81/91 value (Kaye & Laby 3.1.4)", "5.2", "", "umol/mol", ("Printed as 5.2 in the 'Values from CIPM 81/91' column (µmol/mol).", _KL_314_NOBLE)),
+    _air("kr_cipm8191", "krypton in air, CIPM 81/91 value (Kaye & Laby 3.1.4)", "1.1", "", "umol/mol", ("Printed as 1.1 in the 'Values from CIPM 81/91' column (µmol/mol).", _KL_314_NOBLE)),
+    _air("xe_cipm8191", "xenon in air, CIPM 81/91 value (Kaye & Laby 3.1.4)", "0.1", "", "umol/mol", ("Printed as 0.1 in the 'Values from CIPM 81/91' column (µmol/mol).", _KL_314_NOBLE)),
+    _air("h2_cipm8191", "hydrogen in air, CIPM 81/91 value (Kaye & Laby 3.1.4)", "0.5", "", "umol/mol", ("Printed as 0.5 in the 'Values from CIPM 81/91' column (µmol/mol).", _KL_314_NOBLE)),
+    _air("co_cipm8191", "carbon monoxide in air, CIPM 81/91 value (Kaye & Laby 3.1.4)", "0.2", "", "umol/mol", ("Printed as 0.2 in the 'Values from CIPM 81/91' column (µmol/mol); the US Standard Atmosphere column prints '-' for CO, so no USS value is stored.", _KL_314_NOBLE)),
+)
+
+
+QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19 + CMD3_2023_B19 + AUGER2020_B20 + SEARS1992_SCATTERING_B20 + HUBBELL1995_B20 + NIST_ISO_B20 + KAYELABY_RHO_BP_B20 + KAYELABY_EXPANSION_B20 + KAYELABY_BOND_B21 + KAYELABY_SOLUBILITY_B21 + KAYELABY_VP_B21 + KAYELABY_ST_B21 + KAYELABY_AIR_B21
 BOUNDS = BOUNDS + IUPAC_ATOMIC_WEIGHT_INTERVALS + HIGGS_WIDTH_BOUNDS + NULL_BOUNDS + GPA_BOUND + COULOMB_BOUNDS + NULL_B13_BOUNDS + NUFIT_PMNS + COMPASS15_BOUNDS + AUGER2020_BOUNDS_B20
 
 
