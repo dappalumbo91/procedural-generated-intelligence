@@ -1923,3 +1923,9 @@ Coulomb's radial operators are checked to have no eigenvalues in (0, oo), for ev
 The spectral theorem is checked in multiplication-operator form on L2_step for real step and locally Lipschitz multipliers, with the Fourier transform as the unitary sum (-i)^n P_n, the momentum's spectrum R and the free Hamiltonian's spectrum [0, oo) without eigenvalues. Completeness of the Fourier basis of the periodic box is checked through Fejer's kernel, so the free field's box premise no longer cites it. The infinite-volume limit is not built. None of the four is marked closed.
 
 `python -m unittest discover -s tests -v` finished 582 tests, 0 failures, about 935.16 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — The free field in infinite volume pgi-0.180.0
+
+The free scalar field of mass m > 0 is built in infinite volume in one space dimension, on the Fock space over L2_step(R): phi(f) for every f in L2_step(R) with a checked bound, H_0 = dGamma(omega) with spectrum {0} U [m, oo), and the box two-point functions converging to it. Interacting fields and higher dimensions are not built. None of the four is marked closed.
+
+`python -m unittest discover -s tests -v` finished 584 tests, 0 failures, about 929.32 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.

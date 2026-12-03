@@ -691,4 +691,8 @@ def uniform_theorem(name: str) -> UniformTheorem:
         return MULTOP_THEOREMS[name]()
     if name in BOX_FOURIER_THEOREMS:
         return BOX_FOURIER_THEOREMS[name]()
+    from pgi.math.freefield import THEOREMS as FREE_FIELD_THEOREMS
+
+    if name in FREE_FIELD_THEOREMS:
+        return FREE_FIELD_THEOREMS[name]()
     raise NotExact("this uniform theorem is not in the kernel")

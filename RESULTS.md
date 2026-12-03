@@ -1504,9 +1504,13 @@ A real step function s acts on step functions exactly (on the common refinement)
 
 Fejer's kernel is |sum_{j<=N} e^{ijt}|^2/(N + 1) (checked as Laurent identities for N <= 6 and by the pair count), so it is positive with mean 1. |sin(t/2)| >= |t|/4 on |t| <= pi (x - x^3/6 >= x/2 for x^2 <= 3, pi^2 < 12) gives F_N <= min(N + 1, 16/((N + 1) t^2)), and min(a, b) <= a^{1/4} b^{3/4} gives sup |sigma_N f - f| <= 10 L/sqrt(N + 1) for L-Lipschitz f (256 <= 100 pi). Ramps of width eps put a step function within sqrt(2 eps/3) of a Lipschitz function, so trigonometric polynomials are dense in L2_step of the box and the Fourier basis is complete. The free field's box premises now point to this check.
 
+### The free field in infinite volume
+
+Fock space is built over the Hermite basis of L2_step(R), which the Fourier unitary keeps. For f in L2_step(R), h_f = M_{omega^{-1/2}} F f, with omega^{-1/2} <= m^{-1/2} and (omega^{-1/2})' = -(k/2) omega^{-5/2} (given omega^{1/2} != 0), so ||h_f||^2 <= ||f||^2/m and phi(f) = (a^dagger(h_f) + a(h_f))/sqrt(2) obeys ||phi(f) v||^2 <= (2N + 1) ||f||^2 ||v||^2/m on N-particle vectors. dGamma(omega) is multiplication by omega(k_1) + ... + omega(k_n) on each sector, so H_0 is self-adjoint with spectrum {0} U [m, oo). The box two-point functions are Riemann sums with spacing 2 pi/l of a Lipschitz integrand with Gaussian tails and converge to the infinite-volume one. Interacting fields and higher space dimensions are not built.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.179.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.180.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside. With L2 read as L2_step, completeness, density of the Hermite span and the spectral theorem for diagonal operators are checked with no premise; what would close each item is stated in GOAL.md. The multiplication-operator form of the spectral theorem and the box's Fourier completeness are checked too.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.
