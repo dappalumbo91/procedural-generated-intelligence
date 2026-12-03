@@ -1899,3 +1899,9 @@ Refusal tests for the anchor source requirement, the exponent limit, division by
 
 `python -m unittest discover -s tests -v` finished 561 tests, 0 failures.
 
+
+## 2026-12-02 — Coulomb's continuous spectrum and phi(x) as a distribution pgi-0.176.0
+
+Every E >= 0 is shown to be in the Coulomb spectrum by checked Weyl sequences, and the regular continuum waves have checked series with a coefficient majorant for every l; self-adjointness, Weyl's criterion and the nature of the continuous spectrum are cited. phi(x) on the box is built as an operator-valued distribution with ||phi(f) v||^2 <= (2N + 1) ||f||^2 ||v||^2/m, and is checked not to be an operator. None of the four is closed.
+
+`python -m unittest discover -s tests -v` finished 565 tests, 0 failures, about 981.64 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.

@@ -662,4 +662,11 @@ def uniform_theorem(name: str) -> UniformTheorem:
 
     if name in SMEARED_THEOREMS:
         return SMEARED_THEOREMS[name]()
+    from pgi.math.coulombcont import THEOREMS as COULOMB_CONT_THEOREMS
+    from pgi.math.fielddist import THEOREMS as FIELD_DIST_THEOREMS
+
+    if name in COULOMB_CONT_THEOREMS:
+        return COULOMB_CONT_THEOREMS[name]()
+    if name in FIELD_DIST_THEOREMS:
+        return FIELD_DIST_THEOREMS[name]()
     raise NotExact("this uniform theorem is not in the kernel")

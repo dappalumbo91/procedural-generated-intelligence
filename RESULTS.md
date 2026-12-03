@@ -1480,9 +1480,15 @@ Tests for refusals that a source-mutation run showed no test was pinning down. N
 - Each new test was run against its guard disabled and fails then. Three guards still pass with their own check removed, because an earlier check refuses the same input first: the two logarithm checks in the elementary-atom reduction, which no closed input reaches, and the non-positive check in the logarithm interval, which the logarithm series check backs.
 - A completeness gap, recorded and not built: `exp(log(2)) = 2` stays open, since exp of a logarithm is not reduced.
 
+### Coulomb's continuous spectrum, and phi(x) as a distribution
+
+For H = -Delta/2 - 1/r, every E = k^2/2 with k rational is an approximate eigenvalue of each radial operator h_l. The Weyl vector is u(r) = g((r - R^2)/R) e^{ikr} with g(y) = (1 - y^2)^3, which is C^2 and supported away from r = 0. The product rule (-d^2/2 - k^2/2)(g e^{ikr}) = e^{ikr}(-g''/2 - i k g') is checked, the bump moments are exact (G_0 = 2048/3003, G_1 = 1024/385, G_2 = 1024/35), and the four terms of ||(h_l - E) u||/||u|| are compared with eps/4 through their squares; k = 1, l = 0 to 1/10 needs R = 128. So [0, oo) lies in the spectrum, given the cited self-adjointness, Weyl's criterion, closedness of the spectrum and the partial-wave decomposition. The reverse inclusion, the absence of eigenvalues in (0, oo) and absolute continuity are cited. The regular continuum wave u = sum a_n rho^{n+l+1} obeys n (n + 2l + 1) a_n = 2 eta a_{n-1} - a_{n-2}, checked for symbolic n, l and eta, with |a_n| <= (2|eta| + 1)^n/n!, so it is a checked real at every rational rho.
+
+On the periodic box, phi(f) = int phi(x) f(x) dx satisfies ||phi(f) v||^2 <= (2N + 1) ||f||^2 ||v||^2/m on N-particle vectors, from Bessel's inequality, omega_k >= m and the number bounds of the smeared field, so phi is an operator-valued distribution. phi(x) itself is not an operator: ||phi_K(x) Omega||^2 >= (1/8) sum_{k <= K} 1/(k + M) is unbounded, with each dyadic block of the harmonic sum at least 1/2. Every mode solves the Klein-Gordon equation. The infinite-volume limit is not built.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.175.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.176.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.
