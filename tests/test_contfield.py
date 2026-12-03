@@ -21,7 +21,7 @@ class CoulombContinuumTests(unittest.TestCase):
     def test_theorems_check(self) -> None:
         for name in (*coulombcont.THEOREMS, *fielddist.THEOREMS):
             self.assertTrue(uniform_theorem(name).checks, name)
-        self.assertIn("given the cited self-adjointness of H", run("what is uniform(coulomb_weyl)"))
+        self.assertIn("given absolute continuity on (0, oo)", run("what is uniform(coulomb_weyl)"))
         self.assertIn("sigma_ess = [0, oo)", coulombcont.coulomb_weyl().premise)
 
     def test_weyl_radius_meets_the_tolerance(self) -> None:

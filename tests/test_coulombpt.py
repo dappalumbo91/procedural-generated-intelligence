@@ -19,8 +19,8 @@ class CoulombPointTests(unittest.TestCase):
         for name in coulombpt.THEOREMS:
             theorem = uniform_theorem(name)
             self.assertTrue(theorem.checks, name)
-            self.assertIn("C^2 regularity", theorem.premise)
-            self.assertIn("sigma_ess in [0, oo) and absolute continuity are cited", theorem.premise)
+            self.assertIn("checked in pgi.math.hydrogen", theorem.premise)
+            self.assertIn("absolute continuity on (0, oo), cited", theorem.premise)
             self.assertTrue(run(f"what is uniform({name})").startswith("forall("), name)
 
     def test_energy_radius(self) -> None:

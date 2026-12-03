@@ -703,4 +703,8 @@ def uniform_theorem(name: str) -> UniformTheorem:
 
     if name in SPECTRAL_THEOREMS:
         return SPECTRAL_THEOREMS[name]()
+    from pgi.math.hydrogen import THEOREMS as HYDROGEN_THEOREMS
+
+    if name in HYDROGEN_THEOREMS:
+        return HYDROGEN_THEOREMS[name]()
     raise NotExact("this uniform theorem is not in the kernel")

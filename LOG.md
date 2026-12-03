@@ -1993,3 +1993,9 @@ That is 77 records.
 The spectral theorem is built for every self-adjoint operator on a separable Hilbert space, bounded or not, through the Cayley transform, Herglotz's theorem and the cyclic decomposition: each is unitarily a multiplication operator by a real function. None of the four is marked closed.
 
 `python -m unittest discover -s tests -v` finished 602 tests, 0 failures, about 964.35 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-03 — Hydrogen: Kato-Rellich, partial waves and the essential spectrum pgi-0.188.0
+
+Hydrogen's self-adjointness is proved through Hardy's inequality and Kato-Rellich, the partial-wave decomposition and the C^2 regularity of eigenfunctions are checked, and sigma_ess(H) = [0, oo) follows with coulombpt, using the cited Kummer-function asymptotics. Absolute continuity on (0, oo) is still cited. None of the four is marked closed.
+
+`python -m unittest discover -s tests -v` finished 604 tests, 0 failures, about 927.87 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.

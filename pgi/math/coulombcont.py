@@ -33,8 +33,9 @@ from pgi.math.poly import MPoly
 from pgi.math.rational import Ratio
 
 PREMISE = (
-    "the cited self-adjointness of H and h_l (Kato-Rellich), Weyl's criterion, closedness of the spectrum and the"
-    " partial-wave decomposition; sigma_ess = [0, oo) in the upper direction and absolute continuity are cited, not checked;"
+    "absolute continuity on (0, oo), Weyl's criterion and closedness of the spectrum, cited, not checked; the self-adjointness"
+    " of H and h_l (Kato-Rellich), the partial-wave decomposition and sigma_ess = [0, oo) in the upper direction are checked"
+    " in pgi.math.hydrogen, the last using the cited Kummer-function asymptotics;"
     " [0, oo) in sigma_ess and no eigenvalues in (0, oo) are checked in pgi.math.coulombpt"
 )
 

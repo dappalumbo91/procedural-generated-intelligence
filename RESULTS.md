@@ -1546,9 +1546,13 @@ Two new gaps, acidity constants from a named table and water's ionic product ver
 
 For self-adjoint A, ||(A -+ i) w||^2 = ||A w||^2 + ||w||^2, so the Cayley transform U = (A - i)(A + i)^{-1} is unitary; (1 - U)(A + i) w = 2 i w and (1 + U)(A + i) w = 2 A w (checked) give A = i (1 + U)(1 - U)^{-1} with 1 not an eigenvalue. For a unitary U the sequence <U^n v, v> is positive definite, its Fejer means are the norms ||sum e^{-ij theta} U^j v||^2/(N + 1) >= 0, and the limit functional is integration against a measure mu_v on the circle (Herglotz). p(U) v -> p(e^{i theta}) is unitary onto L2(mu_v), the separable space splits into countably many cyclic subspaces, and U becomes multiplication by e^{i theta}; then i (1 + z)/(1 - z) = -s/(1 - c) for z = c + i s (checked, given c != 1) makes A multiplication by a real measurable function, with its projection-valued measure and Borel functional calculus.
 
+### Hydrogen: Hardy, Kato-Rellich, partial waves, regularity, and sigma_ess
+
+div(x/|x|^2) = 1/|x|^2 on R^3 (checked, given x != 0) gives Hardy's inequality int |u|^2/|x|^2 <= 4 int |grad u|^2, and (e d - 2 w)^2 >= 0 makes -1/|x| relatively bounded by -Delta with bound 0. ||(A + i mu) w||^2 = ||A w||^2 + mu^2 ||w||^2 and the Neumann series (given 1 - q != 0) prove Kato-Rellich, so H = -Delta/2 - 1/|x| is self-adjoint on dom(-Delta). Delta(f(r) h) = (f'' + 2 (l + 1) f'/r) h for harmonic h of degree l and the substitution f = u/r^{l+1} (both checked) give the radial operators; the harmonics of degree l number 2l + 1 (checked) and are dense on S^2 by Bernstein polynomials (moments checked for n <= 5), so H is the sum of the h_l. Eigenfunctions are C^2. L/(2 r^2) - 1/r + 1/(2L) = (r - L)^2/(2 L r^2) (checked) bounds all large l uniformly below 0, and the Kummer recurrence (checked) gives the eigenvalues -1/(2 n^2) for the rest, so sigma_ess(H) lies in [0, oo). Absolute continuity on (0, oo) and the Kummer asymptotics stay cited.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.187.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.188.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside. With L2 read as L2_step, completeness, density of the Hermite span and the spectral theorem for diagonal operators are checked with no premise; what would close each item is stated in GOAL.md. The multiplication-operator form of the spectral theorem and the box's Fourier completeness are checked too.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.

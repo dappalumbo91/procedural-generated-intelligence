@@ -35,8 +35,8 @@ from pgi.math.kernel import NotExact
 from pgi.math.rational import Ratio
 
 PREMISE = (
-    "the cited self-adjointness of h_l, C^2 regularity of its eigenfunctions and the partial-wave decomposition of H;"
-    " sigma_ess in [0, oo) and absolute continuity are cited, not checked"
+    "absolute continuity on (0, oo), cited, not checked; the self-adjointness of h_l, C^2 regularity of its eigenfunctions and the partial-wave"
+    " decomposition of H are checked in pgi.math.hydrogen"
 )
 
 _THEOREMS: dict[str, UniformTheorem] = {}
