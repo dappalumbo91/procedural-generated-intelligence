@@ -174,6 +174,9 @@ def eval_rat(term: Term) -> RatTheorem:
         if exp.value.den != 1:
             raise NotExact("this exponent is not a closed integer")
         return rat_pow(base, exp.value.num)
+    arity = 1 if term.op == "neg" else 2
+    if len(term.args) != arity:
+        raise KernelError(f"{term.op} takes {arity} argument(s), not {len(term.args)}")
     args = tuple(eval_rat(arg) for arg in term.args)
     if term.op == "add":
         return rat_add(args[0], args[1])

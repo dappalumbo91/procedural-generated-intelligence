@@ -130,8 +130,11 @@ class Quantity:
 
 
 def parse_decimal(text: str) -> Fraction:
-    """Read a decimal as printed, with spaces between digit groups and an
-    optional e exponent, and return the exact rational it names."""
+    """Read a number as printed and return the exact rational it names.
+
+    The text is either a decimal, with spaces between digit groups and an
+    optional e exponent, or an exact fraction a/b as a source prints it (a
+    nuclear spin such as 3/2). A fraction is exact; nothing is rounded."""
     cleaned = text.replace(" ", "").replace("\u2212", "-").lstrip("+")
     if not cleaned or "..." in cleaned or "(" in cleaned:
         raise ValueError(f"not an exact decimal: {text!r}")
@@ -6594,7 +6597,7 @@ NIST_ISO_B20: tuple[Quantity, ...] = (
 
 
 _KL_TABLE = "The table 'Symbols, atomic weights, atomic numbers, densities, melting points and boiling points (pressure 101.325 kN m^{-2}) of the elements' has columns Element, Symbol, Atomic No., Atomic weight, Density rho/(kg m^-3), Melting point theta/degC, Boiling point theta/degC."
-_KL_K = "A double dagger marks a value in kelvins: the page footnote reads 'This and other values marked K are in kelvins.'"
+_KL_K = "The value is marked K. The page's double-dagger footnote reads 'This and other values marked K are in kelvins.'"
 
 
 def _rho(key: str, element: str, value: str, row: str) -> Quantity:
@@ -6723,6 +6726,9 @@ _KL_EXP_DEF = "The page says 'In this section, expansivity data only are given',
 _KL_ANISO = "An asterisk marks an element the page calls 'Crystallographically anisotropic. Data are for isotropic polycrystalline bodies.'"
 
 
+_KL_EXP_COLUMNS = {"Elements": "100, 200, 293, 500, 800, 1100 and 1500", "Metal alloys": "100, 200, 293, 500, 800 and 1100"}
+
+
 def _lin(key: str, material: str, temp: str, value: str, row: str, star: bool = False, table: str = "Elements") -> Quantity:
     return _q(
         f"kayelaby_exp.{key}_{temp}k",
@@ -6739,7 +6745,7 @@ def _lin(key: str, material: str, temp: str, value: str, row: str, star: bool = 
         keys=("thermal expansion coefficient", "linear expansivity", "kaye and laby"),
         phrases=(f"thermal expansion coefficient of {material}", f"linear expansivity of {material}", "thermal expansion coefficients"),
         notes=(
-            f"The '{table}' table under 'Coefficients of linear expansion of solids' prints alpha/(10^-6 K^-1) at 100, 200, 293, 500, 800, 1100 and 1500 K; the {temp} K entry for {material} is {value}.",
+            f"The '{table}' table under 'Coefficients of linear expansion of solids' prints alpha/(10^-6 K^-1) at {_KL_EXP_COLUMNS.get(table, _KL_EXP_COLUMNS['Elements'])} K; the {temp} K entry for {material} is {value}.",
             f"The transcribed row is '{row}'.",
             _KL_EXP_DEF,
         ) + ((_KL_ANISO,) if star else ()) + (_KL_RETIRED,),

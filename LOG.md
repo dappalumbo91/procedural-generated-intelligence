@@ -1867,3 +1867,10 @@ x^k e^{-beta x^2/2} for 0 < beta < 2 is the L2 limit of partial sums in the Herm
 L2 in the kernel is now L2_step, the completion of rational step functions with exact inner products. Gaussian integrals over rational intervals are Cauchy reals with a modulus proved for every N. Indicators are approached by midpoint sums of shifted Gaussians with an explicit bound, so the Hermite span is dense in L2_step and the oscillator is essentially self-adjoint there with sum P_n = 1, given cited classical analysis steps. That L2_step is Lebesgue L2(R) is cited. None of the four is marked closed.
 
 `python -m unittest discover -s tests -v` finished 527 tests, 0 failures, about 931.57 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — Audit fixes, slice 1 pgi-0.171.0
+
+A full audit pass on logic, functions and data. Fixed: the exponential enclosure tail in `trans.py` (an undercount that let a false comparison through), the special values of sin and cos at q * pi + r (the constant r was skipped, so `cos(pi + 1) = -1` was proved), division by a negative enclosure (the reciprocal's ends were swapped and the kernel refused it), the Coulomb named-law matchers in `coulomb.py` (they accepted false right sides), arity checks for `Int.neg` and the rational and real evaluators, closed integer powers in the real layer (`sqrt(2)^2` crashed), Eq.refl for identical transcendental sides, and a RecursionError on very deep input. Notes only: the `parse_decimal` docstring now names exact printed fractions (t1058u), the Kaye & Laby helium footnote quote, and the metal-alloys expansion columns. The regression tests are in `tests/test_audit_edges.py`. No limit was raised, no record was added or removed, and the four open items are unchanged.
+
+`python -m unittest discover -s tests -v` finished 538 tests, 0 failures.
+

@@ -220,7 +220,9 @@ def _justified(theorem: Theorem) -> bool:
     if rule == "Int.neg":
         if premises or not isinstance(formula.left, App) or formula.left.op != "neg":
             return False
-        inner = formula.left.args[0] if formula.left.args else None
+        if len(formula.left.args) != 1:
+            return False
+        inner = formula.left.args[0]
         return isinstance(inner, IntLit) and formula.right == IntLit(-inner.n)
     if rule in BY_RULE:
         return not premises and _schema_ok(BY_RULE[rule], formula)

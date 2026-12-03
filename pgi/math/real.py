@@ -182,8 +182,14 @@ def eval_real(term: Term) -> RealTheorem:
         return real_sqrt(eval_real(term.args[0]))
     if term.op == "root":
         return real_of_algebraic(term)
+    if term.op in {"sqrt", "neg"} and len(term.args) != 1:
+        raise KernelError(f"{term.op} takes one argument, not {len(term.args)}")
     if term.op == "neg":
         return real_neg(eval_real(term.args[0]))
+    if term.op == "pow" and len(term.args) == 2:
+        return _real_pow(term)
+    if len(term.args) != 2:
+        raise KernelError(f"{term.op} takes two arguments, not {len(term.args)}")
     left = eval_real(term.args[0])
     right = eval_real(term.args[1])
     if term.op == "add":
@@ -195,6 +201,35 @@ def eval_real(term: Term) -> RealTheorem:
     if term.op == "div":
         return real_div(left, right)
     raise KernelError(term.op)
+
+
+def _real_pow(term: App) -> RealTheorem:
+    """A closed integer power, as repeated real_mul (or real_div for a negative exponent).
+
+    The exponent has to evaluate to an exact integer, the same exponent limit as
+    the rational layer applies, and 0^0 stays open."""
+    from pgi.math.rational import eval_rat
+
+    exponent = eval_rat(term.args[1]).value
+    if exponent.den != 1:
+        raise NotExact("this exponent is not a closed integer")
+    power = exponent.num
+    if power > 32 or power < -32:
+        raise NotExact("this power exceeds the exponent limit")
+    base = eval_real(term.args[0])
+    one = real_of_rat(_ratio(1, 1))
+    if power == 0:
+        if _is_zero(base.form):
+            raise NotExact("0^0 stays open")
+        return one
+    if power < 0:
+        if _is_zero(base.form):
+            raise NotExact("division by zero")
+        base = real_div(one, base)
+    result = base
+    for _ in range(abs(power) - 1):
+        result = real_mul(result, base)
+    return result
 
 
 def real_of_rat(value: Ratio) -> RealTheorem:

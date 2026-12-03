@@ -576,17 +576,14 @@ def _pi_coeff(value: FExpr) -> Ratio | None:
     idx = value.body.num.names.index("pi")
     coeff = None
     for monom, c in value.body.num.terms:
-        if all((exp == 0 if i != idx else exp == 1) for i, exp in enumerate(monom)):
+        pi_exp = monom[idx] if idx < len(monom) else 0
+        if any(exp for i, exp in enumerate(monom) if i != idx):
+            return None
+        if pi_exp == 1:
             coeff = c
-        elif any(exp for i, exp in enumerate(monom) if i != idx or exp != 0):
-            # other terms
-            if not all(exp == 0 for i, exp in enumerate(monom) if i != idx) or monom[idx] != 0:
-                if monom[idx] == 0 and all(exp == 0 for exp in monom):
-                    # a constant term: not a pure multiple unless it's 0
-                    if c.num != 0:
-                        return None
-                else:
-                    return None
+        elif pi_exp != 0 or c.num != 0:
+            # a nonzero constant term (q * pi + r with r != 0) is not a pure multiple of pi
+            return None
     if coeff is None:
         return None
     den = value.body.den.constant()
@@ -1106,7 +1103,9 @@ def _exp_ratio(value: Ratio) -> tuple[Ratio, Ratio]:
         n += 1
         if _small(term):
             break
-    denom = _qsub(_ONE, _qdiv(value, _q(n + 2)))
+    # term is now y^n / n!, the first term not added. Every later ratio is y/(k+1) <= y/(n+1),
+    # so the tail is at most term / (1 - y/(n+1)). (Dividing by n + 2 here undercounted the tail.)
+    denom = _qsub(_ONE, _qdiv(value, _q(n + 1)))
     if denom.num <= 0:
         raise NotExact("this exponential enclosure did not get a tail bound")
     tail = _qdiv(term, denom)
@@ -1310,13 +1309,8 @@ def _iv_pow(value: Enclosure, exp: int) -> Enclosure:
 def _iv_div(left: Enclosure, right: Enclosure) -> Enclosure:
     if right.low.num <= 0 <= right.high.num:
         raise NotExact("this enclosure's denominator contains zero")
-    inv = Enclosure(_qdiv(_ONE, right.high), _qdiv(_ONE, right.low)) if right.low.num > 0 else Enclosure(_qdiv(_ONE, right.high), _qdiv(_ONE, right.low))
-    # if right is negative, 1/high (less negative, closer to 0) is the high end? 
-    # right in [a,b] with b<0: 1/b <= 1/x <= 1/a (since 1/a is more negative)
-    if right.high.num < 0:
-        inv = Enclosure(_qdiv(_ONE, right.low), _qdiv(_ONE, right.high))
-    else:
-        inv = Enclosure(_qdiv(_ONE, right.high), _qdiv(_ONE, right.low))
+    # For x in [a, b] with a and b of the same sign, 1/b <= 1/x <= 1/a (for b < 0 too: -1 <= 1/x <= -1/2 on [-2, -1]).
+    inv = Enclosure(_qdiv(_ONE, right.high), _qdiv(_ONE, right.low))
     return _iv_mul(left, inv)
 
 
@@ -1397,6 +1391,19 @@ def trans_equality_rules(
     prelude: tuple[str, ...] = (),
 ) -> tuple[Rule, ...]:
     title = f"{pretty(left)} = {pretty(right)}"
+    if left == right:
+        # Both sides are the same term and it evaluated with no open step, so Eq.refl applies
+        # even when the value is only known as an enclosure (pi = pi, exp(1) = exp(1)).
+        return (
+            Rule(
+                id="math.trans.eq",
+                layer="base",
+                stage="quantity",
+                title=title,
+                produces=f"identity({title})",
+                detail_lines=(*prelude, "Eq.refl: the two sides are the same term, and it evaluated with no open step."),
+            ),
+        )
     if _trans_eq(left_value, right_value):
         return (
             Rule(

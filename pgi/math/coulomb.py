@@ -288,22 +288,38 @@ def _rhs_is_zero(term: Term) -> bool:
     return isinstance(term, IntLit) and term.n == 0
 
 
-def _is_gamma_identity(left: Term, right: Term) -> bool:
-    def tagged(term: Term, name: str) -> bool:
-        return isinstance(term, App) and term.op == name
+def _admitted_form(template: str, names: tuple[str, ...], args: tuple[Term, ...]) -> Term | None:
+    """The admitted right-hand side, with the call's own arguments put in for the template names."""
+    from pgi.math.syntax import parse_term
 
-    if tagged(left, "gammacabs2") and _contains_op(right, frozenset({"sinh", "exp", "pi"})):
-        return True
-    if tagged(right, "gammacabs2") and _contains_op(left, frozenset({"sinh", "exp", "pi"})):
-        return True
+    text = template
+    for name, arg in zip(names, args):
+        text = text.replace("{" + name + "}", f"({pretty(arg)})")
+    return parse_term(text)
+
+
+# The only right-hand sides admitted for each named law. Any other side stays open.
+_GAMMA_FORMS = (
+    "pi * {eta} / sinh(pi * {eta})",
+    "2 * pi * {eta} / (exp(pi * {eta}) - exp((-pi) * {eta}))",
+)
+_RUTHERFORD_FORMS = ("{eta}^2 / (4 * {k}^2 * sin({theta} / 2)^4)",)
+
+
+def _matches_law(left: Term, right: Term, op: str, arity: int, names: tuple[str, ...], forms: tuple[str, ...]) -> bool:
+    for call, other in ((left, right), (right, left)):
+        if isinstance(call, App) and call.op == op and len(call.args) == arity:
+            if any(_admitted_form(form, names, call.args) == other for form in forms):
+                return True
     return False
 
 
-def _is_rutherford_identity(left: Term, right: Term) -> bool:
-    def tagged(term: Term, name: str) -> bool:
-        return isinstance(term, App) and term.op == name
+def _is_gamma_identity(left: Term, right: Term) -> bool:
+    return _matches_law(left, right, "gammacabs2", 1, ("eta",), _GAMMA_FORMS)
 
-    return tagged(left, "rutherfordabs2") or tagged(right, "rutherfordabs2")
+
+def _is_rutherford_identity(left: Term, right: Term) -> bool:
+    return _matches_law(left, right, "rutherfordabs2", 3, ("eta", "k", "theta"), _RUTHERFORD_FORMS)
 
 
 def _identity_rule(left: Term, right: Term, rule_id: str, detail: str, prelude: tuple[str, ...]) -> Rule:
@@ -354,7 +370,7 @@ def coulomb_equality_rules(left: Term, right: Term, left_value: object, right_va
                 prelude,
             ),
         )
-    if left_value == 0 and (right_value == 0 or _rhs_is_zero(right) or _rhs_is_zero(left)):
+    if left_value == 0 and right_value == 0:
         return (
             _identity_rule(
                 left,

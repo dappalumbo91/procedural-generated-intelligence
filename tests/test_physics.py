@@ -79,6 +79,12 @@ class QuantityLoadTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_decimal("0.1180(9)")
 
+    def test_parse_reads_an_exact_printed_fraction(self) -> None:
+        # Nuclear spins are printed as fractions such as 3/2; the parser reads them exactly.
+        self.assertEqual(parse_decimal("3/2"), Fraction(3, 2))
+        self.assertEqual(parse_decimal("7/2"), Fraction(7, 2))
+        self.assertEqual(quantity("ensdf.spin_li7").value, Fraction(3, 2))
+
 
 class Codata2022Tests(unittest.TestCase):
     def test_si_defining_constants_are_exact(self) -> None:
