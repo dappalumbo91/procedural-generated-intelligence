@@ -643,4 +643,8 @@ def uniform_theorem(name: str) -> UniformTheorem:
 
     if name in CLOSURE_THEOREMS:
         return CLOSURE_THEOREMS[name]()
+    from pgi.math.measure import THEOREMS as MEASURE_THEOREMS
+
+    if name in MEASURE_THEOREMS:
+        return MEASURE_THEOREMS[name]()
     raise NotExact("this uniform theorem is not in the kernel")

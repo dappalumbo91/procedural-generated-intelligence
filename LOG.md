@@ -1861,3 +1861,9 @@ That is 39 records.
 x^k e^{-beta x^2/2} for 0 < beta < 2 is the L2 limit of partial sums in the Hermite span with a checked bound for every cutoff, and the exact squared distance lies under it at 36 sampled widths, powers and cutoffs. Shifted Gaussians e^{-beta (x-a)^2/2} have a checked bound through the exponential, and composing the two gives a modulus for 0 < beta < 2. For beta >= 2 membership in the closure follows by doubling the base width, without a composed modulus. Density in all of L2(R) still needs L2 as the completion of step functions and a checked error function.
 
 `python -m unittest discover -s tests -v` finished 522 tests, 0 failures, about 914.23 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — A measure layer and density in L2_step pgi-0.170.0
+
+L2 in the kernel is now L2_step, the completion of rational step functions with exact inner products. Gaussian integrals over rational intervals are Cauchy reals with a modulus proved for every N. Indicators are approached by midpoint sums of shifted Gaussians with an explicit bound, so the Hermite span is dense in L2_step and the oscillator is essentially self-adjoint there with sum P_n = 1, given cited classical analysis steps. That L2_step is Lebesgue L2(R) is cited. None of the four is marked closed.
+
+`python -m unittest discover -s tests -v` finished 527 tests, 0 failures, about 931.57 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
