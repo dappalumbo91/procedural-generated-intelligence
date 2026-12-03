@@ -31,7 +31,7 @@ class DischargeTests(unittest.TestCase):
         self.assertNotIn("closedness", shown)
         for gone in ("Minkowski", "Tonelli", "Fubini", "standing value"):
             self.assertNotIn(gone, shown)
-        self.assertIn("given the cited Riemann calculus on compact intervals and boxes", shown)
+        self.assertEqual(shown, "forall(the Hermite span is dense in L2_step, the completion of the rational step functions)")
 
 
 class InfiniteModeFockTests(unittest.TestCase):

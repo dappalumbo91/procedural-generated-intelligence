@@ -19,10 +19,10 @@ lies in the closure of the Hermite span (hclosure), so every rational step funct
 dense in L2_step.  Translation invariance of the Gaussian integral and a rate for narrow Gaussians (beta >= 2) are
 checked in pgi.math.discharge; the Gaussian integral sqrt(pi) with the kernel's Machin pi, the exchange of the
 concrete series with the integral (in place of Tonelli), the reduction of the Fubini steps to compact boxes, and a
-mixed-difference bound in place of Minkowski's integral inequality are checked in pgi.math.exchange.  What stays cited
-is the Riemann calculus on compact intervals and boxes (the fundamental theorem and the chain rule, linearity and
-monotonicity, iterated integrals and differentiation under the integral for continuous integrands), and, apart from
-this theorem, that L2_step is Lebesgue L2(R).  Every algebraic identity and inequality between the explicit quantities is checked.
+mixed-difference bound in place of Minkowski's integral inequality are checked in pgi.math.exchange.  The Riemann
+calculus on compact intervals and boxes that these steps use is checked for their integrands in pgi.math.riemann, and
+the self-adjointness of the oscillator in L2_step in pgi.math.l2space.  What stays cited, apart from these theorems,
+is reading L2_step as Lebesgue L2(R).  Every algebraic identity and inequality between the explicit quantities is checked.
 """
 
 from __future__ import annotations
@@ -132,8 +132,10 @@ def interval_gauss_series() -> UniformTheorem:
     if "interval_gauss_series" in _THEOREMS:
         return _THEOREMS["interval_gauss_series"]
     from pgi.math.expreal import exp_cauchy
+    from pgi.math.riemann import series_class
 
     exp_cauchy()
+    series_class()
     checks = []
     x, n, k, Q = V("x"), V("n"), V("k"), V("Q")  # Q = x^{2n+k}, dQ/dx = (2n+k) Q / x
     m = add(mul(K(2), n), k, K(1))
@@ -143,7 +145,8 @@ def interval_gauss_series() -> UniformTheorem:
     checks.append(_rat_equal(d_anti, R(Q), "d/dx x^{2n+k+1}/(2n+k+1) = x^{2n+k} for symbolic n, k: the series integrates term by term"))
     checks.append(
         "for |x| <= R, |e^{-alpha x^2/2} - E_N(-alpha x^2/2)| <= exp_tail(alpha R^2/2, N) by exp_cauchy, so the term-by-term integral differs"
-        " from the integral of the continuous integrand by at most (d - c) R^k exp_tail; the integral of a continuous function is the Riemann integral"
+        " from the integral of the continuous integrand by at most (d - c) R^k exp_tail; the integral is the midpoint Riemann integral, and its"
+        " termwise agreement is checked in pgi.math.riemann (series_class)"
     )
     checks.append(
         "|term_n| = (alpha/2)^n |d^m - c^m| / (n! m) <= 2 R^{k+1} (alpha R^2/2)^n / n!, so the tail past N is at most 2 R^{k+1} exp_tail(alpha R^2/2, N)"
@@ -320,7 +323,7 @@ def step_density() -> UniformTheorem:
     riemann_shift()
     gaussian_closure()
     from pgi.math.discharge import gauss_translation, wide_rate
-    from pgi.math.exchange import BASE, ftc_mixed, gauss_integral, series_exchange
+    from pgi.math.exchange import _riemann_checked, ftc_mixed, gauss_integral, series_exchange
 
     wide_rate()
     gauss_translation()
@@ -344,8 +347,7 @@ def step_density() -> UniformTheorem:
     theorem = UniformTheorem(
         "step_density",
         "the Hermite span is dense in L2_step, the completion of the rational step functions",
-        tuple(checks),
-        premise=BASE,
+        tuple(checks) + (_riemann_checked(),),
     )
     _THEOREMS["step_density"] = theorem
     return theorem
@@ -356,18 +358,21 @@ def oscillator_esa_step() -> UniformTheorem:
         return _THEOREMS["oscillator_esa_step"]
     from pgi.math.induct import oscillator_esa
 
+    from pgi.math.l2space import oscillator_spectral
+
     step_density()
     oscillator_esa()
+    oscillator_spectral()
     checks = (
         "oscillator_esa: H is symmetric on D and (H +- i) D = D; step_density: D is dense in L2_step",
-        "Reed-Simon VIII.3 then makes H essentially self-adjoint in L2_step with spectrum {n + 1/2}, and sum_n P_n = 1 on L2_step",
-        "L2_step is Lebesgue L2(R) by the cited density of step functions in L2(R); the kernel does not build the Lebesgue integral",
+        "oscillator_spectral (pgi.math.l2space): H on D is essentially self-adjoint in L2_step, H = sum (n + 1/2) P_n, sum_n P_n = 1,"
+        " spectrum {n + 1/2}, proved from T* = A in an orthonormal basis without Reed-Simon VIII.3",
+        "reading L2_step as Lebesgue L2(R) is the cited density of step functions in L2(R), used only for that reading, not by this theorem",
     )
     theorem = UniformTheorem(
         "oscillator_esa_step",
         "in L2_step, H on D is essentially self-adjoint, sum_n P_n = 1, spectrum {n + 1/2 : n >= 0}",
         checks,
-        premise="the cited classical steps of step_density",
     )
     _THEOREMS["oscillator_esa_step"] = theorem
     return theorem

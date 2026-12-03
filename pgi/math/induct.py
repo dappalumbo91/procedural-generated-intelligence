@@ -402,7 +402,11 @@ def oscillator_esa() -> UniformTheorem:
     c1 = _poly_zero(sub(add(mul(add(n, K(1, 2)), add(n, K(1, 2))), K(1)), modsq), "|n + 1/2 +- i|^2 = n^2 + n + 5/4")
     c2 = _require(_positive_on_naturals(modsq, "n"), "n^2 + n + 5/4 > 0 for every n >= 0")
     c3 = "(H +- i) psi_n = (n + 1/2 +- i) psi_n with a nonzero factor, so (H +- i) D = D; H is symmetric on D by gauss_parts"
-    c4 = "Reed-Simon VIII.3: a symmetric operator with dense domain and Ran(H +- i) dense is essentially self-adjoint"
+    from pgi.math.l2space import diagonal_spectral
+
+    diagonal_spectral()
+    c4 = ("a symmetric operator with dense domain and Ran(H +- i) dense is essentially self-adjoint: for this diagonal H the step is proved"
+          " in pgi.math.l2space (diagonal_spectral: T* = A), the criterion of Reed-Simon VIII.3 is not cited")
     return UniformTheorem(
         "oscillator_esa",
         "H on D is essentially self-adjoint, spectrum {n + 1/2 : n >= 0}, all pure point",
@@ -669,4 +673,11 @@ def uniform_theorem(name: str) -> UniformTheorem:
         return COULOMB_CONT_THEOREMS[name]()
     if name in FIELD_DIST_THEOREMS:
         return FIELD_DIST_THEOREMS[name]()
+    from pgi.math.l2space import THEOREMS as L2_THEOREMS
+    from pgi.math.riemann import THEOREMS as RIEMANN_THEOREMS
+
+    if name in RIEMANN_THEOREMS:
+        return RIEMANN_THEOREMS[name]()
+    if name in L2_THEOREMS:
+        return L2_THEOREMS[name]()
     raise NotExact("this uniform theorem is not in the kernel")

@@ -1,10 +1,10 @@
 """Checking the classical steps that measure.py, hclosure.py, discharge.py and expreal.py cited.
 
-What stays as the base.  Everything here is built on the Riemann calculus of continuous functions on compact
-intervals and boxes: the fundamental theorem and the chain rule, linearity and monotonicity, iterated integrals
-and differentiation under the integral sign for continuous integrands on a compact box, and the integral of a
-uniform limit.  That base is cited (Apostol, Mathematical Analysis; Spivak, Calculus on Manifolds); it was already
-how interval_gauss_series defines its integrals.  Integrals over R are improper Riemann integrals, limits of
+The base.  Everything here is built on the Riemann calculus on compact intervals and boxes: the fundamental theorem,
+linear substitution and the product rule, linearity and monotonicity, iterated integrals, differentiation under the
+integral sign and the integral of a uniform limit.  That base was cited; it is now checked in pgi.math.riemann for
+the integrands used here (power series with majorants, 1/(1 + u^2), polynomials), as midpoint integrals with moduli
+that agree with the termwise series integrals of interval_gauss_series.  Integrals over R are improper Riemann integrals, limits of
 integrals over [-R, R], and every one used here has a checked tail envelope.
 
 Gaussian integral.  A(x) = int_0^x du/(1 + u^2) has the termwise series sum (-1)^n x^{2n+1}/(2n+1) with remainder
@@ -35,10 +35,20 @@ from pgi.math.kernel import KernelError, NotExact
 from pgi.math.poly import MPoly
 from pgi.math.rational import Ratio
 
-BASE = (
-    "the cited Riemann calculus on compact intervals and boxes: the fundamental theorem and the chain rule, linearity and"
-    " monotonicity, iterated integrals and differentiation under the integral for continuous integrands"
+BASE = None  # the Riemann base is checked in pgi.math.riemann, no longer cited
+
+RIEMANN = (
+    "the Riemann calculus on compact intervals and boxes for these integrands (the fundamental theorem, linear substitution, the product"
+    " rule, linearity, monotonicity, iterated integrals, differentiation under the integral, the integral of a uniform limit) is checked"
+    " in pgi.math.riemann (riemann_base)"
 )
+
+
+def _riemann_checked() -> str:
+    from pgi.math.riemann import riemann_base
+
+    riemann_base()
+    return RIEMANN
 
 _THEOREMS: dict[str, UniformTheorem] = {}
 
@@ -236,8 +246,7 @@ def gauss_integral() -> UniformTheorem:
     theorem = UniformTheorem(
         "gauss_integral",
         "int_R e^{-x^2} dx = sqrt(pi) with the kernel's Machin pi, and int_R e^{-beta x^2} dx = sqrt(pi/beta) for beta > 0",
-        tuple(checks),
-        premise=BASE,
+        tuple(checks) + (_riemann_checked(),),
     )
     _THEOREMS["gauss_integral"] = theorem
     return theorem
@@ -391,8 +400,7 @@ def series_exchange() -> UniformTheorem:
     theorem = UniformTheorem(
         "series_exchange",
         "for the width and shift series of hclosure and discharge (squared), and the shift and Fourier series of e^{-x^2}-class integrands: int_R sum_l u_l = sum_l int_R u_l, with a checked (R, N) for every eps > 0",
-        tuple(checks),
-        premise=BASE,
+        tuple(checks) + (_riemann_checked(),),
     )
     _THEOREMS["series_exchange"] = theorem
     return theorem
@@ -421,8 +429,7 @@ def gauss_fourier() -> UniformTheorem:
     theorem = UniformTheorem(
         "gauss_fourier",
         "k rational: int_R e^{-y^2 + i k y} dy = sqrt(pi) e^{-k^2/4}, as the limit of the termwise integrals, with error at most sqrt(pi) exp_tail(k^2/4, M)",
-        tuple(checks),
-        premise=BASE,
+        tuple(checks) + (_riemann_checked(),),
     )
     _THEOREMS["gauss_fourier"] = theorem
     return theorem
@@ -482,8 +489,7 @@ def ftc_mixed() -> UniformTheorem:
     theorem = UniformTheorem(
         "ftc_mixed",
         "||g_beta - T_J||^2 <= (d - c)^2 beta^{3/2} h^2/(16 sqrt(pi)) by the mixed-difference bound |G''| <= beta/2, without Minkowski's integral inequality",
-        tuple(checks),
-        premise=BASE,
+        tuple(checks) + (_riemann_checked(),),
     )
     _THEOREMS["ftc_mixed"] = theorem
     return theorem

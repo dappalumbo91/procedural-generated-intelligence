@@ -38,7 +38,8 @@ class MeasureLayerTests(unittest.TestCase):
     def test_density_carries_its_cited_steps(self) -> None:
         shown = run("what is uniform(oscillator_esa_step)")
         self.assertIn("in L2_step", shown)
-        self.assertIn("given the cited classical steps of step_density", shown)
+        self.assertNotIn("given", shown)
+        self.assertNotIn("Reed-Simon VIII.3 then", "\n".join(uniform_theorem("oscillator_esa_step").checks))
         self.assertIn("given the density of D in L2", run("what is uniform(oscillator_esa)"))
 
 

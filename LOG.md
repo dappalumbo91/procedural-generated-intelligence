@@ -1905,3 +1905,9 @@ Refusal tests for the anchor source requirement, the exponent limit, division by
 Every E >= 0 is shown to be in the Coulomb spectrum by checked Weyl sequences, and the regular continuum waves have checked series with a coefficient majorant for every l; self-adjointness, Weyl's criterion and the nature of the continuous spectrum are cited. phi(x) on the box is built as an operator-valued distribution with ||phi(f) v||^2 <= (2N + 1) ||f||^2 ||v||^2/m, and is checked not to be an operator. None of the four is closed.
 
 `python -m unittest discover -s tests -v` finished 565 tests, 0 failures, about 981.64 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — The Riemann base, completeness of L2_step, and the diagonal spectral theorem pgi-0.177.0
+
+The compact Riemann calculus is checked for the integrands the kernel uses, so the exchange theorems and step_density carry no premise. L2_step is checked to be complete, and the spectral theorem is checked for self-adjoint operators diagonal in an orthonormal basis, so the oscillator's self-adjointness no longer cites Reed-Simon VIII.3. GOAL.md states what would close each of the four for a ruling. None of the four is marked closed.
+
+`python -m unittest discover -s tests -v` finished 574 tests, 0 failures, about 884.38 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.

@@ -18,12 +18,13 @@ def run(ask: str) -> str:
 
 
 class ExchangeTests(unittest.TestCase):
-    def test_theorems_check_and_carry_the_compact_base(self) -> None:
+    def test_theorems_check_the_compact_base(self) -> None:
         for name in exchange.THEOREMS:
             theorem = uniform_theorem(name)
             self.assertTrue(theorem.checks, name)
-            self.assertEqual(theorem.premise, exchange.BASE, name)
-            self.assertIn("given the cited Riemann calculus on compact intervals and boxes", run(f"what is uniform({name})"))
+            self.assertIsNone(theorem.premise, name)
+            self.assertIn(exchange.RIEMANN, theorem.checks, name)
+            self.assertNotIn("given", run(f"what is uniform({name})"))
 
     def test_kernel_pi_is_four_times_the_arctangent_integral(self) -> None:
         shown = "\n".join(exchange.gauss_integral().checks)
