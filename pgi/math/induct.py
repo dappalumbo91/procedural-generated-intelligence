@@ -699,4 +699,8 @@ def uniform_theorem(name: str) -> UniformTheorem:
 
     if name in LEBESGUE_THEOREMS:
         return LEBESGUE_THEOREMS[name]()
+    from pgi.math.spectral import THEOREMS as SPECTRAL_THEOREMS
+
+    if name in SPECTRAL_THEOREMS:
+        return SPECTRAL_THEOREMS[name]()
     raise NotExact("this uniform theorem is not in the kernel")

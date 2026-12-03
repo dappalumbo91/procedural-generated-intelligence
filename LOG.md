@@ -1987,3 +1987,9 @@ kayelaby.npl.co.uk is retired; the Internet Archive copy is the cited substitute
 That is 77 records.
 
 `python -m unittest discover -s tests -v` finished 600 tests, 0 failures, about 1296.01 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-03 — The spectral theorem for every self-adjoint operator pgi-0.187.0
+
+The spectral theorem is built for every self-adjoint operator on a separable Hilbert space, bounded or not, through the Cayley transform, Herglotz's theorem and the cyclic decomposition: each is unitarily a multiplication operator by a real function. None of the four is marked closed.
+
+`python -m unittest discover -s tests -v` finished 602 tests, 0 failures, about 964.35 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.

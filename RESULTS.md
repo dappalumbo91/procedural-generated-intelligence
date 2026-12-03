@@ -1542,9 +1542,13 @@ Kaye & Laby 3.9.7 (Wayback copy of 30 January 2018; table from Robinson and Stok
 
 Two new gaps, acidity constants from a named table and water's ionic product versus temperature, open and close with this slice. That adds 77 records.
 
+### The spectral theorem for every self-adjoint operator
+
+For self-adjoint A, ||(A -+ i) w||^2 = ||A w||^2 + ||w||^2, so the Cayley transform U = (A - i)(A + i)^{-1} is unitary; (1 - U)(A + i) w = 2 i w and (1 + U)(A + i) w = 2 A w (checked) give A = i (1 + U)(1 - U)^{-1} with 1 not an eigenvalue. For a unitary U the sequence <U^n v, v> is positive definite, its Fejer means are the norms ||sum e^{-ij theta} U^j v||^2/(N + 1) >= 0, and the limit functional is integration against a measure mu_v on the circle (Herglotz). p(U) v -> p(e^{i theta}) is unitary onto L2(mu_v), the separable space splits into countably many cyclic subspaces, and U becomes multiplication by e^{i theta}; then i (1 + z)/(1 - z) = -s/(1 - c) for z = c + i s (checked, given c != 1) makes A multiplication by a real measurable function, with its projection-valued measure and Borel functional calculus.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.186.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.187.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside. With L2 read as L2_step, completeness, density of the Hermite span and the spectral theorem for diagonal operators are checked with no premise; what would close each item is stated in GOAL.md. The multiplication-operator form of the spectral theorem and the box's Fourier completeness are checked too.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.
