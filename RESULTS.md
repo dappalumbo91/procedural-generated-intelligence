@@ -1470,9 +1470,19 @@ Damian's ruling (t1059u): a result is stated only where it is functionally real.
 - `freeenergy` returned the formal value k^2 / 2 for any plane-wave argument, so `freeenergy(planewave(2 * k)) = k^2 / 2` and `freeenergy(planewave(k + 1/7)) = k^2 / 2` were proved. It is now admitted for `planewave(k)` only.
 - The new tests are in `tests/test_conditions.py` and `tests/test_audit_edges.py`.
 
+### Audit test pass (pgi-0.175.0)
+
+Tests for refusals that a source-mutation run showed no test was pinning down. No rule changed in this slice.
+
+- `tests/test_refusals.py`: an observable anchor needs a source; the integer and rational exponent limit of 32 (`2^32` is a value, `2^33` and `(1/2)^-33` stay open); division by zero in the integer and rational layers; transcendental domain edges (`log(0)`, `log(-1)`, `1/(pi - pi)`), including the logarithm and interval-division guards called directly.
+- `tests/test_coulomb.py`: the named gamma and Rutherford laws and the radial residual refuse false right sides (a wrong factor, a wrong argument, a bare constant, `0 = coulombresidual(4)`).
+- `tests/test_poly.py`: the mixed-partials test now asserts the two orders agree and, with one derivative order forced to differ, that the kernel refuses the mismatch. It used to assert nothing.
+- Each new test was run against its guard disabled and fails then. Three guards still pass with their own check removed, because an earlier check refuses the same input first: the two logarithm checks in the elementary-atom reduction, which no closed input reaches, and the non-positive check in the logarithm interval, which the logarithm series check backs.
+- A completeness gap, recorded and not built: `exp(log(2)) = 2` stays open, since exp of a logarithm is not reduced.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.174.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.175.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.

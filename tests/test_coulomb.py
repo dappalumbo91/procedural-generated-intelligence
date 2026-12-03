@@ -55,5 +55,22 @@ class CoulombTests(unittest.TestCase):
         self.assertTrue(closed.claims[0].atom.startswith("open("))
 
 
+    def test_named_laws_refuse_a_false_right_side(self) -> None:
+        # The matchers used to accept any right side that mentioned pi, exp or sinh (gamma),
+        # or any equation at all (Rutherford). Each of these is false or about other arguments.
+        for ask in (
+            "prove gammacabs2(eta) = pi",
+            "prove gammacabs2(eta) = 3 * pi * eta / (exp(pi * eta) - exp((-pi) * eta))",
+            "prove gammacabs2(eta) = pi * eta / sinh(2 * pi * eta)",
+            "prove gammacabs2(x) = pi * eta / sinh(pi * eta)",
+            "prove rutherfordabs2(eta, k, theta) = 5",
+            "prove rutherfordabs2(eta, k, theta) = eta^2 / (2 * k^2 * sin(theta / 2)^4)",
+            "prove rutherfordabs2(eta, k, theta) = eta^2 / (4 * k^2 * sin(theta)^4)",
+            "prove 0 = coulombresidual(4)",
+            "prove coulombresidual(1) = 1",
+        ):
+            closed = run(Request(ask=ask, seed=1))
+            self.assertTrue(closed.claims[0].atom.startswith("open("), ask)
+
 if __name__ == "__main__":
     unittest.main()

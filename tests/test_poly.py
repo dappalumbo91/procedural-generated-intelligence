@@ -72,11 +72,30 @@ class MultivariatePolyTests(unittest.TestCase):
         self.assertEqual(undefined.claims[0].atom, "open(0^0 stays open)")
 
     def test_mixed_partials_commute_and_refuse_a_mismatch(self) -> None:
+        from unittest import mock
+
+        import pgi.math.poly as poly_module
+
         source = as_rat(eval_symbolic(parse_term("x^3 * y^2 + x * y")))
-        mrat_diff_commute(source, "x", "y")
-        other = as_rat(var_poly("x"))
-        # A constant in y has commuting (zero) y-derivatives; the check is on the source.
-        mrat_diff_commute(other, "x", "y")
+        self.assertIsNone(mrat_diff_commute(source, "x", "y"))
+        left = poly_module.mrat_diff(poly_module.mrat_diff(source, "x"), "y")
+        right = poly_module.mrat_diff(poly_module.mrat_diff(source, "y"), "x")
+        self.assertTrue(poly_module.mrat_eq(left, right))
+        self.assertTrue(poly_module.mrat_eq(left, as_rat(eval_symbolic(parse_term("6 * x^2 * y + 1")))))
+        # Polynomials always commute, so a mismatch is forced by a derivative that depends on order.
+        real_diff = poly_module.mrat_diff
+        calls = []
+
+        def skewed(value, name):
+            calls.append(name)
+            result = real_diff(value, name)
+            if calls[:2] == ["x", "y"] and len(calls) == 2:
+                return poly_module.mrat_add(result, as_rat(var_poly("x")))
+            return result
+
+        with mock.patch.object(poly_module, "mrat_diff", skewed):
+            with self.assertRaises(KernelError):
+                mrat_diff_commute(source, "x", "y")
 
     def test_powers_pretty_print_and_bind_tighter_than_minus(self) -> None:
         term = parse_term("-x^2")

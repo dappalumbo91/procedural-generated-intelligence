@@ -1893,3 +1893,9 @@ Damian's ruling (t1059u): results are stated only where they are functionally re
 
 `python -m unittest discover -s tests -v` finished 556 tests, 0 failures.
 
+## 2026-12-02 — Audit test pass pgi-0.175.0
+
+Refusal tests for the anchor source requirement, the exponent limit, division by zero, the transcendental domain edges and false Coulomb claims, and a real assertion in the mixed-partials test. Each was checked to fail with its guard disabled. `exp(log(2)) = 2` is recorded as an open completeness gap. No rule or limit changed, no record was added or removed, and the four open items are unchanged.
+
+`python -m unittest discover -s tests -v` finished 561 tests, 0 failures.
+
