@@ -78,7 +78,7 @@ Learned modules, if they are added later, supply intuition and candidate links. 
 
 ## Where the work stands
 
-Rule version `pgi-0.182.0`.
+Rule version `pgi-0.183.0`.
 
 In the kernel now:
 
@@ -239,6 +239,7 @@ The records live in `pgi/corpus/records.py`. Each one has a source. Experimental
 | `kayelaby_air.*` | Composition of dry air | Kaye & Laby 3.1.4 v2.0 (Wayback copy). Recommended N₂ `0.78082 ± 0.00012`, O₂ `0.20945 ± 0.00012`, Ar `0.009332 ± 0.000006` mol/mol beside CIPM 81/91 `0.78101`, `0.20939`, `0.00917`; IPCC 2005 CO₂ `379 ± 0.65` ×10⁻⁶, CH₄ `1774 ± 1.8` ×10⁻⁹, N₂O `319 ± 0.12` ×10⁻⁹; Ne, He, Kr, Xe, H₂ (and CO) from the US Standard Atmosphere and CIPM 81/91 columns. |
 | `webbook_ion.*` | Gas-phase ion energetics | NIST Chemistry WebBook (SRD 69). Evaluated ionization energies with printed ±, e.g. NH₃ `10.070 ± 0.020` eV, H₂ `15.42593 ± 0.00005` eV, benzene `9.24378 ± 0.00007` eV; Hunter and Lias (1998) proton affinities and gas basicities in kJ mol⁻¹, e.g. NH₃ `853.6` and `819.0`, H₂O `691.` and `660.0`, for 13 molecules. |
 | `asd512.ie.ba` … `asd512.ie.rn` | Measured anchors | NIST ASD version 5.12, Ionization Energies Data, neutral atoms Ba I to Rn I (Z 56–86), as served 2026-12-02 from the Ba–Rn query. Ba I `5.2116646 ± 0.0000012` eV, Pb I `7.4166799 ± 0.0000006`, Hg I `10.437504 ± 0.000006`, Au I `9.225554 ± 0.000004`; Pr I is printed in square brackets (semi-empirical per the ASD help) and Rn I has a blank uncertainty. |
+| `asd512.ie2.na` … `asd512.ie2.ba` | Measured anchors | NIST ASD version 5.12, Ionization Energies Data, singly charged ions Na II to Ba II (Z 11–56), ion charge +1 rows of the Na–Ba query as served 2026-12-02. Na II `47.28636 ± 0.00025` eV, Ca II `11.871719 ± 0.000004`, Fe II `16.19921 ± 0.00005`, Ba II `10.003826 ± 0.000012`; eight rows are bracketed and five have blank uncertainties, noted per record. |
 | `gw150914.*` | Measured anchors | GWTC-1, Phys. Rev. X 9, 031040 (2019), Table III, via the GWOSC event API: source-frame `m_1 = 35.6 +4.7 −3.1`, `m_2 = 30.6 +3.0 −4.4`, chirp mass `28.6 +1.7 −1.5`, final mass `63.1 +3.4 −3.0` solar masses, final spin, radiated energy `3.1 ± 0.4` solar-mass c², `χ_eff`, `d_L = 440 +150 −170` Mpc, and `z`. Medians with 90% credible intervals. |
 | `bound.gw170817_speed_of_gravity` | Experimental bound | Abbott et al., ApJL 848, L13 (2017), Eq. (2): `−3 × 10^-15 ≤ (v_GW − v_EM)/v_EM ≤ +7 × 10^-16`, from the 1.74 s delay of GRB 170817A, D = 26 Mpc, and an emission lag between 0 and 10 s. |
 | `open.cosmological_constant` | Open problem | Weinberg, Rev. Mod. Phys. 61, 1 (1989), is the named statement of the mismatch between cutoff-dependent vacuum-energy estimates and the observed cosmological constant. No ratio is stored. A later number has to name its cutoff and its source. |

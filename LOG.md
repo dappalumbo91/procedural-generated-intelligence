@@ -1943,3 +1943,11 @@ Added 31 NIST ASD 5.12 first ionization energies, barium to radon (Z 56–86), a
 That is 31 records.
 
 `python -m unittest discover -s tests -v` finished 589 tests, 0 failures, about 832.29 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — Atomic: second ionization energies Na–Ba pgi-0.183.0
+
+Added 46 NIST ASD 5.12 second ionization energies, sodium to barium (Z 11–56), as served 2026-12-02. Uncertainties are the ASD column as printed; bracketed and blank-uncertainty rows are noted on the records.
+
+That is 46 records.
+
+`python -m unittest discover -s tests -v` finished 592 tests, 0 failures, about 845.50 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.

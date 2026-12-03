@@ -1518,9 +1518,15 @@ The ASD ionization-energy query for Ba–Rn, neutral rows, gives 31 energies in 
 
 A new atomic gap, first ionization energies of the lanthanides and the 5d and 6p elements, opens and closes with this slice. That adds 31 records.
 
+### Atomic: second ionization energies Na–Ba (NIST ASD 5.12)
+
+The ASD ionization-energy query for Na–Ba, ion charge +1 rows, gives 46 second ionization energies in eV with the per-row uncertainty as printed: Na II `47.28636 ± 0.00025`, Mg II `15.035271 ± 0.000006`, Ca II `11.871719 ± 0.000004`, Fe II `16.19921 ± 0.00005`, Kr II `24.35984 ± 0.00012`, Ba II `10.003826 ± 0.000012`. Square-bracketed rows (semi-empirical per the ASD help) and rows with a blank uncertainty are noted on each record; blank rows carry 'no uncertainty printed'. The test that lists the second ionization energies now expects every such record on the board.
+
+A new atomic gap, second ionization energies beyond neon, opens and closes with this slice. That adds 46 records.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.182.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.183.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside. With L2 read as L2_step, completeness, density of the Hermite span and the spectral theorem for diagonal operators are checked with no premise; what would close each item is stated in GOAL.md. The multiplication-operator form of the spectral theorem and the box's Fourier completeness are checked too.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.

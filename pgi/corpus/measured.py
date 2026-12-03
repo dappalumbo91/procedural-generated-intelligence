@@ -7329,7 +7329,84 @@ ASD_BA_RN_B22: tuple[Quantity, ...] = (
 )
 
 
-QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19 + CMD3_2023_B19 + AUGER2020_B20 + SEARS1992_SCATTERING_B20 + HUBBELL1995_B20 + NIST_ISO_B20 + KAYELABY_RHO_BP_B20 + KAYELABY_EXPANSION_B20 + KAYELABY_BOND_B21 + KAYELABY_SOLUBILITY_B21 + KAYELABY_VP_B21 + KAYELABY_ST_B21 + KAYELABY_AIR_B21 + WEBBOOK_ION_B21 + ASD_BA_RN_B22
+ASD_QUERY_NA_BA = (
+    "https://physics.nist.gov/cgi-bin/ASD/ie.pl?spectra=Na-Ba&submit=Retrieve+Data&units=1&format=2&order=0"
+    "&at_num_out=on&sp_name_out=on&ion_charge_out=on&el_name_out=on&seq_out=on&shells_out=on&level_out=on"
+    "&ion_conf_out=on&e_out=0&unc_out=on&biblio=on"
+)
+
+
+def _asd2_nab(id: str, z: int, element: str, spectrum: str, value_text: str, uncertainty_text: str, mark: str, shells: str, level: str, ionized: str, refs: str) -> Quantity:
+    lower = element.lower()
+    notes = ["Ionization energy of the singly charged ion (ASD ion charge +1).", f"ASD ground shells {shells}, ground level {level}, ionized level {ionized}.", f"ASD bibliography codes: {refs}."]
+    if mark == "[]":
+        notes.append(_ASD_BRACKET)
+    elif mark:
+        raise ValueError(mark)
+    else:
+        notes.append("ASD prints this energy without brackets or parentheses.")
+    if not uncertainty_text:
+        notes.append(_ASD_NOUNC)
+    notes.append(_ASD_EV)
+    return _q(id, f"second ionization energy of {lower} ({spectrum}, Z = {z})", f"E_i({spectrum})", value_text, uncertainty_text, "eV",
+              kind="uncertainty as printed, level not stated" if uncertainty_text else _NONE_KIND, source=ASD_SOURCE,
+              edition="NIST ASD version 5.12 (7 November 2024), ionization-energy query as served 2026-12-02 (Na-Ba, ion charge +1 rows)",
+              url=ASD_QUERY_NA_BA, retrieved_from=ASD_QUERY_NA_BA, keys=("second ionization energy",),
+              phrases=(f"second ionization energy of {lower}", "second ionization energies", f"{lower} second ionization energy"),
+              notes=tuple(notes))
+
+
+ASD_IE2_NA_BA_B22: tuple[Quantity, ...] = (
+    _asd2_nab("asd512.ie2.na", 11, "Sodium", "Na II", "47.28636", "0.00025", "", "1s2.2s2.2p6", "1S0", "2p5 2P*<3/2>", "L914"),
+    _asd2_nab("asd512.ie2.mg", 12, "Magnesium", "Mg II", "15.035271", "0.000006", "", "[Ne].3s", "2S<1/2>", "2p6 1S<0>", "L10635"),
+    _asd2_nab("asd512.ie2.al", 13, "Aluminum", "Al II", "18.82855", "0.00005", "", "[Ne].3s2", "1S0", "3s 2S<1/2>", "L7215"),
+    _asd2_nab("asd512.ie2.si", 14, "Silicon", "Si II", "16.34585", "0.00004", "", "[Ne].3s2.3p", "2P*<1/2>", "3s2 1S<0>", "L5815"),
+    _asd2_nab("asd512.ie2.p", 15, "Phosphorus", "P II", "19.76949", "0.00004", "[]", "[Ne].3s2.3p2", "3P0", "3p 2P*<1/2>", "L11770"),
+    _asd2_nab("asd512.ie2.s", 16, "Sulfur", "S II", "23.33788", "0.00025", "", "[Ne].3s2.3p3", "4S*<3/2>", "3p2 3P<0>", "L7237, L5883"),
+    _asd2_nab("asd512.ie2.cl", 17, "Chlorine", "Cl II", "23.81364", "0.00012", "", "[Ne].3s2.3p4", "3P<2>", "3p3 4S*<3/2>", "L1617"),
+    _asd2_nab("asd512.ie2.ar", 18, "Argon", "Ar II", "27.62967", "0.00012", "", "[Ne].3s2.3p5", "2P*<3/2>", "3p4 3P<2>", "L8844"),
+    _asd2_nab("asd512.ie2.k", 19, "Potassium", "K II", "31.62500", "0.00019", "", "[Ne].3s2.3p6", "1S0", "3p5 2P*<3/2>", "L12188"),
+    _asd2_nab("asd512.ie2.ca", 20, "Calcium", "Ca II", "11.871719", "0.000004", "", "[Ar].4s", "2S<1/2>", "3p6 1S<0>", "L7185, L7323"),
+    _asd2_nab("asd512.ie2.sc", 21, "Scandium", "Sc II", "12.79977", "0.00025", "", "[Ar].3d.4s", "3D<1>", "3d 2D<3/2>", "L7185, L5141"),
+    _asd2_nab("asd512.ie2.ti", 22, "Titanium", "Ti II", "13.5755", "0.0025", "", "[Ar].3d2.4s", "4F<3/2>", "3d2 3F<2>", "L7185, L5432"),
+    _asd2_nab("asd512.ie2.v", 23, "Vanadium", "V II", "14.634", "0.007", "", "[Ar].3d4", "5D0", "3d3 4F<3/2>", "L20009"),
+    _asd2_nab("asd512.ie2.cr", 24, "Chromium", "Cr II", "16.486305", "0.000015", "", "[Ar].3d5", "6S<5/2>", "3d4 5D<0>", "L18847"),
+    _asd2_nab("asd512.ie2.mn", 25, "Manganese", "Mn II", "15.63999", "0.00007", "", "[Ar].3d5.4s", "7S<3>", "3d5 6S<5/2>", "L7185, L562"),
+    _asd2_nab("asd512.ie2.fe", 26, "Iron", "Fe II", "16.19921", "0.00005", "", "[Ar].3d6.4s", "6D<9/2>", "3d6 5D<4>", "L18349"),
+    _asd2_nab("asd512.ie2.co", 27, "Cobalt", "Co II", "17.0844", "0.0012", "", "[Ar].3d8", "3F<4>", "3d7 4F<9/2>", "L7185, L2115"),
+    _asd2_nab("asd512.ie2.ni", 28, "Nickel", "Ni II", "18.168838", "0.000025", "", "[Ar].3d9", "2D<5/2>", "3d8 3F<4>", "L7185, L897"),
+    _asd2_nab("asd512.ie2.cu", 29, "Copper", "Cu II", "20.29239", "0.00006", "", "[Ar].3d10", "1S0", "3d9 2D<5/2>", "L869, L19804"),
+    _asd2_nab("asd512.ie2.zn", 30, "Zinc", "Zn II", "17.96439", "0.00025", "", "[Ar].3d10.4s", "2S<1/2>", "3d10 1S<0>", "L9171, L640"),
+    _asd2_nab("asd512.ie2.ga", 31, "Gallium", "Ga II", "20.51514", "0.00012", "", "[Ar].3d10.4s2", "1S0", "4s 2S<1/2>", "L6473"),
+    _asd2_nab("asd512.ie2.ge", 32, "Germanium", "Ge II", "15.934610", "0.000025", "", "[Ar].3d10.4s2.4p", "2P*<1/2>", "4s2 1S<0>", "L7213"),
+    _asd2_nab("asd512.ie2.as", 33, "Arsenic", "As II", "18.5892", "0.0010", "", "[Ar].3d10.4s2.4p2", "3P0", "4p 2P*<1/2>", "L820"),
+    _asd2_nab("asd512.ie2.se", 34, "Selenium", "Se II", "21.196", "0.010", "", "[Ar].3d10.4s2.4p3", "4S*<3/2>", "4p2 3P<0>", "L17234c100"),
+    _asd2_nab("asd512.ie2.br", 35, "Bromine", "Br II", "21.591", "", "", "[Ar].3d10.4s2.4p4", "3P<2>", "4p3 4S*<3/2>", "L8844"),
+    _asd2_nab("asd512.ie2.kr", 36, "Krypton", "Kr II", "24.35984", "0.00012", "", "[Ar].3d10.4s2.4p5", "2P*<3/2>", "4p4 3P<2>", "L7212, L353"),
+    _asd2_nab("asd512.ie2.rb", 37, "Rubidium", "Rb II", "27.28954", "0.00006", "", "[Ar].3d10.4s2.4p6", "1S0", "4p5 2P*<3/2>", "L2590"),
+    _asd2_nab("asd512.ie2.sr", 38, "Strontium", "Sr II", "11.0302765", "0.0000025", "", "[Kr].5s", "2S<1/2>", "4p6 1S<0>", "L13983"),
+    _asd2_nab("asd512.ie2.y", 39, "Yttrium", "Y II", "12.2236", "0.0006", "", "[Kr].5s2", "1S0", "4d 2D<3/2>", "L10987"),
+    _asd2_nab("asd512.ie2.zr", 40, "Zirconium", "Zr II", "13.13", "", "", "[Kr].4d2.5s", "4F<3/2>", "4d2 3F<2>", "L272"),
+    _asd2_nab("asd512.ie2.nb", 41, "Niobium", "Nb II", "14.32", "", "[]", "[Kr].4d4", "5D0", "4d3 4F<3/2>", "L3466"),
+    _asd2_nab("asd512.ie2.mo", 42, "Molybdenum", "Mo II", "16.16", "0.12", "[]", "[Kr].4d5", "6S<5/2>", "4d4 5D<0>", "L10502, L17501"),
+    _asd2_nab("asd512.ie2.tc", 43, "Technetium", "Tc II", "15.26", "", "[]", "[Kr].4d5.5s", "7S<3>", "4d5 6S<5/2>", "L3466, L17503"),
+    _asd2_nab("asd512.ie2.ru", 44, "Ruthenium", "Ru II", "16.76", "0.06", "[]", "[Kr].4d7", "4F<9/2>", "4d6 5D<4>", "L17219"),
+    _asd2_nab("asd512.ie2.rh", 45, "Rhodium", "Rh II", "18.08", "", "[]", "[Kr].4d8", "3F<4>", "4d7 4F<9/2>", "L3466"),
+    _asd2_nab("asd512.ie2.pd", 46, "Palladium", "Pd II", "19.43", "0.12", "[]", "[Kr].4d9", "2D<5/2>", "4d8 3F<4>", "L3466, L17501"),
+    _asd2_nab("asd512.ie2.ag", 47, "Silver", "Ag II", "21.4844", "0.0009", "", "[Kr].4d10", "1S0", "4d9 2D<5/2>", "L18362"),
+    _asd2_nab("asd512.ie2.cd", 48, "Cadmium", "Cd II", "16.908313", "0.000012", "", "[Kr].4d10.5s", "2S<1/2>", "4d10 1S<0>", "L3540"),
+    _asd2_nab("asd512.ie2.in", 49, "Indium", "In II", "18.87041", "0.00003", "", "[Kr].4d10.5s2", "1S0", "5s 2S<1/2>", "L18318"),
+    _asd2_nab("asd512.ie2.sn", 50, "Tin", "Sn II", "14.63307", "0.00009", "", "[Cd].5p", "2P*<1/2>", "5s2 1S<0>", "L18891"),
+    _asd2_nab("asd512.ie2.sb", 51, "Antimony", "Sb II", "16.626", "0.025", "", "[Cd].5p2", "3P0", "5s2.5p 2P<1/2>", "L16370, L8844"),
+    _asd2_nab("asd512.ie2.te", 52, "Tellurium", "Te II", "18.6", "0.4", "", "[Cd].5p3", "4S*<3/2>", "5s2.5p2 3P<0>", "L3546"),
+    _asd2_nab("asd512.ie2.i", 53, "Iodine", "I II", "19.13126", "0.00012", "", "[Cd].5p4", "3P<2>", "5s2.5p3 4S<3/2>", "L7360"),
+    _asd2_nab("asd512.ie2.xe", 54, "Xenon", "Xe II", "20.975", "0.004", "[]", "[Cd].5p5", "2P*<3/2>", "5s2.5p4 3P<2>", "L6925"),
+    _asd2_nab("asd512.ie2.cs", 55, "Cesium", "Cs II", "23.15745", "0.00006", "", "[Cd].5p6", "1S0", "5s2.5p5 2P*<3/2>", "L6838"),
+    _asd2_nab("asd512.ie2.ba", 56, "Barium", "Ba II", "10.003826", "0.000012", "", "[Xe].6s", "2S<1/2>", "5s2.5p6 1S<0>", "L9224"),
+)
+
+
+QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19 + CMD3_2023_B19 + AUGER2020_B20 + SEARS1992_SCATTERING_B20 + HUBBELL1995_B20 + NIST_ISO_B20 + KAYELABY_RHO_BP_B20 + KAYELABY_EXPANSION_B20 + KAYELABY_BOND_B21 + KAYELABY_SOLUBILITY_B21 + KAYELABY_VP_B21 + KAYELABY_ST_B21 + KAYELABY_AIR_B21 + WEBBOOK_ION_B21 + ASD_BA_RN_B22 + ASD_IE2_NA_BA_B22
 BOUNDS = BOUNDS + IUPAC_ATOMIC_WEIGHT_INTERVALS + HIGGS_WIDTH_BOUNDS + NULL_BOUNDS + GPA_BOUND + COULOMB_BOUNDS + NULL_B13_BOUNDS + NUFIT_PMNS + COMPASS15_BOUNDS + AUGER2020_BOUNDS_B20
 
 

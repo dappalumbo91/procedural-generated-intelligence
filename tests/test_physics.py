@@ -1096,7 +1096,7 @@ class AtomicMolecularBatchSixTests(unittest.TestCase):
     def test_atomic_asks_link(self) -> None:
         session = unfold(Request(ask="list the second ionization energies", seed=1))
         linked = {claim.atom[len("record("):-1] for claim in session.claims if claim.atom.startswith("record(")}
-        self.assertEqual({id for id in linked if id.startswith("asd512.ie2.")}, {f"asd512.ie2.{sym}" for sym in self.SYMBOLS})
+        self.assertEqual({id for id in linked if id.startswith("asd512.ie2.")}, {item.id for item in QUANTITIES if item.id.startswith("asd512.ie2.")})
         session = unfold(Request(ask="what are the electron affinities", seed=1))
         linked = {claim.atom[len("record("):-1] for claim in session.claims if claim.atom.startswith("record(")}
         self.assertTrue({f"rk2002.ea.{sym}" for sym in ("h", "c", "o", "f", "cl")} <= linked)
@@ -2506,6 +2506,26 @@ class AsdBaRnB22Tests(unittest.TestCase):
     def test_thirty_one_neutral_atoms_barium_to_radon(self) -> None:
         ids = [item.id for item in QUANTITIES if item.id.startswith("asd512.ie.") and item.name.startswith("first ionization") and 56 <= int(item.name.rsplit("Z = ", 1)[1].rstrip(")")) <= 86]
         self.assertEqual(len(ids), 31)
+
+class AsdIe2NaBaB22Tests(unittest.TestCase):
+    def test_values_as_printed(self) -> None:
+        na = quantity("asd512.ie2.na")
+        self.assertEqual((na.value_text, na.uncertainty_text), ("47.28636", "0.00025"))
+        self.assertEqual(quantity("asd512.ie2.ca").value_text, "11.871719")
+        self.assertEqual(quantity("asd512.ie2.fe").uncertainty_text, "0.00005")
+        self.assertEqual(quantity("asd512.ie2.ba").value, Fraction(10003826, 10**6))
+
+    def test_bracketed_and_blank_rows_say_so(self) -> None:
+        mo = quantity("asd512.ie2.mo")
+        self.assertEqual((mo.value_text, mo.uncertainty_text), ("16.16", "0.12"))
+        self.assertTrue(any("square brackets" in note for note in mo.notes))
+        for key, value in (("br", "21.591"), ("zr", "13.13"), ("nb", "14.32"), ("tc", "15.26"), ("rh", "18.08")):
+            item = quantity(f"asd512.ie2.{key}")
+            self.assertEqual((item.value_text, item.uncertainty_text, item.uncertainty_kind), (value, "", "no uncertainty printed"))
+
+    def test_forty_six_singly_charged_ions_sodium_to_barium(self) -> None:
+        zs = sorted(int(item.name.rsplit("Z = ", 1)[1].rstrip(")")) for item in QUANTITIES if item.id.startswith("asd512.ie2.") and 11 <= int(item.name.rsplit("Z = ", 1)[1].rstrip(")")) <= 56)
+        self.assertEqual(zs, list(range(11, 57)))
 
 class Gw150914Tests(unittest.TestCase):
     def test_intervals_are_ninety_percent_and_well_formed(self) -> None:
