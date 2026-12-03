@@ -367,7 +367,7 @@ def oscillator_esa_step() -> UniformTheorem:
         "oscillator_esa: H is symmetric on D and (H +- i) D = D; step_density: D is dense in L2_step",
         "oscillator_spectral (pgi.math.l2space): H on D is essentially self-adjoint in L2_step, H = sum (n + 1/2) P_n, sum_n P_n = 1,"
         " spectrum {n + 1/2}, proved from T* = A in an orthonormal basis without Reed-Simon VIII.3",
-        "reading L2_step as Lebesgue L2(R) is the cited density of step functions in L2(R), used only for that reading, not by this theorem",
+        "L2_step is isometrically isomorphic to Lebesgue L2(R), checked in pgi.math.lebesgue (l2step_iso), so the theorem holds in Lebesgue L2(R)",
     )
     theorem = UniformTheorem(
         "oscillator_esa_step",

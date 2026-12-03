@@ -1929,3 +1929,9 @@ The spectral theorem is checked in multiplication-operator form on L2_step for r
 The free scalar field of mass m > 0 is built in infinite volume in one space dimension, on the Fock space over L2_step(R): phi(f) for every f in L2_step(R) with a checked bound, H_0 = dGamma(omega) with spectrum {0} U [m, oo), and the box two-point functions converging to it. Interacting fields and higher dimensions are not built. None of the four is marked closed.
 
 `python -m unittest discover -s tests -v` finished 584 tests, 0 failures, about 929.32 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — Lebesgue measure and L2_step = Lebesgue L2(R) pgi-0.181.0
+
+Lebesgue measure and the Lebesgue integral on R are built, with monotone and dominated convergence, Lebesgue-Stieltjes measures, and L2 of a.e. classes; L2_step is shown isometrically isomorphic to Lebesgue L2(R), so that identification is no longer cited. The measure-theoretic steps are classical proofs with their algebra checked. None of the four is marked closed.
+
+`python -m unittest discover -s tests -v` finished 586 tests, 0 failures, about 851.52 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.

@@ -695,4 +695,8 @@ def uniform_theorem(name: str) -> UniformTheorem:
 
     if name in FREE_FIELD_THEOREMS:
         return FREE_FIELD_THEOREMS[name]()
+    from pgi.math.lebesgue import THEOREMS as LEBESGUE_THEOREMS
+
+    if name in LEBESGUE_THEOREMS:
+        return LEBESGUE_THEOREMS[name]()
     raise NotExact("this uniform theorem is not in the kernel")
