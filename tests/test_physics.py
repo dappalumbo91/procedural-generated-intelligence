@@ -2469,6 +2469,19 @@ class KayelabyAirB21Tests(unittest.TestCase):
         self.assertNotEqual(quantity("kayelaby_air.ar_recommended").value, quantity("kayelaby_air.ar_cipm8191").value)
         self.assertNotEqual(quantity("kayelaby_air.ne_uss1976").value, quantity("kayelaby_air.ne_cipm8191").value)
 
+class WebbookIonB21Tests(unittest.TestCase):
+    def test_values_as_printed(self) -> None:
+        ie = quantity("webbook_ion.nh3_ie")
+        self.assertEqual((ie.value_text, ie.uncertainty_text, ie.uncertainty_kind), ("10.070", "0.020", "uncertainty as printed, level not stated"))
+        self.assertEqual(quantity("webbook_ion.h2_ie").value, Fraction(1542593, 100000))
+        pa = quantity("webbook_ion.h2o_pa")
+        self.assertEqual((pa.value_text, pa.uncertainty_kind), ("691.", "no uncertainty printed"))
+        self.assertEqual(pa.value, 691)
+        self.assertEqual(quantity("webbook_ion.nh3_gb").value_text, "819.0")
+
+    def test_affinity_and_basicity_kept_apart(self) -> None:
+        self.assertNotEqual(quantity("webbook_ion.nh3_pa").value, quantity("webbook_ion.nh3_gb").value)
+
 class Gw150914Tests(unittest.TestCase):
     def test_intervals_are_ninety_percent_and_well_formed(self) -> None:
         for item in QUANTITIES:

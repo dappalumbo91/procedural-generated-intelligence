@@ -1419,9 +1419,15 @@ Kaye & Laby 3.1.4 (version 2.0, 2012) prints recommended amount fractions N₂ `
 
 A new fluids gap, composition of dry air, opens and closes with this slice. That adds 20 records.
 
+### Molecular and chemistry: gas-phase ion energetics (NIST WebBook)
+
+The NIST Chemistry WebBook 'Gas phase ion energetics data' tables print an evaluated ionization energy with an uncertainty of unstated level, and a reviewed proton affinity and gas basicity from Hunter and Lias (1998) with no uncertainty. The board now holds all three for 13 molecules: NH₃, H₂O, CO, CO₂, N₂, CH₄, H₂, benzene, methanol, acetone, ethylene, HCN, and H₂S, e.g. NH₃ IE `10.070 ± 0.020` eV, PA `853.6`, GB `819.0` kJ mol⁻¹; H₂ IE `15.42593 ± 0.00005` eV; and H₂O PA printed as `691.`. The individual IE determinations listed under each evaluated value are not stored.
+
+Two new gaps, gas-phase proton affinities and gas basicities, and molecular ionization energies, open and close with this slice. That adds 39 records.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.167.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.168.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.

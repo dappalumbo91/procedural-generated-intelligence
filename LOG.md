@@ -1841,3 +1841,17 @@ kayelaby.npl.co.uk is retired; the Internet Archive copy is the cited substitute
 That is 20 records.
 
 `python -m unittest discover -s tests -v` finished 515 tests, 0 failures, about 997.23 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — Molecular and chemistry: gas-phase ion energetics pgi-0.168.0
+
+Added these records:
+
+- evaluated molecular ionization energies (13);
+- Hunter-Lias proton affinities (13);
+- Hunter-Lias gas basicities (13).
+
+The Hunter and Lias journal tables are read as the WebBook prints them; the WebBook is the cited substitute.
+
+That is 39 records.
+
+`python -m unittest discover -s tests -v` finished 517 tests, 0 failures, about 942.90 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.

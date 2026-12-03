@@ -7197,7 +7197,69 @@ KAYELABY_AIR_B21: tuple[Quantity, ...] = (
 )
 
 
-QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19 + CMD3_2023_B19 + AUGER2020_B20 + SEARS1992_SCATTERING_B20 + HUBBELL1995_B20 + NIST_ISO_B20 + KAYELABY_RHO_BP_B20 + KAYELABY_EXPANSION_B20 + KAYELABY_BOND_B21 + KAYELABY_SOLUBILITY_B21 + KAYELABY_VP_B21 + KAYELABY_ST_B21 + KAYELABY_AIR_B21
+_WBION_SOURCE = (
+    "NIST Chemistry WebBook, NIST Standard Reference Database 69, Gas phase ion energetics data (S. G. Lias et al., evaluated ionization energies; "
+    "proton affinities and gas basicities from E. P. L. Hunter and S. G. Lias, J. Phys. Chem. Ref. Data 27, 413-656 (1998))."
+)
+_WBION_EDITION = "NIST Chemistry WebBook, SRD 69, ion energetics (Mask=20)"
+_WBION_SUB = "Hunter and Lias (1998) is read as the WebBook prints it; the WebBook page is the cited substitute for the journal tables."
+
+
+def _wb(cas: str) -> str:
+    return f"https://webbook.nist.gov/cgi/cbook.cgi?ID={cas}&Mask=20"
+
+
+def _ie(key: str, mol: str, cas: str, value: str, unc: str) -> Quantity:
+    return _q(f"webbook_ion.{key}_ie", f"molecular ionization energy of {mol} (NIST WebBook, evaluated)", f"IE({mol})", value, unc, "eV",
+              kind="uncertainty as printed, level not stated", source=_WBION_SOURCE, edition=_WBION_EDITION, url=_wb(cas), retrieved_from=_wb(cas),
+              keys=("molecular ionization energy", f"ionization energy of {mol.lower()}"),
+              phrases=(f"ionization energy of {mol.lower()}", "molecular ionization energies"),
+              notes=(f"The 'Gas phase ion energetics data' table prints 'IE (evaluated) {value} ± {unc} eV'. No coverage level is stated.",
+                     "The individual determinations listed below it on the page are not stored."))
+
+
+def _pa(key: str, mol: str, cas: str, value: str) -> Quantity:
+    return _q(f"webbook_ion.{key}_pa", f"gas-phase proton affinity of {mol} (Hunter and Lias 1998, via NIST WebBook)", f"PA({mol})", value, "", "kJ/mol",
+              kind="no uncertainty printed", source=_WBION_SOURCE, edition=_WBION_EDITION, url=_wb(cas), retrieved_from=_wb(cas),
+              keys=("proton affinity", f"proton affinity of {mol.lower()}"),
+              phrases=(f"proton affinity of {mol.lower()}", "gas-phase proton affinities"),
+              notes=(f"The table prints 'Proton affinity (review) {value} kJ/mol', reference Hunter and Lias, 1998, with no uncertainty.", _WBION_SUB))
+
+
+def _gb(key: str, mol: str, cas: str, value: str) -> Quantity:
+    return _q(f"webbook_ion.{key}_gb", f"gas basicity of {mol} (Hunter and Lias 1998, via NIST WebBook)", f"GB({mol})", value, "", "kJ/mol",
+              kind="no uncertainty printed", source=_WBION_SOURCE, edition=_WBION_EDITION, url=_wb(cas), retrieved_from=_wb(cas),
+              keys=("proton affinity", "gas basicity", f"gas basicity of {mol.lower()}"),
+              phrases=(f"gas basicity of {mol.lower()}", "gas basicities"),
+              notes=(f"The table prints 'Gas basicity {value} kJ/mol', reference Hunter and Lias, 1998, with no uncertainty.", _WBION_SUB))
+
+
+_MOL = (
+    ("nh3", "Ammonia", "C7664417", ("10.070", "0.020"), "853.6", "819.0"),
+    ("h2o", "Water", "C7732185", ("12.621", "0.002"), "691.", "660.0"),
+    ("co", "Carbon monoxide", "C630080", ("14.014", "0.0003"), "594.", "562.8"),
+    ("co2", "Carbon dioxide", "C124389", ("13.777", "0.001"), "540.5", "515.8"),
+    ("n2", "Nitrogen", "C7727379", ("15.581", "0.008"), "493.8", "464.5"),
+    ("ch4", "Methane", "C74828", ("12.61", "0.01"), "543.5", "520.6"),
+    ("h2", "Hydrogen", "C1333740", ("15.42593", "0.00005"), "422.3", "394.7"),
+    ("c6h6", "Benzene", "C71432", ("9.24378", "0.00007"), "750.4", "725.4"),
+    ("ch3oh", "Methyl alcohol", "C67561", ("10.84", "0.01"), "754.3", "724.5"),
+    ("acetone", "Acetone", "C67641", ("9.703", "0.006"), "812.", "782.1"),
+    ("c2h4", "Ethylene", "C74851", ("10.5138", "0.0006"), "680.5", "651.5"),
+    ("hcn", "Hydrogen cyanide", "C74908", ("13.60", "0.01"), "712.9", "681.6"),
+    ("h2s", "Hydrogen sulfide", "C7783064", ("10.457", "0.012"), "705.", "673.8"),
+)
+
+WEBBOOK_ION_B21: tuple[Quantity, ...] = tuple(
+    _ie(k, m, c, *ie) for k, m, c, ie, pa, gb in _MOL
+) + tuple(
+    _pa(k, m, c, pa) for k, m, c, ie, pa, gb in _MOL
+) + tuple(
+    _gb(k, m, c, gb) for k, m, c, ie, pa, gb in _MOL
+)
+
+
+QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19 + CMD3_2023_B19 + AUGER2020_B20 + SEARS1992_SCATTERING_B20 + HUBBELL1995_B20 + NIST_ISO_B20 + KAYELABY_RHO_BP_B20 + KAYELABY_EXPANSION_B20 + KAYELABY_BOND_B21 + KAYELABY_SOLUBILITY_B21 + KAYELABY_VP_B21 + KAYELABY_ST_B21 + KAYELABY_AIR_B21 + WEBBOOK_ION_B21
 BOUNDS = BOUNDS + IUPAC_ATOMIC_WEIGHT_INTERVALS + HIGGS_WIDTH_BOUNDS + NULL_BOUNDS + GPA_BOUND + COULOMB_BOUNDS + NULL_B13_BOUNDS + NUFIT_PMNS + COMPASS15_BOUNDS + AUGER2020_BOUNDS_B20
 
 
