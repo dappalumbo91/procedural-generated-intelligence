@@ -1536,9 +1536,15 @@ Kaye & Laby 3.10.3 (Wayback copy of 8 January 2018; values from I. Barin 1989) p
 
 A new thermodynamics gap, standard molar heat capacities of gases, opens and closes with this slice. That adds 32 records.
 
+### Molecular and chemistry: acidity constants and the ionic product of water (Kaye & Laby)
+
+Kaye & Laby 3.9.7 (Wayback copy of 30 January 2018; table from Robinson and Stokes 1970) prints pKa1, pKa2, and pKa3 in water at 25 °C for 52 rows of acids and cations (oxalic `1.271`, `4.266`; phosphoric `2.148`, `7.198`, `12.375`; citric `3.128`, `4.761`, `6.396`; acetic `4.756`; phenol `10.020`; piperidinium `11.123`), 64 values in all, none with an uncertainty. The page prints the name '2,4-Dinitrophenol' on two rows with different values (`4.09`, `4.959`); both are kept as printed and the discrepancy is not resolved. Kaye & Laby 3.9.4 (Covington, Ferra and Robinson 1977) prints 10¹⁴ Kw of water from 0 to 60 °C in 5 °C steps (`0.112` at 0 °C, `0.991` at 25 °C, `9.311` at 60 °C); the page prints no unit for it.
+
+Two new gaps, acidity constants from a named table and water's ionic product versus temperature, open and close with this slice. That adds 77 records.
+
 ### Current open math gaps
 
-This list is the current state as of `pgi-0.185.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
+This list is the current state as of `pgi-0.186.0`. Earlier sections above are historical and are not rewritten when a later slice closes a gap they recorded.
 - A general L2 function outside the polynomial-Gaussian and polynomial-exponential classes, completeness of L2 as a metric space, the spectral theorem for an unbounded operator, and a field theory with infinitely many modes stay outside. With L2 read as L2_step, completeness, density of the Hermite span and the spectral theorem for diagonal operators are checked with no premise; what would close each item is stated in GOAL.md. The multiplication-operator form of the spectral theorem and the box's Fourier completeness are checked too.
 
 - A radicand or divisor whose sign the exact algebraic or Sturm test cannot decide stays outside.

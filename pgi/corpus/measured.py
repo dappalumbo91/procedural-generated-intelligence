@@ -7551,7 +7551,140 @@ KAYELABY_CPG_B22: tuple[Quantity, ...] = (
 )
 
 
-QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19 + CMD3_2023_B19 + AUGER2020_B20 + SEARS1992_SCATTERING_B20 + HUBBELL1995_B20 + NIST_ISO_B20 + KAYELABY_RHO_BP_B20 + KAYELABY_EXPANSION_B20 + KAYELABY_BOND_B21 + KAYELABY_SOLUBILITY_B21 + KAYELABY_VP_B21 + KAYELABY_ST_B21 + KAYELABY_AIR_B21 + WEBBOOK_ION_B21 + ASD_BA_RN_B22 + ASD_IE2_NA_BA_B22 + KAYELABY_REFR_B22 + KAYELABY_CPG_B22
+_KL_397_SOURCE = "Kaye & Laby, Tables of Physical and Chemical Constants, Section 3.9.7 Acidity constants (National Physical Laboratory, online edition; table from R. A. Robinson and R. H. Stokes, Electrolyte Solutions, 2nd revised edn, 1970, 517-535, 561, Butterworth, London)."
+_KL_397_WB = "https://web.archive.org/web/20180130104904/http://www.kayelaby.npl.co.uk/chemistry/3_9/3_9_7.html"
+_KL_397_NOTE = "The page says the acidity constant Ka of A <-> B + H+ is the limiting value at infinite dilution of [B][H+]/[A], pKa is -log Ka, and the values relate to aqueous solutions at 25 °C. The table prints no uncertainties."
+_KL_397_DUP = "The page prints the name '2,4-Dinitrophenol' on two different rows with different values (4.09 and 4.959). Both are kept as printed under their own ids, and which row is meant is not resolved here."
+
+
+def _pka(key: str, name: str, stage: int, value: str, formula: str, dup: bool) -> Quantity:
+    low = name.lower()
+    return _q(
+        f"kayelaby_pka.{key}",
+        f"pKa{stage} of {low} in water at 25 °C (Kaye & Laby 3.9.7)",
+        f"pKa{stage}({low})",
+        value,
+        "",
+        "",
+        kind=_KL_KIND,
+        source=_KL_397_SOURCE,
+        edition=_KL_EDITION,
+        url=_KL_NPL,
+        retrieved_from=_KL_397_WB,
+        keys=("acidity constants", "kaye and laby"),
+        phrases=(f"acidity constant of {low}", "acidity constants in water"),
+        notes=(f"Printed as {value} in the pKa{stage} column of the row named '{name}'; the formula the page prints for the species losing the proton is '{formula}'.", _KL_397_NOTE) + ((_KL_397_DUP,) if dup else ()) + (_KL_RETIRED,),
+    )
+
+
+KAYELABY_PKA_B22: tuple[Quantity, ...] = (
+    _pka("oxalic_pka1", "Oxalic", 1, "1.271", "H 2 C 2 O 4", False),
+    _pka("oxalic_pka2", "Oxalic", 2, "4.266", "HC 2 O 4 −", False),
+    _pka("phosphoric_pka1", "Phosphoric", 1, "2.148", "H 3 PO 4", False),
+    _pka("phosphoric_pka2", "Phosphoric", 2, "7.198", "H 2 PO 4 −", False),
+    _pka("phosphoric_pka3", "Phosphoric", 3, "12.375", "HPO 4 −", False),
+    _pka("glycine_pka1", "Glycine", 1, "2.350", "+ H 3 N.CH 2 .CO 2 H", False),
+    _pka("glycine_pka2", "Glycine", 2, "9.780", "+ H 3 N.CH 2 .CO 2 −", False),
+    _pka("p_aminobenzoic_pka1", "p -Aminobenzoic", 1, "2.413", "+ H 3 N.C 6 H 4 .CO 2 H", False),
+    _pka("p_aminobenzoic_pka2", "p -Aminobenzoic", 2, "4.853", "+ H 3 N.C 6 H 4 .CO 2 −", False),
+    _pka("cyanoacetic_pka1", "Cyanoacetic", 1, "2.469", "CH 2 CN.CO 2 H", False),
+    _pka("malonic_pka1", "Malonic", 1, "2.847", "CH 2 .(CO 2 H) 2", False),
+    _pka("malonic_pka2", "Malonic", 2, "5.696", "(CO 2 H)CH 2 .CO 2 −", False),
+    _pka("chloroacetic_pka1", "Chloroacetic", 1, "2.865", "CH 2 Cl.CO 2 H", False),
+    _pka("bromoacetic_pka1", "Bromoacetic", 1, "2.901", "CH 2 Br.CO 2 H", False),
+    _pka("o_phthalic_pka1", "o -Phthalic", 1, "2.950", "C 6 H 4 .(CO 2 H) 2", False),
+    _pka("o_phthalic_pka2", "o -Phthalic", 2, "5.408", "(CO 2 H)C 6 H 4 .CO 2 −", False),
+    _pka("o_hydroxybenzoic_pka1", "o -Hydroxybenzoic", 1, "2.996", "HO.C 6 H 4 .CO 2 H", False),
+    _pka("tartaric_pka1", "Tartaric", 1, "3.033", "C 2 H 4 O 2 .(CO 2 H) 2", False),
+    _pka("tartaric_pka2", "Tartaric", 2, "4.366", "(CO 2 H)C 2 H 4 O 2 .CO 2 −", False),
+    _pka("citric_pka1", "Citric", 1, "3.128", "C 3 H 5 O.(CO 2 H) 3", False),
+    _pka("citric_pka2", "Citric", 2, "4.761", "(CO 2 H) 2 C 3 H 5 O.CO 2 −", False),
+    _pka("citric_pka3", "Citric", 3, "6.396", "CO 2 HC 3 H 5 O.(CO 2 − ) 2", False),
+    _pka("iodoacetic_pka1", "Iodoacetic", 1, "3.174", "CH 2 I.CO 2 H", False),
+    _pka("2_6_dinitrophenol_pka1", "2,6-Dinitrophenol", 1, "3.725", "(O 2 N) 2 .C 6 H 4 .OH", False),
+    _pka("formic_pka1", "Formic", 1, "3.752", "H.CO 2 H", False),
+    _pka("glycolic_pka1", "Glycolic", 1, "3.831", "CH 2 OH.CO 2 H", False),
+    _pka("lactic_pka1", "Lactic", 1, "3.860", "CH 3 .CHOH.CO 2 H", False),
+    _pka("2_4_dinitrophenol_pka1", "2,4-Dinitrophenol", 1, "4.09", "(O 2 N) 2 .C 6 H 4 .OH", True),
+    _pka("benzoic_pka1", "Benzoic", 1, "4.203", "C 6 H 5 .CO 2 H", False),
+    _pka("succinic_pka1", "Succinic", 1, "4.207", "C 2 H 4 .(CO 2 H) 2", False),
+    _pka("succinic_pka2", "Succinic", 2, "5.638", "(CO 2 H)C 2 H 4 .CO 2 −", False),
+    _pka("anilinium_pka1", "Anilinium", 1, "4.596", "C 6 H 5 .NH+ 3", False),
+    _pka("acetic_pka1", "Acetic", 1, "4.756", "CH 3 .CO 2 H", False),
+    _pka("n_butyric_pka1", "n -Butyric", 1, "4.820", "C 3 H 7 .CO 2 H", False),
+    _pka("n_propionic_pka1", "n -Propionic", 1, "4.874", "C 2 H 5 .CO 2 H", False),
+    _pka("2_4_dinitrophenol_row2_pka1", "2,4-Dinitrophenol", 1, "4.959", "(O 2 N) 2 .C 6 H 4 .OH", True),
+    _pka("2_5_dinitrophenol_pka1", "2,5-Dinitrophenol", 1, "5.231", "(O 2 N) 2 .C 6 H 4 .OH", False),
+    _pka("3_4_dinitrophenol_pka1", "3,4-Dinitrophenol", 1, "5.422", "(O 2 N) 2 .C 6 H 4 .OH", False),
+    _pka("hydroxylammonium_pka1", "Hydroxylammonium", 1, "5.96", "NH 3 OH +", False),
+    _pka("carbonic_pka1", "Carbonic", 1, "6.352", "H 2 CO 3", False),
+    _pka("carbonic_pka2", "Carbonic", 2, "10.329", "HCO 3 −", False),
+    _pka("3_5_dinitrophenol_pka1", "3,5-Dinitrophenol", 1, "6.692", "(O 2 N) 2 .C 6 H 4 .OH", False),
+    _pka("p_nitrophenol_pka1", "p -Nitrophenol", 1, "7.156", "O 2 N.C 6 H 4 .OH", False),
+    _pka("o_nitrophenol_pka1", "o -Nitrophenol", 1, "7.230", "O 2 N.C 6 H 4 .OH", False),
+    _pka("triethanolammonium_pka1", "Triethanolammonium", 1, "7.762", "(C 2 H 4 OH) 3 .NH +", False),
+    _pka("tris_hydroxymethyl_methyl_ammonium_pka1", "Tris-hydroxymethyl-methyl- ammonium", 1, "8.069", "(CH 2 OH) 3 .CNH 3 +", False),
+    _pka("m_nitrophenol_pka1", "m -Nitrophenol", 1, "8.355", "O 2 N.C 6 H 4 .OH", False),
+    _pka("diethanolammonium_pka1", "Diethanolammonium", 1, "8.883", "(C 2 H 4 OH) 2 .NH 2 +", False),
+    _pka("phenol_sulphonate_pka1", "Phenol-sulphonate", 1, "9.053", "HO.C 6 H 4 .SO 3 −", False),
+    _pka("hydrogen_cyanide_pka1", "Hydrogen cyanide", 1, "9.218", "HCN", False),
+    _pka("boric_pka1", "Boric", 1, "9.234", "H 3 BO 3", False),
+    _pka("ammonium_pka1", "Ammonium", 1, "9.245", "NH + 4", False),
+    _pka("ethanol_ammonium_pka1", "Ethanol-ammonium", 1, "9.499", "C 2 H 4 OH.NH 3 +", False),
+    _pka("trimethyl_ammonium_pka1", "Trimethyl-ammonium", 1, "9.800", "(CH 3 ) 3 .NH +", False),
+    _pka("phenol_pka1", "Phenol", 1, "10.020", "C 6 H 5 OH", False),
+    _pka("m_cresol_pka1", "m -Cresol", 1, "10.098", "CH 3 .C 6 H 4 .OH", False),
+    _pka("p_cresol_pka1", "p -Cresol", 1, "10.276", "CH 3 .C 6 H 4 .OH", False),
+    _pka("o_cresol_pka1", "o -Cresol", 1, "10.330", "CH 3 .C 6 H 4 .OH", False),
+    _pka("methyl_ammonium_pka1", "Methyl-ammonium", 1, "10.624", "CH 3 .NH 3 +", False),
+    _pka("ethyl_ammonium_pka1", "Ethyl-ammonium", 1, "10.631", "C 2 H 5 .NH 3 +", False),
+    _pka("triethyl_ammonium_pka1", "Triethyl-ammonium", 1, "10.715", "(C 2 H 5 ) 3 .NH +", False),
+    _pka("dimethyl_ammonium_pka1", "Dimethyl-ammonium", 1, "10.774", "(CH 3 ) 2 .NH 2 +", False),
+    _pka("diethyl_ammonium_pka1", "Diethyl-ammonium", 1, "10.933", "(C 2 H 5 ) 2 .NH 2 +", False),
+    _pka("piperidinium_pka1", "Piperidinium", 1, "11.123", "C 5 H 10 NH 2 +", False),
+)
+
+_KL_394_SOURCE = "Kaye & Laby, Tables of Physical and Chemical Constants, Section 3.9.4 Ionization constant (molal ionic product), Kw, of water at 0-60 °C (National Physical Laboratory, online edition; A. K. Covington; table from Covington, Ferra and Robinson, J. Chem. Soc. Faraday Trans. I 73, 1721 (1977))."
+_KL_394_WB = "https://web.archive.org/web/20180102084722/http://www.kayelaby.npl.co.uk/chemistry/3_9/3_9_4.html"
+
+
+def _kw(key: str, celsius: str, value: str) -> Quantity:
+    return _q(
+        f"kayelaby_kw.{key}",
+        f"molal ionic product 10^14 Kw of water at {celsius} °C (Kaye & Laby 3.9.4)",
+        f"10^14 Kw(water, {celsius} C)",
+        value,
+        "",
+        "1e-14",
+        kind=_KL_KIND,
+        source=_KL_394_SOURCE,
+        edition=_KL_EDITION,
+        url=_KL_NPL,
+        retrieved_from=_KL_394_WB,
+        keys=("ionization constant of water", "kaye and laby"),
+        phrases=(f"molal ionic product of water at {celsius} c", "molal ionic product of water", "kw of water versus temperature"),
+        notes=(f"The page's table prints 10^14 Kw = {value} at {celsius} °C; the page prints no unit for the 10^14 Kw column, and no uncertainty.", _KL_RETIRED),
+    )
+
+
+KAYELABY_KW_B22: tuple[Quantity, ...] = (
+    _kw("t00c", "0", "0.112"),
+    _kw("t25c", "25", "0.991"),
+    _kw("t45c", "45", "3.917"),
+    _kw("t05c", "5", "0.182"),
+    _kw("t30c", "30", "1.439"),
+    _kw("t50c", "50", "5.297"),
+    _kw("t10c", "10", "0.288"),
+    _kw("t35c", "35", "2.042"),
+    _kw("t55c", "55", "7.080"),
+    _kw("t15c", "15", "0.465"),
+    _kw("t40c", "40", "2.851"),
+    _kw("t60c", "60", "9.311"),
+    _kw("t20c", "20", "0.671"),
+)
+
+
+QUANTITIES = QUANTITIES + IUPAC_ATOMIC_WEIGHTS + CHEMISTRY + CONDENSED_MATTER + PARTICLE_B5 + ASTROPHYSICS + NUCLEAR_PARTICLE_B6 + ATOMIC_MOLECULAR_B6 + EARLY_UNIVERSE + EXOTIC_QED + NULL_RESULTS + THERMO_FLUIDS + OPTICS + MECHANICS_EM + EARTH_ROTATION + REDSHIFT_ZPOLE + NUCLEAR_DECAY_RADII + EM_EXTRAS + CONDENSED_EXTRAS + FLUIDS_HELIUM + CLOCKS_FRAME_LLR + PARTICLE_EXTRAS + OPTICS_EXTRAS + PARTICLE_HADRONS_BR + GRAV_EVENTS_SKYTREE + EM_MATERIALS + DESI_DR2_BAO + BOREXINO + BOLTZMANN_PRE2019 + ELECTRON_MASS_PENNING + POUND_REBKA_1960 + SME_LIMITS + NULL_B13 + COSMO_B13 + QED_B13 + ASTRO_B13 + FLUIDS_B14 + DEBYE_B14 + CCM_B14 + QED_ASTRO_B14 + TRANSPORT_B15 + MECHANICS_B15 + ATOMIC_B15 + EMOPTICS_B15 + LATTICE_CONSTANTS + VIRIAL_CRITICAL + MOLECULAR_CONSTANTS + CLOCKS_POLARIZABILITY_HALFLIVES + FERRO_LATENT + CHEM_B17 + ATOMIC_B17 + NUCLEAR_B17 + GAPS_B18 + NEUTRINO_CKM_B18 + ASTRO_PREM_B18 + SOUND_SC_PLASMA_B18 + PROTON_SPIN_STRUCTURE_B19 + USS1976_B19 + KAYELABY_MATERIALS_B19 + GILLON2017_B19 + MINIBOONE2010_B19 + CMD3_2023_B19 + AUGER2020_B20 + SEARS1992_SCATTERING_B20 + HUBBELL1995_B20 + NIST_ISO_B20 + KAYELABY_RHO_BP_B20 + KAYELABY_EXPANSION_B20 + KAYELABY_BOND_B21 + KAYELABY_SOLUBILITY_B21 + KAYELABY_VP_B21 + KAYELABY_ST_B21 + KAYELABY_AIR_B21 + WEBBOOK_ION_B21 + ASD_BA_RN_B22 + ASD_IE2_NA_BA_B22 + KAYELABY_REFR_B22 + KAYELABY_CPG_B22 + KAYELABY_PKA_B22 + KAYELABY_KW_B22
 BOUNDS = BOUNDS + IUPAC_ATOMIC_WEIGHT_INTERVALS + HIGGS_WIDTH_BOUNDS + NULL_BOUNDS + GPA_BOUND + COULOMB_BOUNDS + NULL_B13_BOUNDS + NUFIT_PMNS + COMPASS15_BOUNDS + AUGER2020_BOUNDS_B20
 
 

@@ -2560,6 +2560,29 @@ class KayelabyCpgB22Tests(unittest.TestCase):
         self.assertEqual(len(ids), 32)
         self.assertTrue(all(i.endswith("_298k") for i in ids))
 
+class KayelabyAcidB22Tests(unittest.TestCase):
+    def test_pka_values_as_printed(self) -> None:
+        ox = quantity("kayelaby_pka.oxalic_pka1")
+        self.assertEqual((ox.value_text, ox.uncertainty_kind), ("1.271", "no uncertainty printed"))
+        self.assertEqual(quantity("kayelaby_pka.oxalic_pka2").value_text, "4.266")
+        self.assertEqual(quantity("kayelaby_pka.phosphoric_pka3").value_text, "12.375")
+        self.assertEqual(quantity("kayelaby_pka.citric_pka3").value_text, "6.396")
+        self.assertEqual(quantity("kayelaby_pka.carbonic_pka2").value, Fraction(10329, 1000))
+        self.assertEqual(quantity("kayelaby_pka.acetic_pka1").value_text, "4.756")
+        self.assertEqual(quantity("kayelaby_pka.piperidinium_pka1").value_text, "11.123")
+
+    def test_the_repeated_dinitrophenol_name_keeps_both_values(self) -> None:
+        first = quantity("kayelaby_pka.2_4_dinitrophenol_pka1")
+        second = quantity("kayelaby_pka.2_4_dinitrophenol_row2_pka1")
+        self.assertEqual((first.value_text, second.value_text), ("4.09", "4.959"))
+        self.assertTrue(all(any("two different rows" in note for note in item.notes) for item in (first, second)))
+
+    def test_kw_as_printed(self) -> None:
+        self.assertEqual(quantity("kayelaby_kw.t25c").value_text, "0.991")
+        self.assertEqual(quantity("kayelaby_kw.t00c").value, Fraction(112, 1000))
+        self.assertEqual(quantity("kayelaby_kw.t60c").value_text, "9.311")
+        self.assertEqual(len([item for item in QUANTITIES if item.id.startswith("kayelaby_kw.")]), 13)
+
 class Gw150914Tests(unittest.TestCase):
     def test_intervals_are_ninety_percent_and_well_formed(self) -> None:
         for item in QUANTITIES:

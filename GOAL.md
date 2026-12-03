@@ -78,7 +78,7 @@ Learned modules, if they are added later, supply intuition and candidate links. 
 
 ## Where the work stands
 
-Rule version `pgi-0.185.0`.
+Rule version `pgi-0.186.0`.
 
 In the kernel now:
 
@@ -242,6 +242,7 @@ The records live in `pgi/corpus/records.py`. Each one has a source. Experimental
 | `asd512.ie2.na` … `asd512.ie2.ba` | Measured anchors | NIST ASD version 5.12, Ionization Energies Data, singly charged ions Na II to Ba II (Z 11–56), ion charge +1 rows of the Na–Ba query as served 2026-12-02. Na II `47.28636 ± 0.00025` eV, Ca II `11.871719 ± 0.000004`, Fe II `16.19921 ± 0.00005`, Ba II `10.003826 ± 0.000012`; eight rows are bracketed and five have blank uncertainties, noted per record. |
 | `kayelaby_refr.*` | Refractive indices of gases | Kaye & Laby 2.5.7 (Wayback copy). n at 589.3 nm, 0 °C, 101 325 Pa for 27 gases, e.g. helium `1.000 035`, air `1.000 292`, benzene `1.001 762`, with no uncertainty printed; and (n − 1) × 10⁶ at radio frequencies for eight dry gases, e.g. air (CO₂ free) `288.15 ± 0.1`, CO₂ `494 ± 1.0`, stored as printed with the level not stated although the page says the limits are 'about 3σ'. |
 | `kayelaby_cpg.*` | Standard molar heat capacities of gases | Kaye & Laby 3.10.3 (Wayback copy), values from Barin (1989). C°p,m/R at 298.15 K for 32 gases, e.g. Ar `2.500`, N₂ `3.503`, CO₂ `4.466`, H₂O `4.040`, SO₃ `6.098`; no uncertainty is printed and the other temperatures are not stored. |
+| `kayelaby_pka.*`, `kayelaby_kw.*` | Acidity constants, ionic product of water | Kaye & Laby 3.9.7 (Wayback copy), from Robinson and Stokes (1970): 64 pKa values in water at 25 °C, e.g. oxalic `1.271` and `4.266`, acetic `4.756`, phosphoric `2.148`, `7.198`, `12.375`; the page prints '2,4-Dinitrophenol' twice (`4.09` and `4.959`) and both are kept. Kaye & Laby 3.9.4: 10¹⁴ Kw of water at 0–60 °C in 5 °C steps, e.g. `0.991` at 25 °C. No uncertainties are printed. |
 | `gw150914.*` | Measured anchors | GWTC-1, Phys. Rev. X 9, 031040 (2019), Table III, via the GWOSC event API: source-frame `m_1 = 35.6 +4.7 −3.1`, `m_2 = 30.6 +3.0 −4.4`, chirp mass `28.6 +1.7 −1.5`, final mass `63.1 +3.4 −3.0` solar masses, final spin, radiated energy `3.1 ± 0.4` solar-mass c², `χ_eff`, `d_L = 440 +150 −170` Mpc, and `z`. Medians with 90% credible intervals. |
 | `bound.gw170817_speed_of_gravity` | Experimental bound | Abbott et al., ApJL 848, L13 (2017), Eq. (2): `−3 × 10^-15 ≤ (v_GW − v_EM)/v_EM ≤ +7 × 10^-16`, from the 1.74 s delay of GRB 170817A, D = 26 Mpc, and an emission lag between 0 and 10 s. |
 | `open.cosmological_constant` | Open problem | Weinberg, Rev. Mod. Phys. 61, 1 (1989), is the named statement of the mismatch between cutoff-dependent vacuum-energy estimates and the observed cosmological constant. No ratio is stored. A later number has to name its cutoff and its source. |

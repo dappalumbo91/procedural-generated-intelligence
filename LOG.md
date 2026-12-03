@@ -1974,3 +1974,16 @@ kayelaby.npl.co.uk is retired; the Internet Archive copy is the cited substitute
 That is 32 records.
 
 `python -m unittest discover -s tests -v` finished 597 tests, 0 failures, about 977.15 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
+
+## 2026-12-02 — Molecular and chemistry: acidity constants and Kw of water pgi-0.186.0
+
+Added these records:
+
+- pKa1–pKa3 in water at 25 °C, Kaye & Laby 3.9.7 (64), including both printed 2,4-Dinitrophenol rows;
+- 10¹⁴ Kw of water at 0–60 °C, Kaye & Laby 3.9.4 (13).
+
+kayelaby.npl.co.uk is retired; the Internet Archive copy is the cited substitute.
+
+That is 77 records.
+
+`python -m unittest discover -s tests -v` finished 600 tests, 0 failures, about 1296.01 seconds, on Python 3.13.5, with GNU Octave 9.4.0 on PATH.
